@@ -1,0 +1,48 @@
+{
+  "keterangan": "Konfigurasi denah_rumah.txt. Satu karakter = satu sel. Baris pertama = sisi utara. Sudut barat laut lahan = (0, 0, 0) di Godot, +X ke timur, +Z ke selatan.",
+  "ukuran_sel": 0.5,
+  "tinggi_dinding": 3.2,
+  "tebal_atap": 0.15,
+  "atap_terlihat": false,
+
+  "ruang": {
+    "d": {"nama": "Dapur",        "area": "DapurRuangTengah", "warna": [0.47, 0.70, 0.68]},
+    "t": {"nama": "Ruang Tengah", "area": "DapurRuangTengah", "warna": [0.52, 0.74, 0.72]},
+    "s": {"nama": "Serambi",      "area": "DapurRuangTengah", "warna": [0.74, 0.66, 0.52], "atap": false},
+    "l": {"nama": "Lorong",       "area": "LorongKamar",      "warna": [0.86, 0.72, 0.50]},
+    "j": {"nama": "Kamar Juragan","area": "LorongKamar",      "warna": [0.88, 0.75, 0.53]},
+    "b": {"nama": "Kamar Bagas",  "area": "LorongKamar",      "warna": [0.84, 0.70, 0.48]},
+    "g": {"nama": "Gudang",       "area": "HalamanGudang",    "warna": [0.80, 0.66, 0.46]},
+    "k": {"nama": "Ruang Kerja",  "area": "RuangKerja",       "warna": [0.70, 0.63, 0.80]}
+  },
+
+  "luar": {
+    ".": {"jenis": "tanah", "warna": [0.36, 0.46, 0.25]},
+    ",": {"jenis": "jalan", "warna": [0.55, 0.55, 0.52]},
+    "*": {"jenis": "semak", "warna": [0.22, 0.40, 0.18], "tinggi": 1.0}
+  },
+  "area_luar_bawaan": "HalamanGudang",
+  "area_luar": [
+    {"area": "HalamanBelakang", "kolom": [0, 8], "baris": [20, 39], "catatan": "pembuka dan tutorial di barat daya"},
+    {"area": "DapurRuangTengah", "kolom": [9, 34], "baris": [35, 39], "catatan": "halaman depan dan serambi"},
+    {"area": "RuangKerja", "kolom": [35, 47], "baris": [20, 39], "catatan": "sisi timur dan selatan ruang kerja"}
+  ],
+
+  "dinding": {"#": {"warna": [0.72, 0.68, 0.60]}},
+  "bukaan": {
+    "+": {"jenis": "Pintu",          "bawah": 0.0, "atas": 2.1},
+    "K": {"jenis": "PintuTerkunci",  "bawah": 0.0, "atas": 2.1},
+    "_": {"jenis": "Bukaan",         "bawah": 0.0, "atas": 2.4},
+    "=": {"jenis": "Jendela",        "bawah": 0.9, "atas": 2.0},
+    "J": {"jenis": "JendelaKeluar",  "bawah": 0.7, "atas": 2.9, "catatan": "tempat aset C-03, kait 2,7 m"}
+  },
+
+  "penanda": {
+    "1": "BangkuMangDirman",
+    "2": "RadioBaterai",
+    "3": "MulaiUcil",
+    "4": "PocongTutorial",
+    "5": "PocongJendelaDapur",
+    "6": "PocongJendelaKerja"
+  }
+}

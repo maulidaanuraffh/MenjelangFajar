@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://du3xqagnbptjf"]
+
+[ext_resource type="PackedScene" uid="uid://bqiork8nw4h1i" path="res://scenes/environment/area/HalamanBelakang.tscn" id="1_halamanbelakang"]
+[ext_resource type="PackedScene" uid="uid://eojvu5npo7ay" path="res://scenes/environment/area/DapurRuangTengah.tscn" id="2_dapurruangtengah"]
+[ext_resource type="PackedScene" uid="uid://bdsanxqaq2b0l" path="res://scenes/environment/area/LorongKamar.tscn" id="3_lorongkamar"]
+[ext_resource type="PackedScene" uid="uid://ddnl74a2jwpog" path="res://scenes/environment/area/HalamanGudang.tscn" id="4_halamangudang"]
+[ext_resource type="PackedScene" uid="uid://bm125u05lt2v1" path="res://scenes/environment/area/RuangKerja.tscn" id="5_ruangkerja"]
+
+[node name="Rumah" type="Node3D"]
+
+[node name="SudutBaratLaut" type="Marker3D" parent="."]
+gizmo_extents = 1.0
+
+[node name="SudutTenggara" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, 20)
+gizmo_extents = 1.0
+
+[node name="HalamanBelakang" parent="." instance=ExtResource("1_halamanbelakang")]
+
+[node name="DapurRuangTengah" parent="." instance=ExtResource("2_dapurruangtengah")]
+
+[node name="LorongKamar" parent="." instance=ExtResource("3_lorongkamar")]
+
+[node name="HalamanGudang" parent="." instance=ExtResource("4_halamangudang")]
+
+[node name="RuangKerja" parent="." instance=ExtResource("5_ruangkerja")]

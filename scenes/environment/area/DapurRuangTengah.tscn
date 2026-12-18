@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://eojvu5npo7ay"]
+
+[ext_resource type="PackedScene" uid="uid://b4y2xrhlvhnps" path="res://scenes/environment/struktur/DapurRuangTengah_Struktur.tscn" id="1_struktur"]
+[ext_resource type="PackedScene" path="res://scenes/props/Pohon.tscn" id="2_pohon"]
+
+[node name="DapurRuangTengah" type="Node3D"]
+
+[node name="DapurRuangTengahStruktur" parent="." instance=ExtResource("1_struktur")]
+
+[node name="Perabot" type="Node3D" parent="."]
+
+[node name="Pintu" type="Node3D" parent="."]
+
+[node name="Lampu" type="Node3D" parent="."]
+
+[node name="Pohon" type="Node3D" parent="."]
+
+[node name="Pohon1" parent="Pohon" instance=ExtResource("2_pohon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.25, 0, 19.25)
+
+[node name="Pohon2" parent="Pohon" instance=ExtResource("2_pohon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.25, 0, 19.75)

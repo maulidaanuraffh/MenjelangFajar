@@ -30,6 +30,9 @@ assets/
   textures/  
   fonts/
 scenes/
+  environment/  Rumah.tscn = rumah dan halaman utuh, dipasang di setiap level
+    area/       satu scene per area, tempat pemiliknya menata perabot dan pintu
+    struktur/   dinding, lantai dan atap hasil tools/denah, jangan disunting manual
   levels/       level1.tscn, level2.tscn, level3.tscn
   characters/   pemain (Ucil), BaseEnemy.tscn, Bagas.tscn, MangDirman.tscn
   props/        scene perabot yang bisa dipakai ulang (model + collision)
@@ -42,6 +45,7 @@ scripts/
   ui/
 tools/
   blender/      skrip Python pembuat aset; hasil ekspor langsung ke assets/models
+  denah/        denah ASCII + bangun_denah.py pembuat scenes/environment/struktur
 ```
 
 Folder `tools/` berisi berkas `.gdignore` supaya Godot tidak memindainya.
