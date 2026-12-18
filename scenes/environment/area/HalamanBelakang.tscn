@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://bqiork8nw4h1i"]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/struktur/HalamanBelakang_Struktur.tscn" id="1_struktur"]
+[ext_resource type="PackedScene" path="res://scenes/props/Pohon.tscn" id="2_pohon"]
+
+[node name="HalamanBelakang" type="Node3D"]
+
+[node name="HalamanBelakangStruktur" parent="." instance=ExtResource("1_struktur")]
+
+[node name="Perabot" type="Node3D" parent="."]
+
+[node name="Pintu" type="Node3D" parent="."]
+
+[node name="Lampu" type="Node3D" parent="."]
+
+[node name="Pohon" type="Node3D" parent="."]
+
+[node name="Pohon1" parent="Pohon" instance=ExtResource("2_pohon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 11.75)

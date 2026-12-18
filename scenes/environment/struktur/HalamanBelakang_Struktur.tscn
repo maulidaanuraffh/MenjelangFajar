@@ -1,0 +1,116 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0"]
+albedo_color = Color(0.55, 0.55, 0.52, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_1"]
+material = SubResource("StandardMaterial3D_0")
+size = Vector3(1, 0.1, 3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(1, 0.1, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3"]
+albedo_color = Color(0.36, 0.46, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_4"]
+material = SubResource("StandardMaterial3D_3")
+size = Vector3(3.5, 0.1, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(3.5, 0.1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6"]
+material = SubResource("StandardMaterial3D_3")
+size = Vector3(1, 0.1, 7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7"]
+size = Vector3(1, 0.1, 7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8"]
+albedo_color = Color(0.22, 0.4, 0.18, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_9"]
+material = SubResource("StandardMaterial3D_8")
+size = Vector3(0.5, 1, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
+size = Vector3(0.5, 1, 1.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_11"]
+material = SubResource("StandardMaterial3D_8")
+size = Vector3(3.5, 1, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
+size = Vector3(3.5, 1, 0.5)
+
+[node name="HalamanBelakangStruktur" type="Node3D"]
+metadata/dibuat_oleh = "tools/denah/bangun_denah.py, jangan disunting manual"
+
+[node name="Lantai" type="StaticBody3D" parent="."]
+
+[node name="Dinding" type="StaticBody3D" parent="."]
+
+[node name="Luar" type="StaticBody3D" parent="."]
+
+[node name="Atap" type="StaticBody3D" parent="."]
+visible = false
+
+[node name="Bukaan" type="Node3D" parent="."]
+
+[node name="Penanda" type="Node3D" parent="."]
+
+[node name="Jalan" type="MeshInstance3D" parent="Lantai"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.06, 11.5)
+mesh = SubResource("BoxMesh_1")
+
+[node name="Jalan_Tabrak" type="CollisionShape3D" parent="Lantai"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.06, 11.5)
+shape = SubResource("BoxShape3D_2")
+
+[node name="Tanah" type="MeshInstance3D" parent="Lantai"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.07, 15)
+mesh = SubResource("BoxMesh_4")
+
+[node name="Tanah_Tabrak" type="CollisionShape3D" parent="Lantai"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.07, 15)
+shape = SubResource("BoxShape3D_5")
+
+[node name="Tanah2" type="MeshInstance3D" parent="Lantai"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.07, 16.5)
+mesh = SubResource("BoxMesh_6")
+
+[node name="Tanah2_Tabrak" type="CollisionShape3D" parent="Lantai"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.07, 16.5)
+shape = SubResource("BoxShape3D_7")
+
+[node name="Semak" type="MeshInstance3D" parent="Luar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 10.75)
+mesh = SubResource("BoxMesh_9")
+
+[node name="Semak_Tabrak" type="CollisionShape3D" parent="Luar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 10.75)
+shape = SubResource("BoxShape3D_10")
+
+[node name="Semak2" type="MeshInstance3D" parent="Luar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.5, 13.25)
+mesh = SubResource("BoxMesh_11")
+
+[node name="Semak2_Tabrak" type="CollisionShape3D" parent="Luar"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.5, 13.25)
+shape = SubResource("BoxShape3D_12")
+
+[node name="PocongJendelaDapur" type="Marker3D" parent="Penanda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 0, 14.75)
+gizmo_extents = 0.4
+
+[node name="MulaiUcil" type="Marker3D" parent="Penanda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0, 16.75)
+gizmo_extents = 0.4
+
+[node name="PocongTutorial" type="Marker3D" parent="Penanda"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 17.75)
+gizmo_extents = 0.4
