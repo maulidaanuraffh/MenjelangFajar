@@ -1,0 +1,23 @@
+# Godot
+.godot/
+*.translation
+export_presets.cfg
+/build/
+
+# .NET dan IDE
+.vs/
+.vscode/
+.idea/
+bin/
+obj/
+*.csproj.old*
+*.user
+
+# Blender dan Python
+*.blend1
+__pycache__/
+
+# Sistem
+Thumbs.db
+desktop.ini
+.DS_Store

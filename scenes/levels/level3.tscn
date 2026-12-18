@@ -1,0 +1,49 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="Environment" id="Env_3"]
+background_mode = 1
+background_color = Color(0.03, 0.03, 0.06, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.38, 0.5, 1)
+ambient_light_energy = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Lantai_3"]
+albedo_color = Color(0.42, 0.33, 0.24, 1)
+
+[sub_resource type="StandardMaterial3D" id="Blok_3"]
+albedo_color = Color(0.6, 0.6, 0.65, 1)
+
+[node name="Level3" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_3")
+
+[node name="CahayaBulan" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 6, 0)
+light_color = Color(0.7, 0.75, 1, 1)
+light_energy = 0.6
+shadow_enabled = true
+
+[node name="Lantai" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+use_collision = true
+size = Vector3(12, 0.1, 12)
+material = SubResource("Lantai_3")
+
+[node name="BalokContoh" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, -2)
+use_collision = true
+size = Vector3(1.4, 0.78, 0.7)
+material = SubResource("Blok_3")
+
+[node name="Penanda" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -2)
+text = "Level 3
+(placeholder, dikerjakan Maulida)
+Esc: kembali ke menu"
+font_size = 48
+
+[node name="KameraSementara" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 3)
+fov = 75.0
+current = true
