@@ -1,0 +1,191 @@
+using Godot;
+
+namespace MenjelangFajar;
+
+/// <summary>
+/// Pengendali gerak, kamera orang pertama, dan RayCast3D interaksi untuk Ucil (tuyul).
+/// Seluruh angka mengacu pada GDD Menjelang Fajar (Modul 2 & Modul 3, halaman 8–9).
+/// </summary>
+public partial class PlayerController : CharacterBody3D
+{
+    [ExportGroup("Kecepatan Gerak (m/s)")]
+    [Export] public float KecepatanJalan = 2.5f;
+    [Export] public float KecepatanLari = 4.5f;
+    [Export] public float KecepatanMerunduk = 1.4f;
+
+    [ExportGroup("Lompat & Fisika")]
+    [Export] public float TinggiLompat = 0.45f;
+    [Export] public float Gravitasi = 9.8f;
+
+    [ExportGroup("Kamera & Postur")]
+    [Export] public float SensitivitasMouse = 0.0025f;
+    [Export] public float BatasPitchDerajat = 85.0f;
+    [Export] public float TinggiMataBerdiri = 0.90f;
+    [Export] public float TinggiMataMerunduk = 0.45f;
+    [Export] public float TinggiTubuhBerdiri = 1.05f;
+    [Export] public float TinggiTubuhMerunduk = 0.55f;
+    [Export] public float KecepatanTransisiMerunduk = 12.0f;
+
+    [ExportGroup("Interaksi (RayCast3D)")]
+    [Export] public float JarakInteraksi = 1.2f;
+    [Export] public float JarakInteraksiPocong = 3.0f;
+
+    /// <summary>Dipakai AI penjaga (Bagas 4 m, Mang Dirman 5 m) untuk mendeteksi langkah lari.</summary>
+    public bool SedangBerlari { get; private set; }
+    public bool SedangMerunduk { get; private set; }
+    public bool SedangBergerak { get; private set; }
+
+    /// <summary>Objek interaksi yang sedang dibidik tengah kamera (null jika tidak ada).</summary>
+    public Node3D TargetInteraksi { get; private set; }
+
+    [Signal] public delegate void TargetInteraksiBerubahEventHandler(Node3D target);
+
+    private Node3D _kepala;
+    private Camera3D _kamera;
+    private RayCast3D _rayInteraksi;
+    private RayCast3D _cekAtas;
+    private CollisionShape3D _kolider;
+    private CapsuleShape3D _bentukKapsul;
+
+    private float _pitch;
+
+    public override void _Ready()
+    {
+        _kepala = GetNode<Node3D>("Kepala");
+        _kamera = GetNode<Camera3D>("Kepala/Kamera");
+        _rayInteraksi = GetNode<RayCast3D>("Kepala/Kamera/RayInteraksi");
+        _cekAtas = GetNode<RayCast3D>("CekAtas");
+        _kolider = GetNode<CollisionShape3D>("Kolider");
+        _bentukKapsul = (CapsuleShape3D)_kolider.Shape;
+
+        _kamera.Fov = 75.0f;
+        _rayInteraksi.TargetPosition = new Vector3(0, 0, -JarakInteraksiPocong);
+
+        Input.MouseMode = Input.MouseModeEnum.Captured;
+    }
+
+    public override void _ExitTree()
+    {
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event is InputEventMouseMotion gerak && Input.MouseMode == Input.MouseModeEnum.Captured)
+        {
+            RotateY(-gerak.Relative.X * SensitivitasMouse);
+            float batasRad = Mathf.DegToRad(BatasPitchDerajat);
+            _pitch = Mathf.Clamp(_pitch - gerak.Relative.Y * SensitivitasMouse, -batasRad, batasRad);
+            _kepala.Rotation = new Vector3(_pitch, 0, 0);
+        }
+
+        // Klik layar untuk menangkap mouse kembali jika sempat terlepas
+        if (@event is InputEventMouseButton klik && klik.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured)
+        {
+            Input.MouseMode = Input.MouseModeEnum.Captured;
+        }
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        float dt = (float)delta;
+
+        PerbaruiPosturMerunduk(dt);
+        PerbaruiGerak(dt);
+        PerbaruiRayInteraksi();
+    }
+
+    private void PerbaruiPosturMerunduk(float dt)
+    {
+        bool inginMerunduk = Input.IsActionPressed("crouch");
+        bool adaPenghalangAtas = _cekAtas.IsColliding();
+
+        // Jika tombol Ctrl dilepas di kolong rak/ranjang/meja, tetap merunduk sampai ruang atas aman
+        SedangMerunduk = inginMerunduk || (SedangMerunduk && adaPenghalangAtas);
+
+        float targetTinggiTubuh = SedangMerunduk ? TinggiTubuhMerunduk : TinggiTubuhBerdiri;
+        float targetTinggiMata = SedangMerunduk ? TinggiMataMerunduk : TinggiMataBerdiri;
+
+        _bentukKapsul.Height = Mathf.Lerp(_bentukKapsul.Height, targetTinggiTubuh, dt * KecepatanTransisiMerunduk);
+        _kolider.Position = new Vector3(0, _bentukKapsul.Height * 0.5f, 0);
+
+        Vector3 posKepala = _kepala.Position;
+        posKepala.Y = Mathf.Lerp(posKepala.Y, targetTinggiMata, dt * KecepatanTransisiMerunduk);
+        _kepala.Position = posKepala;
+    }
+
+    private void PerbaruiGerak(float dt)
+    {
+        Vector3 kecepatan = Velocity;
+
+        // Gravitasi
+        if (!IsOnFloor())
+        {
+            kecepatan.Y -= Gravitasi * dt;
+        }
+
+        // Lompat (tinggi tepat 0,45 m: v = sqrt(2 * g * h))
+        if (Input.IsActionJustPressed("jump") && IsOnFloor() && !SedangMerunduk)
+        {
+            kecepatan.Y = Mathf.Sqrt(2.0f * Gravitasi * TinggiLompat);
+        }
+
+        // Arah gerak WASD
+        Vector2 inputArah = Input.GetVector("move_left", "move_right", "move_forward", "move_back");
+        Vector3 arah = (Transform.Basis * new Vector3(inputArah.X, 0, inputArah.Y)).Normalized();
+
+        SedangBergerak = arah.LengthSquared() > 0.001f;
+        SedangBerlari = SedangBergerak && !SedangMerunduk && Input.IsActionPressed("sprint") && IsOnFloor();
+
+        float laju = SedangMerunduk
+            ? KecepatanMerunduk
+            : (SedangBerlari ? KecepatanLari : KecepatanJalan);
+
+        if (SedangBergerak)
+        {
+            kecepatan.X = arah.X * laju;
+            kecepatan.Z = arah.Z * laju;
+        }
+        else
+        {
+            kecepatan.X = Mathf.MoveToward(kecepatan.X, 0, laju);
+            kecepatan.Z = Mathf.MoveToward(kecepatan.Z, 0, laju);
+        }
+
+        Velocity = kecepatan;
+        MoveAndSlide();
+    }
+
+    private void PerbaruiRayInteraksi()
+    {
+        Node3D targetBaru = null;
+
+        if (_rayInteraksi.IsColliding())
+        {
+            if (_rayInteraksi.GetCollider() is Node3D objek)
+            {
+                float jarak = _kamera.GlobalPosition.DistanceTo(_rayInteraksi.GetCollisionPoint());
+                float batas = objek.IsInGroup("pocong") ? JarakInteraksiPocong : JarakInteraksi;
+
+                if (jarak <= batas)
+                {
+                    targetBaru = objek;
+                }
+            }
+        }
+
+        if (targetBaru != TargetInteraksi)
+        {
+            TargetInteraksi = targetBaru;
+            EmitSignal(SignalName.TargetInteraksiBerubah, TargetInteraksi);
+        }
+
+        if (TargetInteraksi != null && Input.IsActionJustPressed("interact"))
+        {
+            if (TargetInteraksi.HasMethod("Interaksi"))
+            {
+                TargetInteraksi.Call("Interaksi", this);
+            }
+        }
+    }
+}
