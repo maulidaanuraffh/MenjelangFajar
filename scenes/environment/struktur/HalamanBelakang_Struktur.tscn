@@ -64,53 +64,53 @@ visible = false
 [node name="Penanda" type="Node3D" parent="."]
 
 [node name="Jalan" type="MeshInstance3D" parent="Lantai"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.06, 11.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.06, 17.5)
 mesh = SubResource("BoxMesh_1")
 
 [node name="Jalan_Tabrak" type="CollisionShape3D" parent="Lantai"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.06, 11.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.06, 17.5)
 shape = SubResource("BoxShape3D_2")
 
 [node name="Tanah" type="MeshInstance3D" parent="Lantai"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.07, 15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.07, 21)
 mesh = SubResource("BoxMesh_4")
 
 [node name="Tanah_Tabrak" type="CollisionShape3D" parent="Lantai"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.07, 15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, -0.07, 21)
 shape = SubResource("BoxShape3D_5")
 
 [node name="Tanah2" type="MeshInstance3D" parent="Lantai"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.07, 16.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.07, 22.5)
 mesh = SubResource("BoxMesh_6")
 
 [node name="Tanah2_Tabrak" type="CollisionShape3D" parent="Lantai"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.07, 16.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, -0.07, 22.5)
 shape = SubResource("BoxShape3D_7")
 
 [node name="Semak" type="MeshInstance3D" parent="Luar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 10.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 16.75)
 mesh = SubResource("BoxMesh_9")
 
 [node name="Semak_Tabrak" type="CollisionShape3D" parent="Luar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 10.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 16.75)
 shape = SubResource("BoxShape3D_10")
 
 [node name="Semak2" type="MeshInstance3D" parent="Luar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.5, 13.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.5, 19.25)
 mesh = SubResource("BoxMesh_11")
 
 [node name="Semak2_Tabrak" type="CollisionShape3D" parent="Luar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.5, 13.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.5, 19.25)
 shape = SubResource("BoxShape3D_12")
 
 [node name="PocongJendelaDapur" type="Marker3D" parent="Penanda"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 0, 14.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 0, 20.75)
 gizmo_extents = 0.4
 
 [node name="MulaiUcil" type="Marker3D" parent="Penanda"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0, 16.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0, 22.75)
 gizmo_extents = 0.4
 
 [node name="PocongTutorial" type="Marker3D" parent="Penanda"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 17.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0, 23.75)
 gizmo_extents = 0.4

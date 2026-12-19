@@ -32,9 +32,9 @@ editor_description = "Bagas tidur di kursi ruang tengah"
 [node name="Pemicu" type="Node3D" parent="."]
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0.05, 16.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.25, 0.05, 22.75)
 
 [node name="KameraSementara" type="Camera3D" parent="."]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.3, 0.9, 12)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.3, 0.9, 18)
 fov = 75.0
 current = false

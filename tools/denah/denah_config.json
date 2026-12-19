@@ -23,9 +23,9 @@
   },
   "area_luar_bawaan": "HalamanGudang",
   "area_luar": [
-    {"area": "HalamanBelakang", "kolom": [0, 8], "baris": [20, 39], "catatan": "pembuka dan tutorial di barat daya"},
-    {"area": "DapurRuangTengah", "kolom": [9, 34], "baris": [35, 39], "catatan": "halaman depan dan serambi"},
-    {"area": "RuangKerja", "kolom": [35, 47], "baris": [20, 39], "catatan": "sisi timur dan selatan ruang kerja"}
+    {"area": "HalamanBelakang", "kolom": [0, 8], "baris": [32, 51], "catatan": "pembuka dan tutorial di barat daya"},
+    {"area": "DapurRuangTengah", "kolom": [9, 34], "baris": [47, 51], "catatan": "halaman depan dan serambi"},
+    {"area": "RuangKerja", "kolom": [35, 47], "baris": [32, 51], "catatan": "sisi timur dan selatan ruang kerja"}
   ],
 
   "dinding": {"#": {"warna": [0.72, 0.68, 0.60]}},

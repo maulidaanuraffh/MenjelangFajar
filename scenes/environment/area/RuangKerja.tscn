@@ -16,4 +16,4 @@
 [node name="Pohon" type="Node3D" parent="."]
 
 [node name="Pohon1" parent="Pohon" instance=ExtResource("2_pohon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 19.75)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 0, 25.75)
