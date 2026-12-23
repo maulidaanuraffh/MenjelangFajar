@@ -6,7 +6,7 @@ namespace MenjelangFajar;
 /// Sapu lidi (C-04) di kolong meja kerja. Setelah diambil dengan E, sapu menempel pada kamera
 /// sehingga terlihat digenggam Ucil, dan tumpukan kacang bisa disapu.
 /// </summary>
-public partial class SapuLidi : Area3D
+public partial class SapuLidi : Area3D, IBisaInteraksi
 {
     private const string JalurKamera = "Kepala/Kamera";
 
@@ -17,6 +17,8 @@ public partial class SapuLidi : Area3D
     /// <summary>Dikecilkan dan didekatkan ke kamera supaya sapu tidak menembus dinding.</summary>
     [Export] public float SkalaGenggam = 0.16f;
     [Export] public float LamaMengambil = 0.25f;
+
+    public string Petunjuk => "Ambil sapu lidi";
 
     /// <summary>Sapu yang sedang digenggam pemain, atau null jika belum diambil.</summary>
     public static SapuLidi YangDigenggam(Node3D pemain)

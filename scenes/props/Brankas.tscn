@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/brankas.glb" id="1_e"]
+[ext_resource type="Script" path="res://scripts/interactables/PintuBrankas.cs" id="skrip_BadanPintu"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1"]
 size = Vector3(0.46, 0.05, 0.4)
@@ -49,6 +50,7 @@ shape = SubResource("BoxShape3D_5")
 transform = Transform3D(0.99027, 0, 0.13917, 0, 1, 0, -0.13917, 0, 0.99027, -0.23, 0.27, -0.2)
 
 [node name="BadanPintu" type="AnimatableBody3D" parent="Model/Brankas_Pintu_Engsel"]
+script = ExtResource("skrip_BadanPintu")
 collision_layer = 9
 collision_mask = 0
 sync_to_physics = false

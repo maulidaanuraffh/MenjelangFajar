@@ -1,5 +1,6 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=25 format=3]
 
+[ext_resource type="Script" path="res://scripts/interactables/PanelGeser.cs" id="skrip_PanelGeser"]
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
 albedo_color = Color(0.3, 0.19, 0.11, 1)
 roughness = 0.8
@@ -160,6 +161,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.44, -0.29)
 shape = SubResource("BoxShape3D_20")
 
 [node name="PanelGeser" type="AnimatableBody3D" parent="."]
+script = ExtResource("skrip_PanelGeser")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.44, -0.3225)
 collision_layer = 9
 collision_mask = 0

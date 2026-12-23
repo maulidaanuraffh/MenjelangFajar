@@ -7,7 +7,7 @@ namespace MenjelangFajar;
 /// dan E terhenti 4 detik sementara waktu level tetap berjalan, dan efeknya hanya berulang
 /// saat Ucil masuk lagi. Jika Ucil membawa sapu, E menyapu kacang ke tepi.
 /// </summary>
-public partial class TumpukanKacang : Area3D
+public partial class TumpukanKacang : Area3D, IBisaInteraksi
 {
     [Signal] public delegate void MulaiMenghitungEventHandler();
     [Signal] public delegate void SelesaiMenghitungEventHandler();
@@ -30,6 +30,9 @@ public partial class TumpukanKacang : Area3D
     private CharacterBody3D _pemain; // terisi selama Ucil berada di atas tumpukan
     private bool _sudahDihitung;
     private float _sisa;
+
+    private bool AdaSapu => GetTree().GetFirstNodeInGroup("pemain") is Node3D p && SapuLidi.YangDigenggam(p) != null;
+    public string Petunjuk => AdaSapu ? "Sapu kacang" : "";
 
     public override void _Ready()
     {
