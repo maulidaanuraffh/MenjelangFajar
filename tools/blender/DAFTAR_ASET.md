@@ -8,7 +8,7 @@
 | A-04 | Sajen | Alvin | `sajen.py` | `sajen.glb` | 1, 2, 3 |
 | A-05 | Pocong | Alvin | `pocong.py` | `pocong.glb` | Pembuka, 1, 2, 3 |
 | C-01 | Brankas | Maulida | `brankas.py` | `brankas.glb` | 3 |
-| C-02 | Meja kerja dan meja kecil | Maulida | `meja.py` | `meja.glb` | 3 |
+| C-02 | Meja kerja dan meja kecil | Maulida | `meja.py` | `meja.glb`, `meja_kecil.glb` | 3 |
 | C-03 | Jendela berkait | Maulida | `jendela.py` | `jendela.glb` | 3 |
 | C-04 | Sapu lidi | Maulida | `sapu.py` | `sapu.glb` | 3 |
 | C-05 | Buku Utang dan buku pengisi ruangan | Maulida | `buku.py` | `buku.glb`, `buku_*.glb` | 3 |

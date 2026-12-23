@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/meja_kecil.glb" id="1_e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.9, 0.15, 0.55)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(0.05, 0.6, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(0.05, 0.6, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(0.05, 0.6, 0.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5"]
+size = Vector3(0.05, 0.6, 0.05)
+
+[node name="MejaKecil" type="StaticBody3D"]
+editor_description = "Varian kecil C-02 untuk dapur dan ruang tengah. Depan menghadap -Z, kolong bebas 0,6 m."
+
+[node name="Model" parent="." instance=ExtResource("1_e")]
+
+[node name="TabrakDaun" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.675, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="TabrakKaki1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 0.3, -0.235)
+shape = SubResource("BoxShape3D_2")
+
+[node name="TabrakKaki2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 0.3, 0.235)
+shape = SubResource("BoxShape3D_3")
+
+[node name="TabrakKaki3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41, 0.3, -0.235)
+shape = SubResource("BoxShape3D_4")
+
+[node name="TabrakKaki4" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41, 0.3, 0.235)
+shape = SubResource("BoxShape3D_5")
