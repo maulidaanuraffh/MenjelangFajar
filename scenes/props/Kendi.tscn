@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kendi.glb" id="1_model"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+height = 0.36
+radius = 0.13
+
+[node name="Kendi" type="StaticBody3D"]
+editor_description = "A-02. Kendi gerabah di dapur (dekat lokasi kantong uang L1-1)."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Tabrak" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+shape = SubResource("CylinderShape3D_1")
