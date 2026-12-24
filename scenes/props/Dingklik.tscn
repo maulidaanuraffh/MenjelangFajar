@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/dingklik.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/interactables/Dingklik.cs" id="skrip_Dingklik"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.5, 0.35, 0.28)
+
+[node name="Dingklik" type="CharacterBody3D"]
+script = ExtResource("skrip_Dingklik")
+editor_description = "A-01. Pijakan 0,35 m untuk level 1 dan 3. Tahan E lalu gerakkan Ucil untuk menggeser (skrip sementara, milik Alvin nantinya)."
+collision_layer = 9
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Tabrak" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+shape = SubResource("BoxShape3D_1")

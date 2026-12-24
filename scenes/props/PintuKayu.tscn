@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_kayu"]
+albedo_color = Color(0.33, 0.2, 0.11, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="Mesh_daun"]
+material = SubResource("Mat_kayu")
+size = Vector3(1, 2.1, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_gagang"]
+size = Vector3(0.04, 0.14, 0.14)
+
+[sub_resource type="BoxShape3D" id="Bentuk_daun"]
+size = Vector3(1, 2.1, 0.06)
+
+[node name="PintuKayu" type="StaticBody3D"]
+editor_description = "Pintu tertutup 1 x 2,1 m, titik asal di tengah ambang bawah. Belum bisa dibuka."
+
+[node name="Daun" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("Mesh_daun")
+
+[node name="Gagang" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.95, 0)
+mesh = SubResource("Mesh_gagang")
+
+[node name="Tabrak" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("Bentuk_daun")

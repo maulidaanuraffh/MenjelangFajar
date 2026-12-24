@@ -1,13 +1,51 @@
-[gd_scene load_steps=3 format=3 uid="uid://bm125u05lt2v1"]
+[gd_scene load_steps=12 format=3 uid="uid://bm125u05lt2v1"]
 
 [ext_resource type="PackedScene" path="res://scenes/environment/struktur/RuangKerja_Struktur.tscn" id="1_struktur"]
 [ext_resource type="PackedScene" path="res://scenes/props/Pohon.tscn" id="2_pohon"]
+[ext_resource type="PackedScene" path="res://scenes/props/LemariArsip.tscn" id="11_prop"]
+[ext_resource type="PackedScene" path="res://scenes/props/Brankas.tscn" id="12_prop"]
+[ext_resource type="PackedScene" path="res://scenes/props/BukuUtang.tscn" id="13_prop"]
+[ext_resource type="PackedScene" path="res://scenes/props/MejaKerja.tscn" id="14_prop"]
+[ext_resource type="PackedScene" path="res://scenes/props/SapuLidi.tscn" id="15_prop"]
+[ext_resource type="PackedScene" path="res://scenes/props/JendelaKeluar.tscn" id="16_prop"]
+[ext_resource type="PackedScene" uid="uid://chad1s34okq23" path="res://assets/models/buku_tabungan.glb" id="17_buku"]
+[ext_resource type="PackedScene" uid="uid://3eikf02xad5s" path="res://assets/models/buku_tulis_merah.glb" id="18_buku"]
+[ext_resource type="PackedScene" uid="uid://cwosh7m10txmu" path="res://assets/models/buku_tulis_biru.glb" id="19_buku"]
 
 [node name="RuangKerja" type="Node3D"]
 
 [node name="RuangKerjaStruktur" parent="." instance=ExtResource("1_struktur")]
 
 [node name="Perabot" type="Node3D" parent="."]
+
+[node name="LemariArsip" parent="Perabot" instance=ExtResource("11_prop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20.25, 0, 16.34)
+
+[node name="Brankas" parent="Perabot" instance=ExtResource("12_prop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19.89, 0, 16.255)
+
+[node name="BukuUtang" parent="Perabot" instance=ExtResource("13_prop")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 19.8, 0.252, 16.325)
+
+[node name="MejaKerja" parent="Perabot" instance=ExtResource("14_prop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 23.6)
+
+[node name="SapuLidi" parent="Perabot" instance=ExtResource("15_prop")]
+transform = Transform3D(-0.57358, 0.81685, 0.06142, 0, -0.07498, 0.99719, 0.81915, 0.57196, 0.04301, 19.43957, 0.09, 23.34763)
+
+[node name="JendelaKeluar" parent="Perabot" instance=ExtResource("16_prop")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.55, 0, 19.5)
+
+[node name="BukuHias" type="Node3D" parent="Perabot"]
+
+[node name="buku_tabungan" parent="Perabot/BukuHias" instance=ExtResource("17_buku")]
+transform = Transform3D(0.97815, 0, 0.20791, 0, 1, 0, -0.20791, 0, 0.97815, 19.62, 0.78, 23.45)
+
+[node name="buku_tulis_merah" parent="Perabot/BukuHias" instance=ExtResource("18_buku")]
+transform = Transform3D(0.96593, 0, -0.25882, 0, 1, 0, 0.25882, 0, 0.96593, 20.02, 0.78, 23.5)
+
+[node name="buku_tulis_biru" parent="Perabot/BukuHias" instance=ExtResource("19_buku")]
+transform = Transform3D(0.99619, 0, 0.08716, 0, 1, 0, -0.08716, 0, 0.99619, 20.42, 0.78, 23.7)
 
 [node name="Pintu" type="Node3D" parent="."]
 

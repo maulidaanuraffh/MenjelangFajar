@@ -50,6 +50,19 @@ public partial class GameManager : Node
             KeMenu();
     }
 
+    /// <summary>
+    /// Dipanggil level saat siap. Hanya berpengaruh jika scene level dijalankan langsung
+    /// dari editor (F6), supaya Ulangi Level dan Esc tetap berfungsi.
+    /// </summary>
+    public void TandaiLevel(int indeks, bool akta = false)
+    {
+        if (LevelSekarang >= 0)
+            return;
+        LevelSekarang = indeks;
+        PunyaAkta = _aktaAwalLevel = akta;
+        Uang = _uangAwalLevel = indeks > 0 ? TargetUang[indeks - 1] : 0;
+    }
+
     public void MulaiBaru()
     {
         Uang = 0;

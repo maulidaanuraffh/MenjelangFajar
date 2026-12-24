@@ -6,7 +6,8 @@
 # masuk mengambil sapu lidi. Varian kecil untuk ruang tengah dan dapur.
 #
 # Cara pakai: Blender > Scripting > Open meja.py > Run Script.
-# Hasil: assets/models/meja.glb. Satuan meter, titik asal di tengah alas.
+# Hasil: assets/models/meja.glb (meja kerja) dan meja_kecil.glb.
+# Satuan meter, titik asal di tengah alas.
 # Laci (MejaKerja_Laci_1..3) adalah objek terpisah, bisa ditarik di sumbu Y.
 
 import bpy
@@ -121,11 +122,16 @@ def folder_skrip():
     return os.path.expanduser("~")
 
 
-def ekspor(nama_berkas):
+def ekspor(nama_berkas, objek):
+    """Ekspor hanya `objek` beserta anak-anaknya."""
     keluar = os.path.normpath(os.path.join(folder_skrip(), "..", "..", "assets", "models"))
     os.makedirs(keluar, exist_ok=True)
     jalur = os.path.join(keluar, nama_berkas)
-    bpy.ops.export_scene.gltf(filepath=jalur, export_format='GLB')
+    bpy.ops.object.select_all(action='DESELECT')
+    objek.select_set(True)
+    for anak in objek.children:
+        anak.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=jalur, export_format='GLB', use_selection=True)
     print("Diekspor:", jalur)
 
 
@@ -133,8 +139,9 @@ if __name__ == "__main__":
     kosongkan_adegan()
     kerja = buat_meja("MejaKerja", 1.40, 0.70, TINGGI, laci=True)
     kecil = buat_meja("MejaKecil", 0.90, 0.55, 0.75, laci=False)
-    kecil.location = (1.4, 0, 0)   # hanya untuk pratinjau; atur ulang di Godot
     for ob in bpy.data.objects:
         if ob.parent is None:
             print("  %-12s dimensi %s" % (ob.name, tuple(round(v, 3) for v in ob.dimensions)))
-    ekspor("meja.glb")
+    ekspor("meja.glb", kerja)
+    ekspor("meja_kecil.glb", kecil)
+    kecil.location = (1.4, 0, 0)   # digeser setelah ekspor, hanya untuk pratinjau
