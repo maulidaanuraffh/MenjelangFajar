@@ -1,5 +1,5 @@
 """
-Radio Baterai (Menjelang Fajar - Propleyer 2A)
+B-03 Radio Baterai (Menjelang Fajar - Propleyer 2A)
 Pembuat : Callista Rahma Putri (251511004)
 Target  : Blender 3.6+
 
