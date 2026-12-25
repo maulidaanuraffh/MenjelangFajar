@@ -1,0 +1,14 @@
+# Daftar aset Python
+
+| Kode | Aset | Pembuat | Skrip | Hasil ekspor | Level |
+|---|---|---|---|---|---|
+| A-01 | Dingklik | Alvin | `dingklik.py` | `dingklik.glb` | 1, 3 |
+| A-02 | Kendi | Alvin | `kendi.py` | `kendi.glb` | 1 |
+| A-03 | Celengan ayam | Alvin | `celengan.py` | `celengan.glb` | 1 |
+| A-04 | Sajen | Alvin | `sajen.py` | `sajen.glb` | 1, 2, 3 |
+| A-05 | Pocong | Alvin | `pocong.py` | `pocong.glb` | Pembuka, 1, 2, 3 |
+| C-01 | Brankas | Maulida | `brankas.py` | `brankas.glb` | 3 |
+| C-02 | Meja kerja dan meja kecil | Maulida | `meja.py` | `meja.glb`, `meja_kecil.glb` | 3 |
+| C-03 | Jendela berkait | Maulida | `jendela.py` | `jendela.glb` | 3 |
+| C-04 | Sapu lidi | Maulida | `sapu.py` | `sapu.glb` | 3 |
+| C-05 | Buku Utang dan buku pengisi ruangan | Maulida | `buku.py` | `buku.glb`, `buku_*.glb` | 3 |
