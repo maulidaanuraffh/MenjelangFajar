@@ -13,10 +13,20 @@ public partial class KaitJendela : Area3D, IBisaInteraksi
     /// <summary>Dibuka kuncinya oleh level setelah Buku Utang diambil.</summary>
     public bool Terkunci { get; set; } = true;
 
+    public bool SudahDibuka => _dibuka;
+
     private bool _dibuka;
 
     public string Petunjuk => _dibuka ? "" : Terkunci ? "Buku Utang belum diambil" : "Buka kait jendela";
     public bool Siap => !Terkunci;
+
+    /// <summary>E boleh ditahan sejak sebelum melompat, tidak harus ditekan tepat saat melayang.</summary>
+    public override void _PhysicsProcess(double delta)
+    {
+        if (!Terkunci && !_dibuka && Input.IsActionPressed("interact")
+            && GetTree().GetFirstNodeInGroup("pemain") is PlayerController pemain && pemain.TargetInteraksi == this)
+            Interaksi(pemain);
+    }
 
     public void Interaksi(Node3D pemain)
     {

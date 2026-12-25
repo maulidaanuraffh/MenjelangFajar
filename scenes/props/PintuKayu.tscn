@@ -1,4 +1,6 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/PintuTerkunci.cs" id="skrip_pintu"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_kayu"]
 albedo_color = Color(0.33, 0.2, 0.11, 1)
@@ -14,8 +16,11 @@ size = Vector3(0.04, 0.14, 0.14)
 [sub_resource type="BoxShape3D" id="Bentuk_daun"]
 size = Vector3(1, 2.1, 0.06)
 
+[sub_resource type="BoxShape3D" id="Bentuk_jangkauan"]
+size = Vector3(1, 2.1, 0.12)
+
 [node name="PintuKayu" type="StaticBody3D"]
-editor_description = "Pintu tertutup 1 x 2,1 m, titik asal di tengah ambang bawah. Belum bisa dibuka."
+editor_description = "Pintu tertutup 1 x 2,1 m, titik asal di tengah ambang bawah. Terkunci, tidak bisa dibuka."
 
 [node name="Daun" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
@@ -28,3 +33,13 @@ mesh = SubResource("Mesh_gagang")
 [node name="Tabrak" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 shape = SubResource("Bentuk_daun")
+
+[node name="Jangkauan" type="Area3D" parent="."]
+script = ExtResource("skrip_pintu")
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+
+[node name="Bentuk" type="CollisionShape3D" parent="Jangkauan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("Bentuk_jangkauan")
