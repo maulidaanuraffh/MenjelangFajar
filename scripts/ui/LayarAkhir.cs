@@ -15,10 +15,14 @@ public partial class LayarAkhir : CanvasLayer
         GetNode<Button>("%TombolMenu").Pressed += () => GameManager.Instance.KeMenu();
     }
 
-    public void Tampilkan(string judul, string isi, string tombol, Action aksi)
+    /// <param name="cap">Tulisan di dalam cap merah, misalnya sisa waktu. Kosong berarti tanpa cap.</param>
+    public void Tampilkan(string judul, string isi, string tombol, Action aksi, string cap = "")
     {
         GetNode<Label>("%Judul").Text = judul;
         GetNode<Label>("%Isi").Text = isi;
+        var labelCap = GetNode<Label>("%Cap");
+        labelCap.Text = cap;
+        labelCap.Visible = cap != "";
         var utama = GetNode<Button>("%TombolUtama");
         utama.Text = tombol;
         _aksi = aksi;

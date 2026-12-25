@@ -1,0 +1,68 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MenuJeda.cs" id="1_skrip"]
+
+[node name="MenuJeda" type="CanvasLayer"]
+process_mode = 3
+layer = 9
+script = ExtResource("1_skrip")
+editor_description = "Dipasang otomatis oleh GameManager di semua level. Skrip menyembunyikannya sampai Esc ditekan."
+
+[node name="Gelap" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.08, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(420, 0)
+
+[node name="Kolom" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="Judul" type="Label" parent="Panel/Kolom"]
+layout_mode = 2
+theme_type_variation = &"Judul"
+text = "Jeda"
+horizontal_alignment = 1
+
+[node name="Garis" type="HSeparator" parent="Panel/Kolom"]
+layout_mode = 2
+
+[node name="TombolLanjutkan" type="Button" parent="Panel/Kolom"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(260, 0)
+size_flags_horizontal = 4
+text = "Lanjutkan"
+
+[node name="TombolUlangi" type="Button" parent="Panel/Kolom"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(260, 0)
+size_flags_horizontal = 4
+text = "Ulangi Level"
+
+[node name="TombolMenu" type="Button" parent="Panel/Kolom"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(260, 0)
+size_flags_horizontal = 4
+text = "Keluar ke Menu"

@@ -1,0 +1,280 @@
+[gd_resource type="Theme" load_steps=24 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/ui/kertas.png" id="kertas"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/tombol.png" id="tombol"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/bingkai.png" id="bingkai"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/stempel.png" id="stempel"]
+[ext_resource type="FontFile" path="res://assets/fonts/Manrope.ttf" id="manrope"]
+[ext_resource type="FontFile" path="res://assets/fonts/InknutAntiqua-SemiBold.ttf" id="inknut"]
+
+[sub_resource type="FontVariation" id="Isi"]
+base_font = ExtResource("manrope")
+variation_opentype = { 2003265652: 600 }
+
+[sub_resource type="FontVariation" id="IsiTebal"]
+base_font = ExtResource("manrope")
+variation_opentype = { 2003265652: 750 }
+
+[sub_resource type="FontVariation" id="Judul"]
+base_font = ExtResource("inknut")
+spacing_top = -14
+spacing_bottom = -14
+
+[sub_resource type="FontVariation" id="Angka"]
+base_font = ExtResource("manrope")
+opentype_features = { 1953396077: 1 }
+variation_opentype = { 2003265652: 800 }
+
+[sub_resource type="StyleBoxTexture" id="Tombol"]
+content_margin_left = 28.0
+content_margin_top = 13.0
+content_margin_right = 28.0
+content_margin_bottom = 13.0
+texture = ExtResource("tombol")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(0.9, 0.87, 0.82, 1)
+
+[sub_resource type="StyleBoxTexture" id="TombolSorot"]
+content_margin_left = 28.0
+content_margin_top = 13.0
+content_margin_right = 28.0
+content_margin_bottom = 13.0
+texture = ExtResource("tombol")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(1.1, 1.05, 0.95, 1)
+
+[sub_resource type="StyleBoxTexture" id="TombolTekan"]
+content_margin_left = 28.0
+content_margin_top = 13.0
+content_margin_right = 28.0
+content_margin_bottom = 13.0
+texture = ExtResource("tombol")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(0.74, 0.68, 0.6, 1)
+
+[sub_resource type="StyleBoxTexture" id="TombolMati"]
+content_margin_left = 28.0
+content_margin_top = 13.0
+content_margin_right = 28.0
+content_margin_bottom = 13.0
+texture = ExtResource("tombol")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(0.55, 0.54, 0.56, 0.55)
+
+[sub_resource type="StyleBoxTexture" id="Kertas"]
+content_margin_left = 30.0
+content_margin_top = 20.0
+content_margin_right = 30.0
+content_margin_bottom = 20.0
+texture = ExtResource("kertas")
+texture_margin_left = 28.0
+texture_margin_top = 28.0
+texture_margin_right = 28.0
+texture_margin_bottom = 28.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="Bingkai"]
+content_margin_left = 52.0
+content_margin_top = 44.0
+content_margin_right = 52.0
+content_margin_bottom = 44.0
+texture = ExtResource("bingkai")
+texture_margin_left = 48.0
+texture_margin_top = 48.0
+texture_margin_right = 48.0
+texture_margin_bottom = 48.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="Stempel"]
+content_margin_left = 18.0
+content_margin_top = 6.0
+content_margin_right = 18.0
+content_margin_bottom = 6.0
+texture = ExtResource("stempel")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+modulate_color = Color(1.5, 1.6, 1.5, 1)
+
+[sub_resource type="StyleBoxTexture" id="StempelKertas"]
+content_margin_left = 18.0
+content_margin_top = 8.0
+content_margin_right = 18.0
+content_margin_bottom = 8.0
+texture = ExtResource("stempel")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxFlat" id="Fokus"]
+content_margin_left = 28.0
+content_margin_top = 13.0
+content_margin_right = 28.0
+content_margin_bottom = 13.0
+bg_color = Color(0, 0, 0, 0)
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.93, 0.74, 0.36, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxFlat" id="Gelap"]
+content_margin_left = 14.0
+content_margin_top = 6.0
+content_margin_right = 14.0
+content_margin_bottom = 6.0
+bg_color = Color(0.04, 0.05, 0.1, 0.62)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="BatangLatar"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.04, 0.05, 0.1, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.89, 0.76, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="BatangIsi"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.78, 0.16, 0.11, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxLine" id="Garis"]
+color = Color(0.17, 0.1, 0.07, 0.55)
+thickness = 2
+
+[resource]
+default_font = SubResource("Isi")
+default_font_size = 20
+Button/colors/font_color = Color(0.17, 0.1, 0.07, 1)
+Button/colors/font_disabled_color = Color(0.1, 0.08, 0.08, 0.65)
+Button/colors/font_focus_color = Color(0.17, 0.1, 0.07, 1)
+Button/colors/font_hover_color = Color(0.6, 0.09, 0.07, 1)
+Button/colors/font_hover_pressed_color = Color(0.6, 0.09, 0.07, 1)
+Button/colors/font_pressed_color = Color(0.6, 0.09, 0.07, 1)
+Button/font_sizes/font_size = 22
+Button/fonts/font = SubResource("Judul")
+Button/styles/disabled = SubResource("TombolMati")
+Button/styles/focus = SubResource("Fokus")
+Button/styles/hover = SubResource("TombolSorot")
+Button/styles/normal = SubResource("Tombol")
+Button/styles/pressed = SubResource("TombolTekan")
+HSeparator/constants/separation = 12
+HSeparator/styles/separator = SubResource("Garis")
+Label/colors/font_color = Color(0.95, 0.89, 0.76, 1)
+Label/colors/font_outline_color = Color(0.04, 0.05, 0.1, 1)
+PanelContainer/styles/panel = SubResource("Bingkai")
+PanelKertas/base_type = &"PanelContainer"
+PanelKertas/styles/panel = SubResource("Kertas")
+ProgressBar/colors/font_color = Color(0.95, 0.89, 0.76, 1)
+ProgressBar/font_sizes/font_size = 16
+ProgressBar/styles/background = SubResource("BatangLatar")
+ProgressBar/styles/fill = SubResource("BatangIsi")
+VBoxContainer/constants/separation = 14
+JudulGame/base_type = &"Label"
+JudulGame/colors/font_color = Color(0.95, 0.89, 0.76, 1)
+JudulGame/constants/outline_size = 10
+JudulGame/font_sizes/font_size = 66
+JudulGame/fonts/font = SubResource("Judul")
+Judul/base_type = &"Label"
+Judul/colors/font_color = Color(0.17, 0.1, 0.07, 1)
+Judul/font_sizes/font_size = 42
+Judul/fonts/font = SubResource("Judul")
+Subjudul/base_type = &"Label"
+Subjudul/colors/font_color = Color(0.17, 0.1, 0.07, 1)
+Subjudul/font_sizes/font_size = 26
+Subjudul/fonts/font = SubResource("Judul")
+TeksKertas/base_type = &"Label"
+TeksKertas/colors/font_color = Color(0.17, 0.1, 0.07, 1)
+TeksKertas/font_sizes/font_size = 20
+TeksKertas/fonts/font = SubResource("Isi")
+CapMerah/base_type = &"Label"
+CapMerah/colors/font_color = Color(0.6, 0.09, 0.07, 1)
+CapMerah/font_sizes/font_size = 20
+CapMerah/fonts/font = SubResource("IsiTebal")
+CapMerah/styles/normal = SubResource("StempelKertas")
+HudWaktu/base_type = &"Label"
+HudWaktu/colors/font_color = Color(0.95, 0.89, 0.76, 1)
+HudWaktu/constants/outline_size = 8
+HudWaktu/font_sizes/font_size = 36
+HudWaktu/fonts/font = SubResource("Angka")
+HudWaktuKritis/base_type = &"Label"
+HudWaktuKritis/colors/font_color = Color(1, 0.47, 0.36, 1)
+HudWaktuKritis/constants/outline_size = 8
+HudWaktuKritis/font_sizes/font_size = 36
+HudWaktuKritis/fonts/font = SubResource("Angka")
+HudWaktuKritis/styles/normal = SubResource("Stempel")
+HudTujuan/base_type = &"Label"
+HudTujuan/colors/font_color = Color(0.95, 0.89, 0.76, 1)
+HudTujuan/font_sizes/font_size = 20
+HudTujuan/fonts/font = SubResource("Isi")
+HudTujuan/styles/normal = SubResource("Gelap")
+HudInteraksi/base_type = &"Label"
+HudInteraksi/colors/font_color = Color(0.95, 0.89, 0.76, 1)
+HudInteraksi/constants/outline_size = 7
+HudInteraksi/font_sizes/font_size = 20
+HudInteraksi/fonts/font = SubResource("IsiTebal")
+HudPesan/base_type = &"Label"
+HudPesan/colors/font_color = Color(0.17, 0.1, 0.07, 1)
+HudPesan/font_sizes/font_size = 20
+HudPesan/fonts/font = SubResource("Isi")
+HudPesan/styles/normal = SubResource("Kertas")

@@ -3,14 +3,14 @@ using Godot;
 namespace MenjelangFajar;
 
 /// <summary>
-/// Alur level 3: panel, brankas, Buku Utang, pelarian paling lama 30 detik, lalu epilog
+/// Alur level 3: panel, brankas, Buku Utang, pelarian paling lama 40 detik, lalu epilog
 /// yang ditentukan oleh Akta Tanah Sitaan.
 /// </summary>
 public partial class Level3 : Node3D
 {
     private const string Perabot = "Rumah/RuangKerja/Perabot/";
 
-    [Export] public float BatasPelarian = 30.0f;
+    [Export] public float BatasPelarian = 40.0f;
 
     /// <summary>Hanya berlaku saat level3.tscn dijalankan langsung (F6), untuk melihat epilog kedua.</summary>
     [Export] public bool UjiDenganAkta;
@@ -52,7 +52,7 @@ public partial class Level3 : Node3D
         _kait.Terkunci = false;
         if (IsInstanceValid(_sajen))
             _sajen.Terkunci = true;
-        _hud.AturTujuan("Kabur lewat jendela");
+        _hud.AturTujuan("Cari jalan keluar");
         _hud.Pesan("Pocong: “Cil, cepat keluar!”", 4);
     }
 
@@ -85,8 +85,8 @@ public partial class Level3 : Node3D
         string isi = akta
             ? "Uang warga kembali, dan Buku Utang membuktikan kecurangan Juragan Broto. Dengan Akta Tanah Sitaan sebagai bukti, warga juga mendapatkan tanah mereka lagi. Juragan kehilangan kekayaannya."
             : "Uang warga kembali, dan Buku Utang membuktikan kecurangan Juragan Broto. Warga bebas dari utang, tetapi tanpa akta, tanah mereka masih dikuasai Juragan.";
-        _layar.Tampilkan(judul, $"{isi}\n\nSisa waktu {WaktuLevel.Tulis(_waktu.Sisa)}",
-            "Main Lagi", GameManager.Instance.MulaiBaru);
+        _layar.Tampilkan(judul, isi, "Main Lagi", GameManager.Instance.MulaiBaru,
+            $"SISA WAKTU {WaktuLevel.Tulis(_waktu.Sisa)}");
     }
 
     private void Kesiangan()

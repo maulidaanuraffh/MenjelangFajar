@@ -1,0 +1,458 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" path="res://assets/themes/surat_utang.tres" id="1_tema"]
+[ext_resource type="Script" path="res://scripts/ui/PratinjauTema.cs" id="2_skrip"]
+[ext_resource type="PackedScene" path="res://scenes/environment/area/RuangKerja.tscn" id="3_ruang"]
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.45, 0.48, 0.7, 1)
+ambient_light_energy = 0.5
+
+[node name="PratinjauTema" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_tema")
+script = ExtResource("2_skrip")
+editor_description = "Hanya untuk melihat tema, tidak dipakai di permainan. Jalankan dengan F6, lalu tekan panah kiri atau kanan."
+
+[node name="Dunia" type="Node3D" parent="."]
+
+[node name="RuangKerja" parent="Dunia" instance=ExtResource("3_ruang")]
+
+[node name="Langit" type="WorldEnvironment" parent="Dunia"]
+environment = SubResource("Env")
+
+[node name="Lampu" type="OmniLight3D" parent="Dunia"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.3, 2.6, 20.6)
+light_color = Color(1, 0.82, 0.58, 1)
+light_energy = 1.2
+omni_range = 7.0
+
+[node name="Kamera" type="Camera3D" parent="Dunia"]
+transform = Transform3D(-0.19151, -0.07031, 0.97897, 0.00000, 0.99743, 0.07163, -0.98149, 0.01372, -0.19102, 22.10000, 1.35000, 20.40000)
+current = true
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="Latar" type="ColorRect" parent="Menu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0.07, 0.08, 0.15, 1)
+
+[node name="Judul" type="Label" parent="Menu"]
+theme_type_variation = &"JudulGame"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0.0
+offset_top = 96.0
+offset_right = 0.0
+offset_bottom = 196.0
+text = "Menjelang Fajar"
+horizontal_alignment = 1
+
+[node name="Kolom" type="VBoxContainer" parent="Menu"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -150.0
+offset_top = 300.0
+offset_right = 150.0
+offset_bottom = 560.0
+
+[node name="Mulai" type="Button" parent="Menu/Kolom"]
+layout_mode = 2
+text = "Mulai"
+
+[node name="Kredit" type="Button" parent="Menu/Kolom"]
+layout_mode = 2
+text = "Kredit"
+disabled = true
+
+[node name="Keluar" type="Button" parent="Menu/Kolom"]
+layout_mode = 2
+text = "Keluar"
+
+[node name="Hud" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="Waktu" type="Label" parent="Hud"]
+theme_type_variation = &"HudWaktu"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -80.0
+offset_top = 18.0
+offset_right = 80.0
+offset_bottom = 66.0
+text = "3:12"
+horizontal_alignment = 1
+
+[node name="Tujuan" type="Label" parent="Hud"]
+theme_type_variation = &"HudTujuan"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -230.0
+offset_top = 22.0
+offset_right = -24.0
+offset_bottom = 58.0
+grow_horizontal = 0
+text = "Cari Buku Utang"
+horizontal_alignment = 1
+
+[node name="Interaksi" type="Label" parent="Hud"]
+theme_type_variation = &"HudInteraksi"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = 30.0
+offset_right = 300.0
+offset_bottom = 62.0
+text = "[E] Buka brankas"
+horizontal_alignment = 1
+
+[node name="Bidik" type="ColorRect" parent="Hud"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+color = Color(1, 1, 1, 0.85)
+
+[node name="Pesan" type="Label" parent="Hud"]
+theme_type_variation = &"HudPesan"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -400.0
+offset_top = -150.0
+offset_right = 400.0
+offset_bottom = -60.0
+grow_vertical = 0
+text = "Pocong: “Kalau Juragan repot-repot menebar kacang di situ, apa yang dia lindungi?”"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="LabelCuriga" type="Label" parent="Hud"]
+theme_type_variation = &"HudInteraksi"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 26.0
+offset_top = 18.0
+offset_right = 220.0
+offset_bottom = 44.0
+text = "Kecurigaan"
+
+[node name="Curiga" type="ProgressBar" parent="Hud"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0
+anchor_top = 0
+anchor_right = 0
+anchor_bottom = 0
+offset_left = 26.0
+offset_top = 50.0
+offset_right = 226.0
+offset_bottom = 68.0
+value = 40.0
+show_percentage = false
+
+[node name="HudKritis" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="Waktu" type="Label" parent="HudKritis"]
+theme_type_variation = &"HudWaktuKritis"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = -75.0
+offset_top = 14.0
+offset_right = 75.0
+offset_bottom = 74.0
+text = "0:28"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tujuan" type="Label" parent="HudKritis"]
+theme_type_variation = &"HudTujuan"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -230.0
+offset_top = 22.0
+offset_right = -24.0
+offset_bottom = 58.0
+grow_horizontal = 0
+text = "Cari jalan keluar"
+horizontal_alignment = 1
+
+[node name="Interaksi" type="Label" parent="HudKritis"]
+theme_type_variation = &"HudInteraksi"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = 30.0
+offset_right = 300.0
+offset_bottom = 62.0
+text = "Pintunya terkunci"
+horizontal_alignment = 1
+
+[node name="Bidik" type="ColorRect" parent="HudKritis"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+color = Color(1, 1, 1, 0.85)
+
+[node name="Pesan" type="Label" parent="HudKritis"]
+theme_type_variation = &"HudPesan"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -180.0
+offset_top = -122.0
+offset_right = 180.0
+offset_bottom = -60.0
+grow_vertical = 0
+text = "Pocong: “Cil, cepat keluar!”"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Jeda" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="Gelap" type="ColorRect" parent="Jeda"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0.03, 0.04, 0.08, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="Jeda"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -100.0
+offset_right = 210.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Kolom" type="VBoxContainer" parent="Jeda/Panel"]
+layout_mode = 2
+
+[node name="Judul" type="Label" parent="Jeda/Panel/Kolom"]
+theme_type_variation = &"Judul"
+layout_mode = 2
+text = "Jeda"
+horizontal_alignment = 1
+
+[node name="Garis" type="HSeparator" parent="Jeda/Panel/Kolom"]
+layout_mode = 2
+
+[node name="Lanjutkan" type="Button" parent="Jeda/Panel/Kolom"]
+layout_mode = 2
+text = "Lanjutkan"
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(260, 0)
+
+[node name="UlangiLevel" type="Button" parent="Jeda/Panel/Kolom"]
+layout_mode = 2
+text = "Ulangi Level"
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(260, 0)
+
+[node name="KeluarkeMenu" type="Button" parent="Jeda/Panel/Kolom"]
+layout_mode = 2
+text = "Keluar ke Menu"
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(260, 0)
+
+[node name="LayarAkhir" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="Gelap" type="ColorRect" parent="LayarAkhir"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+color = Color(0.03, 0.04, 0.08, 0.72)
+
+[node name="Panel" type="PanelContainer" parent="LayarAkhir"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -100.0
+offset_right = 380.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Kolom" type="VBoxContainer" parent="LayarAkhir/Panel"]
+layout_mode = 2
+
+[node name="Judul" type="Label" parent="LayarAkhir/Panel/Kolom"]
+theme_type_variation = &"Judul"
+layout_mode = 2
+text = "Utang Lunas"
+horizontal_alignment = 1
+
+[node name="Garis" type="HSeparator" parent="LayarAkhir/Panel/Kolom"]
+layout_mode = 2
+
+[node name="Isi" type="Label" parent="LayarAkhir/Panel/Kolom"]
+theme_type_variation = &"TeksKertas"
+layout_mode = 2
+text = "Uang warga kembali, dan Buku Utang membuktikan kecurangan Juragan Broto. Warga bebas dari utang, tetapi tanpa akta, tanah mereka masih dikuasai Juragan."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Sisa" type="Label" parent="LayarAkhir/Panel/Kolom"]
+theme_type_variation = &"CapMerah"
+layout_mode = 2
+text = "SISA WAKTU 0:25"
+size_flags_horizontal = 4
+
+[node name="MainLagi" type="Button" parent="LayarAkhir/Panel/Kolom"]
+layout_mode = 2
+text = "Main Lagi"
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(260, 0)
+
+[node name="KeluarkeMenu" type="Button" parent="LayarAkhir/Panel/Kolom"]
+layout_mode = 2
+text = "Keluar ke Menu"
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(260, 0)

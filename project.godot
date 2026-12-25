@@ -30,6 +30,10 @@ window/stretch/mode="canvas_items"
 
 project/assembly_name="MenjelangFajar"
 
+[gui]
+
+theme/custom="res://assets/themes/surat_utang.tres"
+
 [input]
 
 move_forward={

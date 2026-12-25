@@ -17,6 +17,7 @@ public partial class GameManager : Node
     [Signal] public delegate void KunciBerubahEventHandler(bool punyaKunci);
 
     public const string JalurMenu = "res://scenes/ui/MainMenu.tscn";
+    public const string JalurJeda = "res://scenes/ui/MenuJeda.tscn";
 
     public static readonly string[] JalurLevel =
     {
@@ -41,18 +42,24 @@ public partial class GameManager : Node
     {
         Instance = this;
         ProcessMode = ProcessModeEnum.Always; // tetap jalan saat permainan dijeda
+        AddChild(GD.Load<PackedScene>(JalurJeda).Instantiate());
     }
 
-    public override void _UnhandledInput(InputEvent @event)
+    /// <summary>Benar di level mana pun, termasuk level yang dijalankan langsung dengan F6.</summary>
+    public bool SedangDiLevel
     {
-        // Sementara, sampai menu jeda dibuat: Esc di dalam level kembali ke menu utama.
-        if (LevelSekarang >= 0 && @event.IsActionPressed("pause"))
-            KeMenu();
+        get
+        {
+            int indeks = System.Array.IndexOf(JalurLevel, GetTree().CurrentScene?.SceneFilePath);
+            if (indeks >= 0)
+                TandaiLevel(indeks);
+            return indeks >= 0;
+        }
     }
 
     /// <summary>
     /// Dipanggil level saat siap. Hanya berpengaruh jika scene level dijalankan langsung
-    /// dari editor (F6), supaya Ulangi Level dan Esc tetap berfungsi.
+    /// dari editor (F6), supaya Ulangi Level tetap berfungsi.
     /// </summary>
     public void TandaiLevel(int indeks, bool akta = false)
     {
