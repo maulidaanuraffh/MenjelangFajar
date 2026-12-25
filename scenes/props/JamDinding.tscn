@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/jam_dinding.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/environment/JamDinding.cs" id="skrip"]
+
+[node name="JamDinding" type="Node3D"]
+script = ExtResource("skrip")
+editor_description = "C-06. Titik asal di sisi belakang, muka menghadap -Z. Jarumnya mengikuti WaktuLevel."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]

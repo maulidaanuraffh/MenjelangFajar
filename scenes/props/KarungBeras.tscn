@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/karung_beras.glb" id="1_model"]
+
+[sub_resource type="CylinderShape3D" id="Bentuk_0"]
+height = 0.62
+radius = 0.225
+
+[node name="KarungBeras" type="StaticBody3D"]
+editor_description = "C-06. Karung beras sitaan, label menghadap -Z."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Tabrak1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31, 0)
+shape = SubResource("Bentuk_0")

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/peti_kayu.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="Bentuk_0"]
+size = Vector3(0.82, 0.48, 0.48)
+
+[node name="PetiKayu" type="StaticBody3D"]
+editor_description = "C-06. Peti sitaan bergembok, depan menghadap -Z. Tidak bisa dibuka."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Tabrak1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+shape = SubResource("Bentuk_0")
