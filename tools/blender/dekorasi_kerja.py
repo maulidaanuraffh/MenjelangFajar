@@ -248,8 +248,6 @@ def potret_juragan():
         b.append(cakram(0.012, 0.006, (0.16 * math.cos(a), 0.034, -0.13 - 0.12 * math.sin(a)), emas, 8))
     b.append(cakram(0.030, 0.008, (0, 0.036, -0.268), emas, 14))
     b.append(cakram(0.016, 0.010, (0, 0.038, -0.268), merah, 10))
-    b.append(balok((0.46, 0.012, 0.075), (0, 0.060, -0.545), hitam))
-    b.append(teks("JURAGAN BROTO", 0.048, (0, 0.067, -0.545), krem))
     return gabung(b, "PotretJuragan")
 
 
@@ -429,13 +427,13 @@ def karung_beras():
 
 
 def peti_kayu():
-    """Peti 0,80 x 0,46 x 0,50 m dengan tutup melengkung dan gembok."""
+    """Peti 0,82 x 0,48 x 0,50 m berisi kain sarung. Tutupnya objek anak dengan poros di engsel."""
     kayu = bahan("Kayu_Peti", (0.36, 0.20, 0.09), kasar=0.7)
     tua = bahan("Kayu_Jati_Tua", (0.20, 0.10, 0.04), kasar=0.6)
     besi = bahan("Besi", (0.35, 0.35, 0.37), logam=0.8, kasar=0.45)
     emas = bahan("Kuningan", (0.80, 0.58, 0.20), logam=1.0, kasar=0.3)
 
-    def tutup(lebar, ry, rz, mat, x=0):
+    def lengkung(lebar, ry, rz, mat, x=0):
         n, t = 10, []
         for s in (-1, 1):
             t += [(x + s * lebar / 2, ry * math.cos(PI * i / n), 0.32 + rz * math.sin(PI * i / n)) for i in range(n + 1)]
@@ -443,22 +441,41 @@ def peti_kayu():
         muka = [tuple(range(m)), tuple(range(m, 2 * m)), (0, n, m + n, m)]
         muka += [(i, i + 1, m + i + 1, m + i) for i in range(n)]
         return dari_titik(t, muka, mat)
-    b = [balok((0.78, 0.44, 0.10), (0, 0, 0.07 + i * 0.102), kayu if i % 2 else tua) for i in range(3)]
-    b.append(balok((0.82, 0.48, 0.03), (0, 0, 0.015), tua))
-    b.append(tutup(0.78, 0.22, 0.17, kayu))
-    b.append(balok((0.80, 0.46, 0.025), (0, 0, 0.32), tua))
+
+    b = [balok((0.82, 0.48, 0.03), (0, 0, 0.015), tua)]
+    for i in range(3):                                           # papan dinding, berongga di tengah
+        mat, z = (kayu if i % 2 else tua), 0.065 + i * 0.096
+        b += [balok((0.78, 0.03, 0.094), (0, y, z), mat) for y in (-0.205, 0.205)]
+        b += [balok((0.03, 0.38, 0.094), (x, 0, z), mat) for x in (-0.375, 0.375)]
     for x in (-0.28, 0.28):
-        b.append(balok((0.05, 0.455, 0.30), (x, 0, 0.165), besi))
-        b.append(tutup(0.05, 0.229, 0.179, besi, x))
-        for z in (0.07, 0.17, 0.27):
-            b.append(cakram(0.010, 0.012, (x, 0.231, z), emas, 8))
-    b.append(balok((0.09, 0.02, 0.11), (0, 0.232, 0.30), besi))
-    b.append(balok((0.07, 0.035, 0.065), (0, 0.255, 0.255), emas))
-    for x in (-0.022, 0.022):
-        b.append(balok((0.010, 0.010, 0.04), (x, 0.255, 0.305), besi))
-    b.append(balok((0.054, 0.010, 0.010), (0, 0.255, 0.325), besi))
-    b.append(balok((0.010, 0.004, 0.025), (0, 0.274, 0.25), tua))
-    return gabung(b, "PetiKayu")
+        b += [balok((0.05, 0.008, 0.28), (x, y, 0.165), besi) for y in (-0.223, 0.223)]
+        b += [cakram(0.010, 0.012, (x, 0.231, z), emas, 8) for z in (0.07, 0.17, 0.27)]
+    b.append(balok((0.07, 0.035, 0.065), (0, 0.255, 0.225), emas))   # gembok tertinggal di badan
+    b += [balok((0.010, 0.010, 0.035), (x, 0.255, 0.272), besi) for x in (-0.022, 0.022)]
+    b.append(balok((0.054, 0.010, 0.010), (0, 0.255, 0.292), besi))
+    b.append(balok((0.010, 0.004, 0.025), (0, 0.274, 0.22), tua))
+    # isi: tumpukan sarung terlipat
+    b.append(balok((0.71, 0.37, 0.12), (0, 0, 0.09), bahan("Kain_Krem", (0.66, 0.54, 0.36), kasar=0.95)))
+    sarung = [((0.12, 0.24, 0.20), (0.70, 0.62, 0.40)), ((0.40, 0.07, 0.08), (0.75, 0.55, 0.22)), ((0.10, 0.13, 0.32), (0.62, 0.66, 0.74))]
+    for i, (dasar, lurik) in enumerate(sarung):
+        d, l = bahan("Sarung_%d" % i, dasar, kasar=0.95), bahan("Sarung_Lurik_%d" % i, lurik, kasar=0.95)
+        x, a = -0.235 + i * 0.235, (0.05, -0.04, 0.03)[i]
+        for k in range(2):
+            b.append(balok((0.215 - 0.008 * k, 0.31 - 0.012 * k, 0.034), (x, 0, 0.168 + 0.036 * k), d, (0, 0, a)))
+        for k in range(3):
+            g = -0.07 + 0.07 * k
+            b.append(balok((0.012, 0.299, 0.002), (x + g * math.cos(a), g * math.sin(a), 0.2222), l, (0, 0, a)))
+            g = -0.10 + 0.10 * k
+            b.append(balok((0.207, 0.010, 0.002), (x - g * math.sin(a), g * math.cos(a), 0.2228), l, (0, 0, a)))
+    badan = gabung(b, "PetiKayu")
+
+    c = [lengkung(0.78, 0.22, 0.17, kayu), balok((0.80, 0.46, 0.022), (0, 0, 0.322), tua)]
+    c.append(balok((0.68, 0.34, 0.006), (0, 0, 0.309), kayu))
+    c += [lengkung(0.05, 0.229, 0.179, besi, x) for x in (-0.28, 0.28)]
+    c.append(balok((0.07, 0.012, 0.09), (0, 0.236, 0.300), besi))
+    tutup = gabung(c, "PetiKayu_Tutup", (0, -0.22, 0.31))
+    tutup.parent = badan
+    return badan
 
 
 def guci():
@@ -504,6 +521,78 @@ def tanaman_pot():
     return gabung(b, "TanamanPot")
 
 
+def bangku_kayu():
+    """Bangku tunggu 1,5 x 0,42 x 0,85 m bersandaran jeruji, dudukan di 0,42 m."""
+    kayu = bahan("Kayu_Jati", (0.30, 0.16, 0.07), kasar=0.55)
+    tua = bahan("Kayu_Jati_Tua", (0.20, 0.10, 0.04), kasar=0.6)
+    b = [balok((1.44, 0.125, 0.035), (0, -0.115 + i * 0.133, 0.40), kayu) for i in range(3)]
+    b += [balok((1.36, 0.03, 0.07), (0, y, 0.35), tua) for y in (-0.16, 0.17)]
+    b.append(balok((1.36, 0.03, 0.04), (0, 0.0, 0.14), tua))
+    for x in (-0.715, 0.715):
+        b.append(balok((0.07, 0.06, 0.82), (x, -0.18, 0.41), kayu))
+        b.append(balok((0.07, 0.06, 0.62), (x, 0.18, 0.31), kayu))
+        b.append(balok((0.08, 0.42, 0.04), (x, 0.0, 0.62), kayu))
+        b.append(balok((0.04, 0.32, 0.04), (x, 0.0, 0.14), tua))
+        b.append(balok((0.09, 0.08, 0.03), (x, -0.18, 0.835), tua))
+    b += [balok((1.36, 0.035, 0.07), (0, -0.18, z), kayu) for z in (0.50, 0.77)]
+    b += [balok((0.05, 0.02, 0.21), (-0.60 + i * 0.15, -0.18, 0.635), tua) for i in range(9)]
+    return gabung(b, "BangkuKayu")
+
+
+def peta_sawah():
+    """Peta sawah warga 1,5 x 1,05 m. Petak bergaris merah sudah diincar Juragan."""
+    kayu = bahan("Kayu_Jati_Tua", (0.20, 0.10, 0.04), kasar=0.6)
+    kulit = bahan("Kertas_Peta", (0.62, 0.46, 0.27), kasar=0.95)
+    pudar = bahan("Kertas_Peta_Pudar", (0.52, 0.36, 0.19), kasar=0.95)
+    tinta = bahan("Tinta_Coklat", (0.17, 0.09, 0.05), kasar=0.9)
+    merah = bahan("Merah_Stempel", (0.62, 0.05, 0.05), kasar=0.8)
+    sungai = bahan("Sungai_Peta", (0.20, 0.36, 0.36), kasar=0.9)
+    hijau = bahan("Hijau_Peta", (0.20, 0.28, 0.12), kasar=0.9)
+    b = [balok((1.44, 0.02, 0.99), (0, 0.01, 0), kulit)]
+    b += [balok((0.06, 0.045, 1.05), (x, 0.0225, 0), kayu) for x in (-0.72, 0.72)]
+    b += [balok((1.38, 0.045, 0.06), (0, 0.0225, z), kayu) for z in (-0.495, 0.495)]
+    b += [balok((0.05, 0.001, 0.93), (x, 0.0205, 0), pudar) for x in (-0.665, 0.665)]
+
+    def garis(titik, tebal, mat, y, tutup=True):
+        for (x1, z1), (x2, z2) in zip(titik, titik[1:] + titik[:1] if tutup else titik[1:]):
+            b.append(balok((math.hypot(x2 - x1, z2 - z1) + tebal * 0.6, 0.0012, tebal), ((x1 + x2) / 2, y, (z1 + z2) / 2),
+                           mat, (0, -math.atan2(z2 - z1, x2 - x1), 0)))
+    # sungai mengelilingi desa, dengan tepi bertinta
+    tepi = []
+    for i in range(36):
+        a = 2 * PI * i / 36
+        g = 1 + 0.07 * math.sin(3 * a + 0.6) + 0.05 * math.sin(5 * a)
+        tepi.append((0.50 * g * math.cos(a), 0.335 * g * math.sin(a) - 0.02))
+    garis(tepi, 0.034, tinta, 0.0208)
+    garis(tepi, 0.024, sungai, 0.0216)
+    # petak sawah: garis merah dan pematang di dalamnya
+    petak = [[(-0.33, 0.03), (-0.10, 0.06), (-0.09, 0.22), (-0.29, 0.20)],
+             [(-0.05, 0.06), (0.16, 0.03), (0.19, 0.20), (-0.04, 0.23)],
+             [(0.21, 0.02), (0.37, -0.02), (0.36, 0.14), (0.24, 0.18)],
+             [(-0.31, -0.20), (-0.09, -0.23), (-0.10, -0.01), (-0.33, -0.03)],
+             [(-0.04, -0.24), (0.17, -0.22), (0.16, -0.03), (-0.05, 0.0)],
+             [(0.21, -0.19), (0.33, -0.15), (0.37, -0.08), (0.21, -0.04)]]
+    for i, q in enumerate(petak):
+        garis(q, 0.010, merah if i != 2 else tinta, 0.0212)
+        for k in (0.33, 0.66):
+            kiri = tuple(q[0][n] + (q[3][n] - q[0][n]) * k for n in (0, 1))
+            kanan = tuple(q[1][n] + (q[2][n] - q[1][n]) * k for n in (0, 1))
+            garis([kiri, kanan], 0.004, tinta, 0.0208, False)
+        if i in (0, 4):                                          # silang: sudah disita
+            garis([q[0], q[2]], 0.008, merah, 0.0220, False)
+            garis([q[1], q[3]], 0.008, merah, 0.0224, False)
+    # pohon dan rumah di luar sungai
+    for x, z in ((-0.60, 0.10), (-0.58, -0.08), (-0.52, -0.30), (-0.40, -0.38), (0.12, -0.41), (0.30, -0.38),
+                 (0.48, -0.30), (0.60, -0.10), (0.61, 0.08), (0.54, 0.26), (-0.55, 0.28)):
+        b.append(lempeng([(-0.004, -0.03), (0.004, -0.03), (0.004, 0), (-0.004, 0)], 0.001, 0.0205, tinta, (x, z)))
+        b.append(lempeng(oval(0.022, 0.024, 8), 0.0015, 0.0205, hijau, (x, z + 0.015)))
+    for x, z in ((-0.48, 0.36), (0.42, 0.37), (-0.10, -0.42), (0.56, -0.38)):
+        b.append(lempeng([(-0.025, -0.02), (0.025, -0.02), (0.025, 0.01), (0.035, 0.01), (0, 0.04), (-0.035, 0.01), (-0.025, 0.01)],
+                         0.0015, 0.0205, tinta, (x, z)))
+    b.append(teks("PETA SAWAH WARGA", 0.055, (0, 0.022, 0.41), tinta))
+    return gabung(b, "PetaSawah")
+
+
 # ---------------- ekspor ----------------
 def folder_skrip():
     try:
@@ -533,7 +622,7 @@ def ekspor(nama_berkas, objek):
 
 
 DEKORASI = [rak_buku, kursi_kerja, karpet, potret_juragan, jam_dinding, papan_utang, gunungan,
-            sempoa, surat_utang, karung_beras, peti_kayu, guci, tanaman_pot]
+            sempoa, surat_utang, karung_beras, peti_kayu, guci, tanaman_pot, bangku_kayu, peta_sawah]
 
 if __name__ == "__main__":
     kosongkan_adegan()

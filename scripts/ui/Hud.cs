@@ -12,6 +12,7 @@ public partial class Hud : CanvasLayer
     /// <summary>Mulai sisa detik ini, waktu memakai gaya kritis.</summary>
     [Export] public float BatasKritis = 30.0f;
     [Export] public float LebarPesanMaksimum = 860.0f;
+    [Export] public float LamaTambahan = 2.0f;
 
     [ExportGroup("Gaya di tema")]
     [Export] public StringName GayaWaktu = "HudWaktu";
@@ -21,6 +22,9 @@ public partial class Hud : CanvasLayer
     private Label _tujuan;
     private Label _interaksi;
     private Label _pesan;
+    private Label _tambahan;
+    private Label _pegangan;
+    private WaktuLevel _sumberWaktu;
     private double _sisaPesan;
 
     public override void _Ready()
@@ -29,11 +33,33 @@ public partial class Hud : CanvasLayer
         _tujuan = GetNode<Label>("%Tujuan");
         _interaksi = GetNode<Label>("%Interaksi");
         _pesan = GetNode<Label>("%Pesan");
+        _tambahan = GetNode<Label>("%Tambahan");
+        _pegangan = GetNode<Label>("%Pegangan");
 
         // Teks di Hud.tscn hanya contoh untuk memudahkan penataan di editor.
         Isi(_tujuan, "");
         Isi(_interaksi, "");
         Isi(_pesan, "");
+        Isi(_tambahan, "");
+        Isi(_pegangan, "");
+    }
+
+    public override void _ExitTree()
+    {
+        if (IsInstanceValid(_sumberWaktu))
+            _sumberWaktu.Ditambah -= SaatDitambah;
+        _sumberWaktu = null;
+    }
+
+    /// <summary>Muncul sebentar di bawah waktu, misalnya setelah makan sajen.</summary>
+    private void SaatDitambah(float detik)
+    {
+        Isi(_tambahan, $"+{detik:0} detik");
+        _tambahan.Modulate = Colors.White;
+        Tween pudar = CreateTween();
+        pudar.TweenInterval(LamaTambahan);
+        pudar.TweenProperty(_tambahan, "modulate:a", 0.0f, 0.4f);
+        pudar.TweenCallback(Callable.From(() => Isi(_tambahan, "")));
     }
 
     public void AturTujuan(string teks) => Isi(_tujuan, teks);
@@ -55,12 +81,18 @@ public partial class Hud : CanvasLayer
 
         if (GetTree().GetFirstNodeInGroup(WaktuLevel.Grup) is WaktuLevel waktu)
         {
+            if (_sumberWaktu != waktu)
+            {
+                _sumberWaktu = waktu;
+                waktu.Ditambah += SaatDitambah;
+            }
             _waktu.Text = WaktuLevel.Tulis(waktu.Sisa);
             _waktu.ThemeTypeVariation = waktu.Sisa <= BatasKritis ? GayaWaktuKritis : GayaWaktu;
         }
 
         var pemain = GetTree().GetFirstNodeInGroup("pemain") as PlayerController;
         Isi(_interaksi, pemain == null ? "" : TeksInteraksi(pemain));
+        Isi(_pegangan, pemain != null && SapuLidi.YangDigenggam(pemain) != null ? "[Q] Lepas sapu" : "");
     }
 
     /// <summary>Label kosong disembunyikan supaya kotak dari tema tidak ikut tampil.</summary>

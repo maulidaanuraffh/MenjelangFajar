@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kunci.glb" id="1_e"]
+[ext_resource type="Script" path="res://scripts/interactables/Kunci.cs" id="skrip_Kunci"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.14, 0.08, 0.24)
+
+[node name="Kunci" type="Area3D"]
+script = ExtResource("skrip_Kunci")
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+editor_description = "C-07. Rebah di alasnya, gigi menghadap -Z. Untuk digantung di paku, putar supaya gagangnya di atas."
+
+[node name="Model" parent="." instance=ExtResource("1_e")]
+
+[node name="Jangkauan" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.02)
+shape = SubResource("BoxShape3D_1")

@@ -15,6 +15,15 @@ public partial class LayarAkhir : CanvasLayer
         GetNode<Button>("%TombolMenu").Pressed += () => GameManager.Instance.KeMenu();
     }
 
+    /// <summary>Esc sama dengan Keluar ke Menu.</summary>
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (!Visible || !@event.IsActionPressed("pause"))
+            return;
+        GetViewport().SetInputAsHandled(); // supaya menu jeda tidak ikut terbuka
+        GameManager.Instance.KeMenu();
+    }
+
     /// <param name="cap">Tulisan di dalam cap merah, misalnya sisa waktu. Kosong berarti tanpa cap.</param>
     public void Tampilkan(string judul, string isi, string tombol, Action aksi, string cap = "")
     {

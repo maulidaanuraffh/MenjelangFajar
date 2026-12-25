@@ -4,7 +4,7 @@
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
-editor_description = "Teks di sini hanya contoh dan diganti oleh skrip saat bermain. Letak diatur di sini, gaya diatur di surat_utang.tres. Jangan mengganti nama simpul Waktu, Tujuan, Interaksi, dan Pesan."
+editor_description = "Teks di sini hanya contoh dan diganti oleh skrip saat bermain. Letak diatur di sini, gaya diatur di surat_utang.tres. Jangan mengganti nama simpul Waktu, Tambahan, Tujuan, Interaksi, Pegangan, dan Pesan."
 
 [node name="Waktu" type="Label" parent="."]
 unique_name_in_owner = true
@@ -74,6 +74,39 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 custom_minimum_size = Vector2(340, 0)
+
+[node name="Tambahan" type="Label" parent="."]
+unique_name_in_owner = true
+anchor_left = 0.5
+anchor_top = 0
+anchor_right = 0.5
+anchor_bottom = 0
+offset_left = 0.0
+offset_top = 82.0
+offset_right = 0.0
+offset_bottom = 82.0
+grow_horizontal = 2
+grow_vertical = 1
+theme_type_variation = &"HudInteraksi"
+text = "+20 detik"
+horizontal_alignment = 1
+
+[node name="Pegangan" type="Label" parent="."]
+unique_name_in_owner = true
+anchor_left = 1
+anchor_top = 1
+anchor_right = 1
+anchor_bottom = 1
+offset_left = -24.0
+offset_top = -20.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_type_variation = &"HudTujuan"
+text = "[Q] Lepas sapu"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TitikBidik" type="ColorRect" parent="."]
 anchor_left = 0.5

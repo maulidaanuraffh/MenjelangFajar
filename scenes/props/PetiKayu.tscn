@@ -1,15 +1,29 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="PackedScene" path="res://assets/models/peti_kayu.glb" id="1_model"]
+[ext_resource type="Script" path="res://scripts/interactables/Peti.cs" id="skrip_Peti"]
 
 [sub_resource type="BoxShape3D" id="Bentuk_0"]
 size = Vector3(0.82, 0.48, 0.48)
 
+[sub_resource type="BoxShape3D" id="Bentuk_1"]
+size = Vector3(0.84, 0.5, 0.54)
+
 [node name="PetiKayu" type="StaticBody3D"]
-editor_description = "C-06. Peti sitaan bergembok, depan menghadap -Z. Tidak bisa dibuka."
+editor_description = "C-06. Peti sitaan, depan menghadap -Z. Bisa dibuka dan ditutup dengan E, isinya hanya kain sarung (pengecoh). Beri jarak 0,23 m di belakangnya untuk tutup yang terbuka."
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 
 [node name="Tabrak1" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
 shape = SubResource("Bentuk_0")
+
+[node name="Peti" type="Area3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("skrip_Peti")
+
+[node name="Jangkauan" type="CollisionShape3D" parent="Peti"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("Bentuk_1")

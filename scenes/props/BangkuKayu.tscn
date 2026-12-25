@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/bangku_kayu.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="Bentuk_0"]
+size = Vector3(1.5, 0.42, 0.42)
+
+[sub_resource type="BoxShape3D" id="Bentuk_1"]
+size = Vector3(1.5, 0.43, 0.08)
+
+[node name="BangkuKayu" type="StaticBody3D"]
+editor_description = "C-06. Bangku tunggu warga yang ditagih, depan menghadap -Z. Dudukan 0,42 m."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Tabrak1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
+shape = SubResource("Bentuk_0")
+
+[node name="Tabrak2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.635, 0.18)
+shape = SubResource("Bentuk_1")
