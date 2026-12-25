@@ -8,9 +8,13 @@ public partial class WaktuLevel : Node
     public const string Grup = "waktu_level";
 
     [Signal] public delegate void HabisEventHandler();
+    [Signal] public delegate void DitambahEventHandler(float detik);
 
-    /// <summary>Batas awal: level 1 = 240, level 2 = 360, level 3 = 240 detik.</summary>
-    [Export] public float LamaDetik = 240.0f;
+    /// <summary>
+    /// Batas awal, ditentukan skrip level lewat <see cref="Mulai"/>: level 1 = 240, level 2 = 360
+    /// detik, dan level 3 melanjutkan sisa waktu level 2.
+    /// </summary>
+    public float LamaDetik { get; private set; } = 240.0f;
 
     public float Sisa { get; set; }
     public bool Berjalan { get; set; } = true;
@@ -33,10 +37,17 @@ public partial class WaktuLevel : Node
         }
     }
 
-    public void Tambah(float detik) => Sisa += detik;
+    public void Mulai(float detik)
+    {
+        LamaDetik = Sisa = detik;
+        Berjalan = true;
+    }
 
-    /// <summary>Memotong sisa waktu jika masih lebih lama daripada batas.</summary>
-    public void Batasi(float detik) => Sisa = Mathf.Min(Sisa, detik);
+    public void Tambah(float detik)
+    {
+        Sisa += detik;
+        EmitSignal(SignalName.Ditambah, detik);
+    }
 
     public static string Tulis(float detik)
     {

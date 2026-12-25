@@ -1,17 +1,16 @@
-[gd_scene load_steps=14 format=3 uid="uid://brkk8af0p7gm8"]
+[gd_scene load_steps=15 format=3 uid="uid://brkk8af0p7gm8"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/props/Dingklik.tscn" id="3_dingklik"]
 [ext_resource type="PackedScene" path="res://scenes/props/Sajen.tscn" id="4_sajen"]
 [ext_resource type="PackedScene" path="res://scenes/props/TumpukanKacang.tscn" id="5_tumpukan"]
-[ext_resource type="PackedScene" path="res://scenes/props/JejakKacang.tscn" id="6_jejak"]
-[ext_resource type="Script" path="res://scripts/levels/Level3.cs" id="skrip_Level3"]
-[ext_resource type="Script" path="res://scripts/levels/WaktuLevel.cs" id="n_waktu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/Hud.tscn" id="n_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/LayarAkhir.tscn" id="n_layar"]
-[ext_resource type="PackedScene" path="res://assets/models/pocong.glb" id="n_pocong"]
 [ext_resource type="PackedScene" path="res://scenes/props/PintuKayu.tscn" id="n_pintu"]
+[ext_resource type="PackedScene" uid="uid://k8eaaxg7ma8o" path="res://assets/models/pocong.glb" id="n_pocong"]
+[ext_resource type="Script" path="res://scripts/levels/WaktuLevel.cs" id="n_waktu"]
+[ext_resource type="Script" path="res://scripts/levels/Level3.cs" id="skrip_Level3"]
 
 [sub_resource type="Environment" id="Env_3"]
 background_mode = 1
@@ -19,6 +18,12 @@ background_color = Color(0.03, 0.03, 0.06, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.35, 0.38, 0.5, 1)
 ambient_light_energy = 0.4
+
+[sub_resource type="BoxShape3D" id="Bentuk_menuju_dapur"]
+size = Vector3(1.4, 2, 1)
+
+[sub_resource type="BoxShape3D" id="Bentuk_keluar_dapur"]
+size = Vector3(0.8, 2, 2)
 
 [node name="Level3" type="Node3D"]
 script = ExtResource("skrip_Level3")
@@ -38,16 +43,13 @@ shadow_enabled = true
 editor_description = "Panel lemari arsip, brankas C-01, Buku Utang C-05, sapu C-04, kacang, dingklik"
 
 [node name="Dingklik" parent="Barang" instance=ExtResource("3_dingklik")]
-transform = Transform3D(0.93969, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.93969, 21.6, 0, 22.4)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 19.95, 0, 21.6)
 
 [node name="Sajen" parent="Barang" instance=ExtResource("4_sajen")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.1, 0, 16.45)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.15, 0, 17.2)
 
 [node name="TumpukanKacang" parent="Barang" instance=ExtResource("5_tumpukan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.89, 0, 17.08)
-
-[node name="JejakKacang" parent="Barang" instance=ExtResource("6_jejak")]
-transform = Transform3D(0.84227, 0, -0.53905, 0, 1, 0, 0.53905, 0, 0.84227, 19.85, 0, 17.4)
 
 [node name="PintuKerja" parent="Barang" instance=ExtResource("n_pintu")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.75, 0, 20)
@@ -56,12 +58,32 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.75, 0, 20)
 editor_description = "Tidak ada penjaga di dalam ruang kerja"
 
 [node name="Pemicu" type="Node3D" parent="."]
+editor_description = "MenujuDapur memindahkan Pocong ke PocongHalaman, KeluarDapur menyelesaikan pelarian lewat pintu"
+
+[node name="MenujuDapur" type="Area3D" parent="Pemicu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 1, 16.6)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Bentuk" type="CollisionShape3D" parent="Pemicu/MenujuDapur"]
+shape = SubResource("Bentuk_menuju_dapur")
+
+[node name="KeluarDapur" type="Area3D" parent="Pemicu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 1, 18)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Bentuk" type="CollisionShape3D" parent="Pemicu/KeluarDapur"]
+shape = SubResource("Bentuk_keluar_dapur")
+
+[node name="PocongHalaman" type="Marker3D" parent="Pemicu"]
+transform = Transform3D(0.5, 0, -0.866025, 0, 1, 0, 0.866025, 0, 0.5, 2.5, 0, 18.9)
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.6, 0.05, 20)
 
 [node name="Pocong" parent="." instance=ExtResource("n_pocong")]
-transform = Transform3D(-0.977, 0, -0.213, 0, 1, 0, 0.213, 0, -0.977, 23.25, 0, 19.25)
+transform = Transform3D(-0.1903, 0, 0.981674, 0, 1, 0, -0.981674, 0, -0.1903, 23.25, 0, 19.25)
 
 [node name="WaktuLevel" type="Node" parent="."]
 script = ExtResource("n_waktu")

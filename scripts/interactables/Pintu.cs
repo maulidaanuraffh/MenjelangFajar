@@ -1,0 +1,75 @@
+using Godot;
+
+namespace MenjelangFajar;
+
+/// <summary>
+/// Pintu kayu. Bawaannya selamanya terkunci, seperti pintu serambi. Pintu lain diatur oleh
+/// skrip levelnya di _Ready:
+/// - dibuka dengan kunci untuk naik level: BisaPakaiKunci dan NaikLevel (lihat Level2.cs);
+/// - tidak terkunci: Terkunci = false (lihat Level3.cs).
+/// Sengaja tidak memakai [Export], karena editor yang sedang terbuka saat skrip ini berubah
+/// membuang nilainya dari scene ketika menyimpan.
+/// </summary>
+public partial class Pintu : StaticBody3D, IBisaInteraksi
+{
+    [Signal] public delegate void DibukaEventHandler();
+
+    public bool Terkunci { get; set; } = true;
+
+    /// <summary>Kuncinya diberikan lewat GameManager.AmbilKunci(), dan habis setelah dipakai.</summary>
+    public bool BisaPakaiKunci { get; set; }
+
+    /// <summary>Pindah ke level berikutnya setelah pintu terbuka. Uang harus mencapai target level.</summary>
+    public bool NaikLevel { get; set; }
+
+    [Export] public float SudutBuka = 100.0f;
+    [Export] public float LamaBuka = 0.5f;
+
+    private bool _dibuka;
+    private bool _dicoba;
+
+    private bool AdaKunci => BisaPakaiKunci && GameManager.Instance.PunyaKunci;
+
+    private bool KurangUang => NaikLevel && !GameManager.Instance.UangCukup;
+
+    public bool Siap => !Terkunci || (AdaKunci ? !KurangUang : !_dicoba);
+
+    public string Petunjuk
+    {
+        get
+        {
+            if (_dibuka)
+                return "";
+            if (Terkunci && AdaKunci)
+                return KurangUang
+                    ? $"Uang belum lengkap ({GameManager.Instance.Uang}/{GameManager.Instance.TargetSekarang})"
+                    : "Buka dengan kunci";
+            return Terkunci && _dicoba ? "Pintunya terkunci" : "Buka pintu";
+        }
+    }
+
+    public void Interaksi(Node3D pemain)
+    {
+        if (_dibuka)
+            return;
+        if (Terkunci)
+        {
+            _dicoba = true; // pemain baru tahu pintunya terkunci setelah mencoba
+            if (!AdaKunci || KurangUang)
+                return;
+            GameManager.Instance.PakaiKunci();
+            Terkunci = false;
+        }
+        _dibuka = true;
+        GetNode<CollisionShape3D>("Tabrak").SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
+
+        // Daun berayun menjauhi Ucil supaya tidak menutupi pandangannya.
+        float arah = ToLocal(pemain.GlobalPosition).Z > 0 ? 1.0f : -1.0f;
+        Tween buka = CreateTween();
+        buka.TweenProperty(GetNode("Engsel"), "rotation:y", arah * Mathf.DegToRad(SudutBuka), LamaBuka)
+            .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
+        if (NaikLevel)
+            buka.TweenCallback(Callable.From(GameManager.Instance.LevelBerikutnya));
+        EmitSignal(SignalName.Dibuka);
+    }
+}

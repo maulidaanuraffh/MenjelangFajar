@@ -17,6 +17,7 @@ public partial class GameManager : Node
     [Signal] public delegate void KunciBerubahEventHandler(bool punyaKunci);
 
     public const string JalurMenu = "res://scenes/ui/MainMenu.tscn";
+    public const string JalurJeda = "res://scenes/ui/MenuJeda.tscn";
 
     public static readonly string[] JalurLevel =
     {
@@ -28,11 +29,26 @@ public partial class GameManager : Node
     /// <summary>Target uang yang tampil di HUD untuk tiap level (3/3, lalu 6/6).</summary>
     public static readonly int[] TargetUang = { 3, 6, 6 };
 
+    public int TargetSekarang => TargetUang[Mathf.Max(LevelSekarang, 0)];
+    public bool UangCukup => Uang >= TargetSekarang;
+
     /// <summary>Indeks level yang sedang dimainkan; -1 berarti sedang di menu.</summary>
     public int LevelSekarang { get; private set; } = -1;
     public int Uang { get; private set; }
     public bool PunyaAkta { get; private set; }
     public bool PunyaKunci { get; private set; }
+
+    /// <summary>
+    /// Sisa waktu dari level sebelumnya dalam detik, dipakai level 3 untuk melanjutkan waktu level 2.
+    /// 0 berarti tidak ada, misalnya saat level dijalankan langsung (F6).
+    /// </summary>
+    public float WaktuBawaan { get; private set; }
+
+    /// <summary>
+    /// Ulangi Level memberi waktu paling sedikit sekian detik. Tanpa ini, pemain yang masuk level 3
+    /// dengan sisa beberapa detik akan selalu gagal walaupun mengulang.
+    /// </summary>
+    private const float WaktuUlangMinimum = 90.0f;
 
     private int _uangAwalLevel;
     private bool _aktaAwalLevel;
@@ -41,51 +57,64 @@ public partial class GameManager : Node
     {
         Instance = this;
         ProcessMode = ProcessModeEnum.Always; // tetap jalan saat permainan dijeda
+        AddChild(GD.Load<PackedScene>(JalurJeda).Instantiate());
     }
 
-    public override void _UnhandledInput(InputEvent @event)
+    /// <summary>Benar di level mana pun, termasuk level yang dijalankan langsung dengan F6.</summary>
+    public bool SedangDiLevel
     {
-        // Sementara, sampai menu jeda dibuat: Esc di dalam level kembali ke menu utama.
-        if (LevelSekarang >= 0 && @event.IsActionPressed("pause"))
-            KeMenu();
+        get
+        {
+            int indeks = System.Array.IndexOf(JalurLevel, GetTree().CurrentScene?.SceneFilePath);
+            if (indeks >= 0)
+                TandaiLevel(indeks);
+            return indeks >= 0;
+        }
     }
 
     /// <summary>
     /// Dipanggil level saat siap. Hanya berpengaruh jika scene level dijalankan langsung
-    /// dari editor (F6), supaya Ulangi Level dan Esc tetap berfungsi.
+    /// dari editor (F6), supaya Ulangi Level tetap berfungsi. Tanpa <paramref name="uang"/>,
+    /// uangnya dianggap sudah memenuhi target level sebelumnya.
     /// </summary>
-    public void TandaiLevel(int indeks, bool akta = false)
+    public void TandaiLevel(int indeks, bool akta = false, int? uang = null)
     {
         if (LevelSekarang >= 0)
             return;
         LevelSekarang = indeks;
         PunyaAkta = _aktaAwalLevel = akta;
-        Uang = _uangAwalLevel = indeks > 0 ? TargetUang[indeks - 1] : 0;
+        Uang = _uangAwalLevel = uang ?? (indeks > 0 ? TargetUang[indeks - 1] : 0);
     }
 
     public void MulaiBaru()
     {
         Uang = 0;
         PunyaAkta = false;
+        WaktuBawaan = 0;
         MasukLevel(0);
     }
 
     public void LevelBerikutnya()
     {
-        if (LevelSekarang + 1 < JalurLevel.Length)
-            MasukLevel(LevelSekarang + 1);
+        if (LevelSekarang + 1 >= JalurLevel.Length)
+            return;
+        WaktuBawaan = GetTree().GetFirstNodeInGroup(WaktuLevel.Grup) is WaktuLevel waktu ? waktu.Sisa : 0;
+        MasukLevel(LevelSekarang + 1);
     }
 
     public void UlangiLevel()
     {
         Uang = _uangAwalLevel;
         PunyaAkta = _aktaAwalLevel;
+        if (WaktuBawaan > 0)
+            WaktuBawaan = Mathf.Max(WaktuBawaan, WaktuUlangMinimum);
         MasukLevel(LevelSekarang);
     }
 
     public void KeMenu()
     {
         LevelSekarang = -1;
+        WaktuBawaan = 0;
         GetTree().Paused = false;
         GetTree().ChangeSceneToFile(JalurMenu);
     }
@@ -93,7 +122,7 @@ public partial class GameManager : Node
     public void AmbilUang()
     {
         Uang++;
-        EmitSignal(SignalName.UangBerubah, Uang, TargetUang[Mathf.Max(LevelSekarang, 0)]);
+        EmitSignal(SignalName.UangBerubah, Uang, TargetSekarang);
     }
 
     public void AmbilAkta()

@@ -3,14 +3,17 @@ using Godot;
 namespace MenjelangFajar;
 
 /// <summary>
-/// Alur level 3: panel, brankas, Buku Utang, pelarian paling lama 30 detik, lalu epilog
-/// yang ditentukan oleh Akta Tanah Sitaan.
+/// Alur level 3: panel, brankas, Buku Utang, pelarian, lalu epilog. Waktunya melanjutkan sisa
+/// waktu level 2 dan terus berjalan selama pelarian. Epilognya ditentukan oleh Akta Tanah
+/// Sitaan. Ucil bisa kabur lewat jendela timur, atau lewat pintu
+/// ruang kerja lalu keluar dari pintu dapur, yaitu jalan masuknya di level 1.
 /// </summary>
 public partial class Level3 : Node3D
 {
     private const string Perabot = "Rumah/RuangKerja/Perabot/";
 
-    [Export] public float BatasPelarian = 30.0f;
+    /// <summary>Hanya berlaku saat level3.tscn dijalankan langsung (F6), karena tidak ada sisa waktu level 2.</summary>
+    [Export] public float UjiLamaDetik = 180.0f;
 
     /// <summary>Hanya berlaku saat level3.tscn dijalankan langsung (F6), untuk melihat epilog kedua.</summary>
     [Export] public bool UjiDenganAkta;
@@ -19,8 +22,10 @@ public partial class Level3 : Node3D
     private Hud _hud;
     private LayarAkhir _layar;
     private CharacterBody3D _pemain;
-    private Sajen _sajen;
     private KaitJendela _kait;
+    private Node3D _pocong;
+    private Transform3D _pocongDiJendela;
+    private bool _melarikanDiri;
 
     public override void _Ready()
     {
@@ -30,17 +35,23 @@ public partial class Level3 : Node3D
         _hud = GetNode<Hud>("Hud");
         _layar = GetNode<LayarAkhir>("LayarAkhir");
         _pemain = GetNode<CharacterBody3D>("Player");
-        _sajen = GetNode<Sajen>("Barang/Sajen");
         _kait = GetNode<KaitJendela>(Perabot + "JendelaKeluar/Kait");
+        _pocong = GetNode<Node3D>("Pocong");
+        _pocongDiJendela = _pocong.GlobalTransform;
         var panel = GetNode<PanelGeser>(Perabot + "LemariArsip/PanelGeser");
         var brankas = GetNode<PintuBrankas>(Perabot + "Brankas/Model/Brankas_Pintu_Engsel/BadanPintu");
         var buku = GetNode<BukuUtang>(Perabot + "BukuUtang");
 
+        GetNode<Pintu>("Barang/PintuKerja").Terkunci = false; // sudah dibuka di akhir level 2
         panel.Terbuka += () => brankas.Terkunci = false;
         brankas.Terbuka += () => buku.Terkunci = false;
         buku.Diambil += MulaiPelarian;
-        _kait.Dibuka += Kabur;
+        _kait.Dibuka += KaburLewatJendela;
+        GetNode<Area3D>("Pemicu/MenujuDapur").BodyEntered += PocongPindahKeHalaman;
+        GetNode<Area3D>("Pemicu/KeluarDapur").BodyEntered += KaburLewatPintu;
         _waktu.Habis += Kesiangan;
+        float bawaan = GameManager.Instance.WaktuBawaan;
+        _waktu.Mulai(bawaan > 0 ? bawaan : UjiLamaDetik);
 
         _hud.AturTujuan("Cari Buku Utang");
         _hud.Pesan("Pocong: “Kalau Juragan repot-repot menebar kacang di situ, apa yang dia lindungi?”", 6);
@@ -48,34 +59,68 @@ public partial class Level3 : Node3D
 
     private void MulaiPelarian()
     {
-        _waktu.Batasi(BatasPelarian);
+        _melarikanDiri = true;
         _kait.Terkunci = false;
-        if (IsInstanceValid(_sajen))
-            _sajen.Terkunci = true;
-        _hud.AturTujuan("Kabur lewat jendela");
+        _hud.AturTujuan("Cari jalan keluar");
         _hud.Pesan("Pocong: “Cil, cepat keluar!”", 4);
     }
 
-    private void Kabur()
+    private void KaburLewatJendela()
     {
-        _waktu.Berjalan = false;
-        _pemain.SetPhysicsProcess(false);
+        BerhentiBermain();
+        _pocong.GlobalTransform = _pocongDiJendela;
 
         // Ucil melewati ambang 0,7 m, mendarat di luar, lalu menoleh ke Pocong.
         Node3D jendela = _kait.GetParent<Node3D>();
         Vector3 luar = jendela.ToGlobal(new Vector3(-0.9f, 0, 0.95f));
-        Vector3 arah = GetNode<Node3D>("Pocong").GlobalPosition - luar;
-        float hadap = Mathf.Atan2(-arah.X, -arah.Z);
-        float awal = _pemain.Rotation.Y;
+        Vector3 arah = _pocong.GlobalPosition - luar;
 
         Tween lompat = CreateTween();
         lompat.TweenInterval(0.3f);
         lompat.TweenProperty(_pemain, "global_position", jendela.ToGlobal(new Vector3(0, 0.75f, 0.2f)), 0.4f);
         lompat.TweenProperty(_pemain, "global_position", luar, 0.5f);
-        lompat.Parallel().TweenProperty(_pemain, "rotation:y", awal + Mathf.AngleDifference(awal, hadap), 0.5f);
-        lompat.Parallel().TweenProperty(_pemain.GetNode("Kepala"), "rotation:x", 0.0f, 0.5f);
+        MenolehKe(lompat.Parallel(), arah);
         lompat.TweenInterval(1.2f);
         lompat.TweenCallback(Callable.From(Epilog));
+    }
+
+    /// <summary>Terjadi di balik dinding, sehingga Pocong sudah menunggu saat Ucil sampai di dapur.</summary>
+    private void PocongPindahKeHalaman(Node3D badan)
+    {
+        if (_melarikanDiri && badan == _pemain)
+            _pocong.GlobalTransform = GetNode<Marker3D>("Pemicu/PocongHalaman").GlobalTransform;
+    }
+
+    private void KaburLewatPintu(Node3D badan)
+    {
+        if (!_melarikanDiri || badan != _pemain)
+            return;
+        BerhentiBermain();
+
+        Tween keluar = CreateTween();
+        MenolehKe(keluar, _pocong.GlobalPosition - _pemain.GlobalPosition);
+        keluar.TweenInterval(1.2f);
+        keluar.TweenCallback(Callable.From(Epilog));
+    }
+
+    private void BerhentiBermain()
+    {
+        _melarikanDiri = false;
+        _waktu.Berjalan = false;
+        _pemain.SetPhysicsProcess(false);
+    }
+
+    /// <summary>Ucil dan Pocong saling menatap. Arah dihitung dari Ucil ke Pocong.</summary>
+    private void MenolehKe(Tween gerak, Vector3 arah)
+    {
+        float awal = _pemain.Rotation.Y;
+        float hadap = Mathf.Atan2(-arah.X, -arah.Z);
+        gerak.TweenProperty(_pemain, "rotation:y", awal + Mathf.AngleDifference(awal, hadap), 0.5f);
+        gerak.Parallel().TweenProperty(_pemain.GetNode("Kepala"), "rotation:x", 0.0f, 0.5f);
+
+        float awalPocong = _pocong.Rotation.Y;
+        float hadapPocong = Mathf.Atan2(arah.X, arah.Z);
+        gerak.Parallel().TweenProperty(_pocong, "rotation:y", awalPocong + Mathf.AngleDifference(awalPocong, hadapPocong), 0.5f);
     }
 
     private void Epilog()
@@ -85,8 +130,8 @@ public partial class Level3 : Node3D
         string isi = akta
             ? "Uang warga kembali, dan Buku Utang membuktikan kecurangan Juragan Broto. Dengan Akta Tanah Sitaan sebagai bukti, warga juga mendapatkan tanah mereka lagi. Juragan kehilangan kekayaannya."
             : "Uang warga kembali, dan Buku Utang membuktikan kecurangan Juragan Broto. Warga bebas dari utang, tetapi tanpa akta, tanah mereka masih dikuasai Juragan.";
-        _layar.Tampilkan(judul, $"{isi}\n\nSisa waktu {WaktuLevel.Tulis(_waktu.Sisa)}",
-            "Main Lagi", GameManager.Instance.MulaiBaru);
+        _layar.Tampilkan(judul, isi, "Main Lagi", GameManager.Instance.MulaiBaru,
+            $"SISA WAKTU {WaktuLevel.Tulis(_waktu.Sisa)}");
     }
 
     private void Kesiangan()

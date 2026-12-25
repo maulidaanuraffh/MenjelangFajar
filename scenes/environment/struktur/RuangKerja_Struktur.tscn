@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3]
+[gd_scene load_steps=27 format=3]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0"]
 albedo_color = Color(0.36, 0.46, 0.25, 1)
@@ -56,62 +56,41 @@ size = Vector3(0.5, 3.2, 2.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_15"]
 material = SubResource("StandardMaterial3D_8")
-size = Vector3(1.5, 3.2, 0.5)
+size = Vector3(4.5, 3.2, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_16"]
-size = Vector3(1.5, 3.2, 0.5)
+size = Vector3(4.5, 3.2, 0.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_17"]
 material = SubResource("StandardMaterial3D_8")
-size = Vector3(2, 3.2, 0.5)
+size = Vector3(0.5, 0.7, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_18"]
-size = Vector3(2, 3.2, 0.5)
+size = Vector3(0.5, 0.7, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_19"]
 material = SubResource("StandardMaterial3D_8")
-size = Vector3(1, 0.9, 0.5)
+size = Vector3(0.5, 0.3, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_20"]
-size = Vector3(1, 0.9, 0.5)
-
-[sub_resource type="BoxMesh" id="BoxMesh_21"]
-material = SubResource("StandardMaterial3D_8")
-size = Vector3(1, 1.2, 0.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_22"]
-size = Vector3(1, 1.2, 0.5)
-
-[sub_resource type="BoxMesh" id="BoxMesh_23"]
-material = SubResource("StandardMaterial3D_8")
-size = Vector3(0.5, 0.7, 1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_24"]
-size = Vector3(0.5, 0.7, 1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_25"]
-material = SubResource("StandardMaterial3D_8")
 size = Vector3(0.5, 0.3, 1)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_26"]
-size = Vector3(0.5, 0.3, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_27"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21"]
 albedo_color = Color(0.45, 0.3, 0.22, 1)
 roughness = 0.9
 
-[sub_resource type="BoxMesh" id="BoxMesh_28"]
-material = SubResource("StandardMaterial3D_27")
+[sub_resource type="BoxMesh" id="BoxMesh_22"]
+material = SubResource("StandardMaterial3D_21")
 size = Vector3(5, 0.15, 8.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_29"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_23"]
 size = Vector3(5, 0.15, 8.5)
 
-[sub_resource type="BoxMesh" id="BoxMesh_30"]
-material = SubResource("StandardMaterial3D_27")
+[sub_resource type="BoxMesh" id="BoxMesh_24"]
+material = SubResource("StandardMaterial3D_21")
 size = Vector3(0.5, 0.15, 2.5)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_31"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_25"]
 size = Vector3(0.5, 0.15, 2.5)
 
 [node name="RuangKerjaStruktur" type="Node3D"]
@@ -179,58 +158,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 1.6, 23.25)
 shape = SubResource("BoxShape3D_14")
 
 [node name="Dinding4" type="MeshInstance3D" parent="Dinding"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 1.6, 24.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 1.6, 24.25)
 mesh = SubResource("BoxMesh_15")
 
 [node name="Dinding4_Tabrak" type="CollisionShape3D" parent="Dinding"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.75, 1.6, 24.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.25, 1.6, 24.25)
 shape = SubResource("BoxShape3D_16")
-
-[node name="Dinding5" type="MeshInstance3D" parent="Dinding"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 1.6, 24.25)
-mesh = SubResource("BoxMesh_17")
-
-[node name="Dinding5_Tabrak" type="CollisionShape3D" parent="Dinding"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 1.6, 24.25)
-shape = SubResource("BoxShape3D_18")
-
-[node name="Jendela_Bawah" type="MeshInstance3D" parent="Dinding"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.45, 24.25)
-mesh = SubResource("BoxMesh_19")
-
-[node name="Jendela_Bawah_Tabrak" type="CollisionShape3D" parent="Dinding"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.45, 24.25)
-shape = SubResource("BoxShape3D_20")
-
-[node name="Jendela_Atas" type="MeshInstance3D" parent="Dinding"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.6, 24.25)
-mesh = SubResource("BoxMesh_21")
-
-[node name="Jendela_Atas_Tabrak" type="CollisionShape3D" parent="Dinding"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2.6, 24.25)
-shape = SubResource("BoxShape3D_22")
-
-[node name="Jendela_RuangKerja_Luar" type="Marker3D" parent="Bukaan"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0.9, 24.25)
-gizmo_extents = 0.5
-metadata/lebar = 1
-metadata/tinggi = 1.1
 
 [node name="JendelaKeluar_Bawah" type="MeshInstance3D" parent="Dinding"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.75, 0.35, 19.5)
-mesh = SubResource("BoxMesh_23")
+mesh = SubResource("BoxMesh_17")
 
 [node name="JendelaKeluar_Bawah_Tabrak" type="CollisionShape3D" parent="Dinding"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.75, 0.35, 19.5)
-shape = SubResource("BoxShape3D_24")
+shape = SubResource("BoxShape3D_18")
 
 [node name="JendelaKeluar_Atas" type="MeshInstance3D" parent="Dinding"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.75, 3.05, 19.5)
-mesh = SubResource("BoxMesh_25")
+mesh = SubResource("BoxMesh_19")
 
 [node name="JendelaKeluar_Atas_Tabrak" type="CollisionShape3D" parent="Dinding"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.75, 3.05, 19.5)
-shape = SubResource("BoxShape3D_26")
+shape = SubResource("BoxShape3D_20")
 
 [node name="JendelaKeluar_RuangKerja_Luar" type="Marker3D" parent="Bukaan"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 22.75, 0.7, 19.5)
@@ -240,19 +189,19 @@ metadata/tinggi = 2.2
 
 [node name="Atap" type="MeshInstance3D" parent="Atap"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 3.275, 20.25)
-mesh = SubResource("BoxMesh_28")
+mesh = SubResource("BoxMesh_22")
 
 [node name="Atap_Tabrak" type="CollisionShape3D" parent="Atap"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 3.275, 20.25)
-shape = SubResource("BoxShape3D_29")
+shape = SubResource("BoxShape3D_23")
 
 [node name="Atap2" type="MeshInstance3D" parent="Atap"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 3.275, 23.25)
-mesh = SubResource("BoxMesh_30")
+mesh = SubResource("BoxMesh_24")
 
 [node name="Atap2_Tabrak" type="CollisionShape3D" parent="Atap"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.75, 3.275, 23.25)
-shape = SubResource("BoxShape3D_31")
+shape = SubResource("BoxShape3D_25")
 
 [node name="PocongJendelaKerja" type="Marker3D" parent="Penanda"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.25, 0, 19.25)

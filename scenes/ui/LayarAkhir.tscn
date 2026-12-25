@@ -1,53 +1,77 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scripts/ui/LayarAkhir.cs" id="1_layar"]
+[ext_resource type="Script" path="res://scripts/ui/LayarAkhir.cs" id="1_skrip"]
 
 [node name="LayarAkhir" type="CanvasLayer"]
 process_mode = 3
 layer = 10
-visible = false
-script = ExtResource("1_layar")
+script = ExtResource("1_skrip")
+editor_description = "Dipakai untuk kedua epilog dan layar gagal. Skrip menyembunyikannya saat level dimulai."
 
-[node name="Latar" type="ColorRect" parent="."]
-anchor_right = 1.0
-anchor_bottom = 1.0
-color = Color(0.04, 0.05, 0.1, 0.9)
+[node name="Gelap" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.08, 0.72)
 
-[node name="Kolom" type="VBoxContainer" parent="."]
+[node name="Panel" type="PanelContainer" parent="."]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -340.0
-offset_top = -190.0
-offset_right = 340.0
-offset_bottom = 190.0
-theme_override_constants/separation = 20
-alignment = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(760, 0)
 
-[node name="Judul" type="Label" parent="Kolom"]
+[node name="Kolom" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="Judul" type="Label" parent="Panel/Kolom"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 44
+theme_type_variation = &"Judul"
+text = "Judul epilog"
 horizontal_alignment = 1
 
-[node name="Isi" type="Label" parent="Kolom"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(680, 0)
+[node name="Garis" type="HSeparator" parent="Panel/Kolom"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+
+[node name="Isi" type="Label" parent="Panel/Kolom"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TeksKertas"
+text = "Isi epilog atau alasan gagal. Teks ini diganti oleh skrip level."
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="TombolUtama" type="Button" parent="Kolom"]
+[node name="Cap" type="Label" parent="Panel/Kolom"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 44)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_type_variation = &"CapMerah"
+text = "SISA WAKTU 0:25"
 
-[node name="TombolMenu" type="Button" parent="Kolom"]
+[node name="TombolUtama" type="Button" parent="Panel/Kolom"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(260, 44)
 layout_mode = 2
+custom_minimum_size = Vector2(260, 0)
+size_flags_horizontal = 4
+text = "Main Lagi"
+
+[node name="TombolMenu" type="Button" parent="Panel/Kolom"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(260, 0)
 size_flags_horizontal = 4
 text = "Keluar ke Menu"

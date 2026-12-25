@@ -1,7 +1,13 @@
-[gd_scene load_steps=4 format=3 uid="uid://ch3vn0eoammgf"]
+[gd_scene load_steps=10 format=3 uid="uid://ch3vn0eoammgf"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/props/Nakas.tscn" id="3_nakas"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Hud.tscn" id="n_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LayarAkhir.tscn" id="n_layar"]
+[ext_resource type="PackedScene" path="res://scenes/props/PintuKayu.tscn" id="n_pintu"]
+[ext_resource type="Script" path="res://scripts/levels/WaktuLevel.cs" id="n_waktu"]
+[ext_resource type="Script" path="res://scripts/levels/Level2.cs" id="skrip_Level2"]
 
 [sub_resource type="Environment" id="Env_2"]
 background_mode = 1
@@ -11,6 +17,7 @@ ambient_light_color = Color(0.35, 0.38, 0.5, 1)
 ambient_light_energy = 0.4
 
 [node name="Level2" type="Node3D"]
+script = ExtResource("skrip_Level2")
 
 [node name="Rumah" parent="." instance=ExtResource("1_rumah")]
 
@@ -26,6 +33,12 @@ shadow_enabled = true
 [node name="Barang" type="Node3D" parent="."]
 editor_description = "Kantong L2-1 sampai L2-3, kunci ruang kerja di laci, akta di kolong rak gudang, radio"
 
+[node name="Nakas" parent="Barang" instance=ExtResource("3_nakas")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17.9, 0, 7.22)
+
+[node name="PintuKerja" parent="Barang" instance=ExtResource("n_pintu")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.75, 0, 20)
+
 [node name="Penjaga" type="Node3D" parent="."]
 editor_description = "Bagas berpatroli di lorong, Mang Dirman di bangku dan jalan setapak"
 
@@ -33,3 +46,10 @@ editor_description = "Bagas berpatroli di lorong, Mang Dirman di bangku dan jala
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0.05, 14.7)
+
+[node name="WaktuLevel" type="Node" parent="."]
+script = ExtResource("n_waktu")
+
+[node name="Hud" parent="." instance=ExtResource("n_hud")]
+
+[node name="LayarAkhir" parent="." instance=ExtResource("n_layar")]

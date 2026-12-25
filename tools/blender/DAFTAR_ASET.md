@@ -12,3 +12,5 @@
 | C-03 | Jendela berkait | Maulida | `jendela.py` | `jendela.glb` | 3 |
 | C-04 | Sapu lidi | Maulida | `sapu.py` | `sapu.glb` | 3 |
 | C-05 | Buku Utang dan buku pengisi ruangan | Maulida | `buku.py` | `buku.glb`, `buku_*.glb` | 3 |
+| C-06 | Dekorasi ruang kerja: rak buku, kursi, karpet, potret Juragan, jam dinding, papan utang, gunungan, sempoa, surat utang, karung beras, peti, guci, tanaman pot, bangku, peta sawah | Maulida | `dekorasi_kerja.py` | 15 berkas, senama dengan fungsinya (misalnya `rak_buku.glb`) | 3 |
+| C-07 | Kunci dan nakas berlaci | Maulida | `kunci.py` | `kunci.glb`, `nakas.glb` | 1, 2 |

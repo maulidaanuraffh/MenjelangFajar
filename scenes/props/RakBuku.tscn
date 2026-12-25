@@ -1,0 +1,191 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/rak_buku.glb" id="1_model"]
+[ext_resource type="PackedScene" path="res://assets/models/buku_rak_biru.glb" id="b_biru"]
+[ext_resource type="PackedScene" path="res://assets/models/buku_rak_coklat.glb" id="b_coklat"]
+[ext_resource type="PackedScene" path="res://assets/models/buku_rak_hijau.glb" id="b_hijau"]
+[ext_resource type="PackedScene" path="res://assets/models/buku_rak_marun.glb" id="b_marun"]
+[ext_resource type="PackedScene" path="res://assets/models/surat_utang.glb" id="b_surat"]
+[ext_resource type="PackedScene" path="res://assets/models/kendi.glb" id="b_kendi"]
+
+[sub_resource type="BoxShape3D" id="Bentuk_0"]
+size = Vector3(1, 1.8, 0.3)
+
+[node name="RakBuku" type="StaticBody3D"]
+editor_description = "C-06. Rak berisi buku pengisi (buku_rak_*.glb). Depan menghadap -Z."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Tabrak1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("Bentuk_0")
+
+[node name="Isi" type="Node3D" parent="."]
+
+[node name="coklat1" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.415, 0.1, -0.04252)
+
+[node name="marun2" parent="Isi" instance=ExtResource("b_marun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.365, 0.1, -0.04974)
+
+[node name="hijau3" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.322, 0.1, -0.04685)
+
+[node name="coklat4" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.277, 0.1, -0.05032)
+
+[node name="hijau5" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.232, 0.1, -0.05058)
+
+[node name="biru6" parent="Isi" instance=ExtResource("b_biru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.197, 0.1, -0.03686)
+
+[node name="coklat7" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.155, 0.1, -0.03815)
+
+[node name="biru8" parent="Isi" instance=ExtResource("b_biru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.113, 0.1, -0.05088)
+
+[node name="hijau9" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.078, 0.1, -0.04194)
+
+[node name="hijau10" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(0.9703, -0.24192, 0, 0.24192, 0.9703, 0, 0, 0, 1, 0.02206, 0.106, -0.04)
+
+[node name="coklat11" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.415, 0.52, -0.04953)
+
+[node name="biru12" parent="Isi" instance=ExtResource("b_biru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.373, 0.52, -0.04306)
+
+[node name="coklat13" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.331, 0.52, -0.03846)
+
+[node name="hijau14" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.286, 0.52, -0.03567)
+
+[node name="coklat15" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.241, 0.52, -0.04083)
+
+[node name="hijau16" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.196, 0.52, -0.04481)
+
+[node name="coklat17" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.151, 0.52, -0.05004)
+
+[node name="hijau18" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.106, 0.52, -0.031)
+
+[node name="hijau19" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.068, 0.52, -0.03738)
+
+[node name="marun20" parent="Isi" instance=ExtResource("b_marun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.025, 0.52, -0.04197)
+
+[node name="coklat21" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.025, 0.52, -0.0296)
+
+[node name="marun22" parent="Isi" instance=ExtResource("b_marun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 0.52, -0.05014)
+
+[node name="hijau23" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(0.9703, -0.24192, 0, 0.24192, 0.9703, 0, 0, 0, 1, 0.18006, 0.526, -0.04)
+
+[node name="hijau24" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.258, 0.52, -0.03774)
+
+[node name="coklat25" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.303, 0.52, -0.05035)
+
+[node name="hijau26" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.348, 0.52, -0.04062)
+
+[node name="biru27" parent="Isi" instance=ExtResource("b_biru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.383, 0.52, -0.03445)
+
+[node name="marun28" parent="Isi" instance=ExtResource("b_marun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.077, 0.94, -0.04517)
+
+[node name="hijau29" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.034, 0.94, -0.04367)
+
+[node name="hijau30" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.004, 0.94, -0.04797)
+
+[node name="biru31" parent="Isi" instance=ExtResource("b_biru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.039, 0.94, -0.04676)
+
+[node name="marun32" parent="Isi" instance=ExtResource("b_marun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.079, 0.94, -0.04606)
+
+[node name="coklat33" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.129, 0.94, -0.05007)
+
+[node name="marun34" parent="Isi" instance=ExtResource("b_marun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.179, 0.94, -0.04533)
+
+[node name="coklat35" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.229, 0.94, -0.03126)
+
+[node name="hijau36" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.274, 0.94, -0.02832)
+
+[node name="coklat37" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.319, 0.94, -0.02901)
+
+[node name="biru38" parent="Isi" instance=ExtResource("b_biru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.361, 0.94, -0.04837)
+
+[node name="coklat39" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.403, 0.94, -0.04036)
+
+[node name="coklat40" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.415, 1.36, -0.04195)
+
+[node name="marun41" parent="Isi" instance=ExtResource("b_marun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.365, 1.36, -0.04435)
+
+[node name="hijau42" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.322, 1.36, -0.02919)
+
+[node name="marun43" parent="Isi" instance=ExtResource("b_marun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.279, 1.36, -0.0507)
+
+[node name="marun44" parent="Isi" instance=ExtResource("b_marun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.231, 1.36, -0.04245)
+
+[node name="hijau45" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(0.9703, -0.24192, 0, 0.24192, 0.9703, 0, 0, 0, 1, -0.12594, 1.366, -0.04)
+
+[node name="biru46" parent="Isi" instance=ExtResource("b_biru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035, 1.36, -0.04743)
+
+[node name="marun47" parent="Isi" instance=ExtResource("b_marun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.075, 1.36, -0.0481)
+
+[node name="biru48" parent="Isi" instance=ExtResource("b_biru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 1.36, -0.04954)
+
+[node name="marun49" parent="Isi" instance=ExtResource("b_marun")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.155, 1.36, -0.04956)
+
+[node name="biru50" parent="Isi" instance=ExtResource("b_biru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.195, 1.36, -0.05031)
+
+[node name="hijau51" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, 1.36, -0.04843)
+
+[node name="coklat52" parent="Isi" instance=ExtResource("b_coklat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.275, 1.36, -0.03755)
+
+[node name="biru53" parent="Isi" instance=ExtResource("b_biru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.317, 1.36, -0.03163)
+
+[node name="hijau54" parent="Isi" instance=ExtResource("b_hijau")]
+transform = Transform3D(0.9703, -0.24192, 0, 0.24192, 0.9703, 0, 0, 0, 1, 0.41406, 1.366, -0.04)
+
+[node name="surat55" parent="Isi" instance=ExtResource("b_surat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.1, -0.02)
+
+[node name="kendi56" parent="Isi" instance=ExtResource("b_kendi")]
+transform = Transform3D(0.86603, 0, 0.5, 0, 1, 0, -0.5, 0, 0.86603, -0.28, 0.94, -0.02)
