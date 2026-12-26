@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/BaseEnemy.tscn" id="1_base"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_bagas"]
+albedo_color = Color(0.75, 0.18, 0.16, 1)
+roughness = 0.72
+
+[sub_resource type="CapsuleMesh" id="Mesh_bagas"]
+material = SubResource("Mat_bagas")
+radius = 0.28
+height = 1.65
+
+[node name="Bagas" instance=ExtResource("1_base")]
+editor_description = "Bagas (kaus merah). Level 1 tidur di kursi (bangun jika Ucil lari <= 4 m), Level 2 patroli lorong L."
+NamaPenjaga = "Bagas"
+KecepatanJalan = 1.5
+JarakPandang = 5.0
+SudutPandangDerajat = 60.0
+JarakDengarLari = 4.0
+WaktuDeteksi = 1.5
+PekaRadio = false
+
+[node name="Badan" parent="." index="0"]
+mesh = SubResource("Mesh_bagas")

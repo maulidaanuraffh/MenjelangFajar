@@ -31,7 +31,22 @@ public partial class Level2 : Node3D
         pintu.NaikLevel = true;
 
         if (GetNodeOrNull<Pintu>("Barang/PintuLorong") is Pintu pintuLorong)
-            pintuLorong.BukaLangsung(1.0f);
+            pintuLorong.BukaLangsung(-1.0f); // terbuka ke dalam Ruang Tengah agar lorong bebas patroli Bagas
+
+        if (GetNodeOrNull<PatrolAI>("Penjaga/Bagas") is PatrolAI bagas)
+        {
+            bagas.ModeTidur = false;
+            bagas.BatasXMin = 5.1f; // Bagas tidak keluar rumah lewat pintu barat dapur
+            bagas.RutePatroli = new[]
+            {
+                new Vector3(21.0f, 0.05f, 14.5f), // ujung timur lorong (dekat kamar Bagas)
+                new Vector3(16.5f, 0.05f, 14.5f), // simpang lorong L
+                new Vector3(16.5f, 0.05f, 20.5f), // depan pintu ruang kerja
+                new Vector3(16.5f, 0.05f, 14.5f), // kembali ke simpang
+                new Vector3(9.5f, 0.05f, 14.5f),  // ujung barat lorong
+            };
+            bagas.Tertangkap += Tertangkap;
+        }
 
         _hud = GetNode<Hud>("Hud");
         var waktu = GetNode<WaktuLevel>("WaktuLevel");
@@ -65,6 +80,18 @@ public partial class Level2 : Node3D
     {
         GetNode<LayarAkhir>("LayarAkhir").Tampilkan("Kesiangan",
             "Ayam sudah berkokok sebelum Ucil menemukan jalan ke ruang kerja.",
+            "Ulangi Level", GameManager.Instance.UlangiLevel);
+    }
+
+    private void Tertangkap(string namaPenjaga)
+    {
+        if (GetNodeOrNull<WaktuLevel>("WaktuLevel") is WaktuLevel waktu)
+            waktu.Berjalan = false;
+        if (GetNodeOrNull<Node3D>("Player") is Node3D pemain)
+            pemain.SetPhysicsProcess(false);
+
+        GetNode<LayarAkhir>("LayarAkhir").Tampilkan("Tertangkap",
+            $"Ucil ketahuan oleh {namaPenjaga}!",
             "Ulangi Level", GameManager.Instance.UlangiLevel);
     }
 }
