@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bqoxfkt7doo1h"
-path="res://.godot/imported/peta_sawah.glb-3ed2e064450175ed2e016bf502bef9f2.scn"
+uid="uid://cpcx4krvmfo7n"
+path="res://.godot/imported/lukisan.glb-257e58f0d72b5232f297d847d8bcc1dc.scn"
 
 [deps]
 
-source_file="res://assets/models/peta_sawah.glb"
-dest_files=["res://.godot/imported/peta_sawah.glb-3ed2e064450175ed2e016bf502bef9f2.scn"]
+source_file="res://assets/models/lukisan.glb"
+dest_files=["res://.godot/imported/lukisan.glb-257e58f0d72b5232f297d847d8bcc1dc.scn"]
 
 [params]
 

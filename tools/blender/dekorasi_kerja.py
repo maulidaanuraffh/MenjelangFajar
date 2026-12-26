@@ -539,58 +539,50 @@ def bangku_kayu():
     return gabung(b, "BangkuKayu")
 
 
-def peta_sawah():
-    """Peta sawah warga 1,5 x 1,05 m. Petak bergaris merah sudah diincar Juragan."""
-    kayu = bahan("Kayu_Jati_Tua", (0.20, 0.10, 0.04), kasar=0.6)
-    kulit = bahan("Kertas_Peta", (0.62, 0.46, 0.27), kasar=0.95)
-    pudar = bahan("Kertas_Peta_Pudar", (0.52, 0.36, 0.19), kasar=0.95)
-    tinta = bahan("Tinta_Coklat", (0.17, 0.09, 0.05), kasar=0.9)
-    merah = bahan("Merah_Stempel", (0.62, 0.05, 0.05), kasar=0.8)
-    sungai = bahan("Sungai_Peta", (0.20, 0.36, 0.36), kasar=0.9)
-    hijau = bahan("Hijau_Peta", (0.20, 0.28, 0.12), kasar=0.9)
-    b = [balok((1.44, 0.02, 0.99), (0, 0.01, 0), kulit)]
-    b += [balok((0.06, 0.045, 1.05), (x, 0.0225, 0), kayu) for x in (-0.72, 0.72)]
-    b += [balok((1.38, 0.045, 0.06), (0, 0.0225, z), kayu) for z in (-0.495, 0.495)]
-    b += [balok((0.05, 0.001, 0.93), (x, 0.0205, 0), pudar) for x in (-0.665, 0.665)]
+def bidang_gambar(berkas, lebar, y):
+    """Bidang bertekstur yang tingginya mengikuti perbandingan gambar. Hasil: (objek, tinggi).
 
-    def garis(titik, tebal, mat, y, tutup=True):
-        for (x1, z1), (x2, z2) in zip(titik, titik[1:] + titik[:1] if tutup else titik[1:]):
-            b.append(balok((math.hypot(x2 - x1, z2 - z1) + tebal * 0.6, 0.0012, tebal), ((x1 + x2) / 2, y, (z1 + z2) / 2),
-                           mat, (0, -math.atan2(z2 - z1, x2 - x1), 0)))
-    # sungai mengelilingi desa, dengan tepi bertinta
-    tepi = []
-    for i in range(36):
-        a = 2 * PI * i / 36
-        g = 1 + 0.07 * math.sin(3 * a + 0.6) + 0.05 * math.sin(5 * a)
-        tepi.append((0.50 * g * math.cos(a), 0.335 * g * math.sin(a) - 0.02))
-    garis(tepi, 0.034, tinta, 0.0208)
-    garis(tepi, 0.024, sungai, 0.0216)
-    # petak sawah: garis merah dan pematang di dalamnya
-    petak = [[(-0.33, 0.03), (-0.10, 0.06), (-0.09, 0.22), (-0.29, 0.20)],
-             [(-0.05, 0.06), (0.16, 0.03), (0.19, 0.20), (-0.04, 0.23)],
-             [(0.21, 0.02), (0.37, -0.02), (0.36, 0.14), (0.24, 0.18)],
-             [(-0.31, -0.20), (-0.09, -0.23), (-0.10, -0.01), (-0.33, -0.03)],
-             [(-0.04, -0.24), (0.17, -0.22), (0.16, -0.03), (-0.05, 0.0)],
-             [(0.21, -0.19), (0.33, -0.15), (0.37, -0.08), (0.21, -0.04)]]
-    for i, q in enumerate(petak):
-        garis(q, 0.010, merah if i != 2 else tinta, 0.0212)
-        for k in (0.33, 0.66):
-            kiri = tuple(q[0][n] + (q[3][n] - q[0][n]) * k for n in (0, 1))
-            kanan = tuple(q[1][n] + (q[2][n] - q[1][n]) * k for n in (0, 1))
-            garis([kiri, kanan], 0.004, tinta, 0.0208, False)
-        if i in (0, 4):                                          # silang: sudah disita
-            garis([q[0], q[2]], 0.008, merah, 0.0220, False)
-            garis([q[1], q[3]], 0.008, merah, 0.0224, False)
-    # pohon dan rumah di luar sungai
-    for x, z in ((-0.60, 0.10), (-0.58, -0.08), (-0.52, -0.30), (-0.40, -0.38), (0.12, -0.41), (0.30, -0.38),
-                 (0.48, -0.30), (0.60, -0.10), (0.61, 0.08), (0.54, 0.26), (-0.55, 0.28)):
-        b.append(lempeng([(-0.004, -0.03), (0.004, -0.03), (0.004, 0), (-0.004, 0)], 0.001, 0.0205, tinta, (x, z)))
-        b.append(lempeng(oval(0.022, 0.024, 8), 0.0015, 0.0205, hijau, (x, z + 0.015)))
-    for x, z in ((-0.48, 0.36), (0.42, 0.37), (-0.10, -0.42), (0.56, -0.38)):
-        b.append(lempeng([(-0.025, -0.02), (0.025, -0.02), (0.025, 0.01), (0.035, 0.01), (0, 0.04), (-0.035, 0.01), (-0.025, 0.01)],
-                         0.0015, 0.0205, tinta, (x, z)))
-    b.append(teks("PETA SAWAH WARGA", 0.055, (0, 0.022, 0.41), tinta))
-    return gabung(b, "PetaSawah")
+    Caranya mengikuti add-on bawaan Blender "Import Images as Planes"
+    (io_import_images_as_planes.py): ukuran bidang dari ukuran gambar, lalu
+    simpul Image Texture disambungkan ke Base Color.
+    """
+    gambar = bpy.data.images.load(os.path.join(folder_skrip(), "gambar", berkas), check_existing=True)
+    piksel_x, piksel_y = gambar.size
+    tinggi = lebar * piksel_y / piksel_x
+
+    mat = bahan("Gambar_" + os.path.splitext(berkas)[0], (1, 1, 1), kasar=0.85)
+    simpul = mat.node_tree.nodes.new("ShaderNodeTexImage")
+    simpul.image = gambar
+    mat.node_tree.links.new(simpul.outputs["Color"], mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
+
+    x, z = lebar / 2, tinggi / 2
+    me = bpy.data.meshes.new("bidang")
+    me.from_pydata([(x, y, -z), (-x, y, -z), (-x, y, z), (x, y, z)], [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new(name="UVMap")
+    for sudut, titik in zip(uv.data, ((0, 0), (1, 0), (1, 1), (0, 1))):   # sisi kiri gambar ada di +X karena dilihat dari depan
+        sudut.uv = titik
+    me.materials.append(mat)
+    ob = bpy.data.objects.new("bidang", me)
+    bpy.context.collection.objects.link(ob)
+    return ob, tinggi
+
+
+def lukisan():
+    """Lukisan pemandangan karya Raden Saleh dalam bingkai kayu berlis emas, lebar luar 1,6 m."""
+    kayu = bahan("Kayu_Jati_Tua", (0.20, 0.10, 0.04), kasar=0.6)
+    emas = bahan("Emas_Tua", (0.62, 0.42, 0.12), logam=0.6, kasar=0.4)
+    lebar, tebal, lis = 1.40, 0.10, 0.018
+    gambar, tinggi = bidang_gambar("lukisan_raden_saleh.jpg", lebar, 0.021)
+    b = [balok((lebar, 0.02, tinggi), (0, 0.01, 0), kayu), gambar]
+    for s in (-1, 1):
+        b.append(balok((tebal, 0.055, tinggi + 2 * tebal), (s * (lebar + tebal) / 2, 0.0275, 0), kayu))
+        b.append(balok((lebar, 0.050, tebal), (0, 0.025, s * (tinggi + tebal) / 2), kayu))
+        # lis emas di tepi dalam dan tepi luar bingkai
+        b.append(balok((lis, 0.034, tinggi), (s * (lebar - lis) / 2, 0.017, 0), emas))
+        b.append(balok((lebar - 2 * lis, 0.032, lis), (0, 0.016, s * (tinggi - lis) / 2), emas))
+        b.append(balok((lis, 0.066, tinggi + 2 * tebal), (s * (lebar / 2 + tebal - lis / 2), 0.033, 0), emas))
+        b.append(balok((lebar + 2 * tebal - 2 * lis, 0.062, lis), (0, 0.031, s * (tinggi / 2 + tebal - lis / 2)), emas))
+    return gabung(b, "Lukisan")
 
 
 # ---------------- ekspor ----------------
@@ -622,7 +614,7 @@ def ekspor(nama_berkas, objek):
 
 
 DEKORASI = [rak_buku, kursi_kerja, karpet, potret_juragan, jam_dinding, papan_utang, gunungan,
-            sempoa, surat_utang, karung_beras, peti_kayu, guci, tanaman_pot, bangku_kayu, peta_sawah]
+            sempoa, surat_utang, karung_beras, peti_kayu, guci, tanaman_pot, bangku_kayu, lukisan]
 
 if __name__ == "__main__":
     kosongkan_adegan()
