@@ -180,7 +180,7 @@ public partial class PlayerController : CharacterBody3D
             EmitSignal(SignalName.TargetInteraksiBerubah, TargetInteraksi);
         }
 
-        if (TargetInteraksi != null && Input.IsActionJustPressed("interact"))
+        if (!Dingklik.SedangDibawa && TargetInteraksi != null && Input.IsActionJustPressed("interact"))
         {
             if (TargetInteraksi.HasMethod("Interaksi"))
             {

@@ -22,8 +22,17 @@ public partial class Pintu : StaticBody3D, IBisaInteraksi
     /// <summary>Pindah ke level berikutnya setelah pintu terbuka. Uang harus mencapai target level.</summary>
     public bool NaikLevel { get; set; }
 
-    [Export] public float SudutBuka = 100.0f;
+    [Export] public float SudutBuka = 88.0f;
     [Export] public float LamaBuka = 0.5f;
+
+    /// <summary>Menampilkan pintu dalam keadaan sudah terbuka sejak awal level (tanpa animasi).</summary>
+    public void BukaLangsung(float arah = 1.0f)
+    {
+        Terkunci = false;
+        _dibuka = true;
+        GetNode<CollisionShape3D>("Tabrak").SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
+        GetNode<Node3D>("Engsel").Rotation = new Vector3(0, arah * Mathf.DegToRad(SudutBuka), 0);
+    }
 
     private bool _dibuka;
     private bool _dicoba;

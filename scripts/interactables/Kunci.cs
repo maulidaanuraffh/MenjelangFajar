@@ -8,10 +8,30 @@ namespace MenjelangFajar;
 /// </summary>
 public partial class Kunci : Area3D, IBisaInteraksi
 {
-    public string Petunjuk => "Ambil kunci";
+    /// <summary>
+    /// Jika > 0, pemain harus berada minimal setinggi ini (misal lompat dari atas dingklik)
+    /// agar kunci bisa diraih. Default 0 untuk kunci di laci/meja.
+    /// </summary>
+    [Export] public float TinggiMinimalPemain;
+
+    public bool Siap
+    {
+        get
+        {
+            if (TinggiMinimalPemain <= 0)
+                return true;
+            var pemain = GetTree().GetFirstNodeInGroup("pemain") as Node3D;
+            return pemain != null && pemain.GlobalPosition.Y >= TinggiMinimalPemain;
+        }
+    }
+
+    public string Petunjuk => Siap ? "Ambil kunci" : "Terlalu tinggi, butuh pijakan";
 
     public void Interaksi(Node3D pemain)
     {
+        if (!Siap)
+            return;
+
         CollisionLayer = 0;
         GameManager.Instance.AmbilKunci();
 

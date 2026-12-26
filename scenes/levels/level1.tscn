@@ -1,10 +1,16 @@
-[gd_scene load_steps=7 format=3 uid="uid://o221vuk4ya8l"]
+[gd_scene load_steps=13 format=3 uid="uid://o221vuk4ya8l"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
 [ext_resource type="PackedScene" uid="uid://bfvqe0yn3278y" path="res://scenes/characters/Player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/props/Dingklik.tscn" id="3_dingklik"]
 [ext_resource type="PackedScene" path="res://scenes/props/Sajen.tscn" id="4_sajen"]
 [ext_resource type="Script" path="res://scripts/levels/Level1.cs" id="5_level1"]
+[ext_resource type="PackedScene" path="res://scenes/props/Kunci.tscn" id="6_kunci"]
+[ext_resource type="PackedScene" path="res://scenes/props/KantongUang.tscn" id="7_kantong"]
+[ext_resource type="PackedScene" path="res://scenes/props/PintuKayu.tscn" id="8_pintu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Hud.tscn" id="9_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/LayarAkhir.tscn" id="10_layar"]
+[ext_resource type="Script" path="res://scripts/levels/WaktuLevel.cs" id="12_waktu"]
 
 [sub_resource type="Environment" id="Env_1"]
 background_mode = 1
@@ -15,6 +21,13 @@ ambient_light_energy = 0.4
 
 [node name="Level1" type="Node3D"]
 script = ExtResource("5_level1")
+
+[node name="WaktuLevel" type="Node" parent="."]
+script = ExtResource("12_waktu")
+
+[node name="Hud" parent="." instance=ExtResource("9_hud")]
+
+[node name="LayarAkhir" parent="." instance=ExtResource("10_layar")]
 
 [node name="Rumah" parent="." instance=ExtResource("1_rumah")]
 
@@ -28,13 +41,30 @@ light_energy = 0.6
 shadow_enabled = true
 
 [node name="Barang" type="Node3D" parent="."]
-editor_description = "Kantong L1-1 sampai L1-3, kunci lorong di paku 2,7 m, dingklik"
+editor_description = "Kantong L1-1 sampai L1-3, kunci lorong di paku 2,7 m, dingklik, sajen, pintu lorong"
 
 [node name="Dingklik" parent="Barang" instance=ExtResource("3_dingklik")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 0, 17.05)
 
+[node name="KunciLorong" parent="Barang" instance=ExtResource("6_kunci")]
+transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, 9.45, 2.15, 18.2)
+
+[node name="KantongL1_1" parent="Barang" instance=ExtResource("7_kantong")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.65, 0, 17.15)
+
+[node name="KantongL1_2" parent="Barang" instance=ExtResource("7_kantong")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0.75, 21.8)
+Kode = "L1-2"
+
+[node name="KantongL1_3" parent="Barang" instance=ExtResource("7_kantong")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.65, 0.75, 20.5)
+Kode = "L1-3"
+
 [node name="SajenLevel1" parent="Barang" instance=ExtResource("4_sajen")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 21.85)
+
+[node name="PintuLorong" parent="Barang" instance=ExtResource("8_pintu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 15.53)
 
 [node name="Penjaga" type="Node3D" parent="."]
 editor_description = "Bagas tidur di kursi ruang tengah"

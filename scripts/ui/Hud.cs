@@ -104,6 +104,8 @@ public partial class Hud : CanvasLayer
 
     private static string TeksInteraksi(PlayerController pemain)
     {
+        if (Dingklik.SedangDibawa)
+            return "[E] Taruh dingklik";
         Node3D target = pemain.TargetInteraksi;
         if (!IsInstanceValid(target) || target is not IBisaInteraksi benda || benda.Petunjuk == "")
             return "";

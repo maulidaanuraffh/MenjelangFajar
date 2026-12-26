@@ -52,12 +52,25 @@ public partial class GameManager : Node
 
     private int _uangAwalLevel;
     private bool _aktaAwalLevel;
+    private ColorRect _tiraiFade;
+    private bool _sedangTransisi;
 
     public override void _Ready()
     {
         Instance = this;
         ProcessMode = ProcessModeEnum.Always; // tetap jalan saat permainan dijeda
         AddChild(GD.Load<PackedScene>(JalurJeda).Instantiate());
+
+        // Layar hitam tipis untuk transisi memudar (fade out -> fade in) antarlevel.
+        var lapisan = new CanvasLayer { Layer = 100 };
+        _tiraiFade = new ColorRect
+        {
+            Color = new Color(0, 0, 0, 0),
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+        };
+        _tiraiFade.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        lapisan.AddChild(_tiraiFade);
+        AddChild(lapisan);
     }
 
     /// <summary>Benar di level mana pun, termasuk level yang dijalankan langsung dengan F6.</summary>
@@ -96,10 +109,10 @@ public partial class GameManager : Node
 
     public void LevelBerikutnya()
     {
-        if (LevelSekarang + 1 >= JalurLevel.Length)
+        if (LevelSekarang + 1 >= JalurLevel.Length || _sedangTransisi)
             return;
         WaktuBawaan = GetTree().GetFirstNodeInGroup(WaktuLevel.Grup) is WaktuLevel waktu ? waktu.Sisa : 0;
-        MasukLevel(LevelSekarang + 1);
+        MasukLevelDenganFade(LevelSekarang + 1);
     }
 
     public void UlangiLevel()
@@ -151,5 +164,18 @@ public partial class GameManager : Node
         _aktaAwalLevel = PunyaAkta;
         GetTree().Paused = false;
         GetTree().ChangeSceneToFile(JalurLevel[indeks]);
+    }
+
+    private void MasukLevelDenganFade(int indeks)
+    {
+        _sedangTransisi = true;
+        Tween fade = CreateTween();
+        fade.TweenProperty(_tiraiFade, "color:a", 1.0f, 0.55f)
+            .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+        fade.TweenCallback(Callable.From(() => MasukLevel(indeks)));
+        fade.TweenInterval(0.15f);
+        fade.TweenProperty(_tiraiFade, "color:a", 0.0f, 0.55f)
+            .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+        fade.TweenCallback(Callable.From(() => _sedangTransisi = false));
     }
 }

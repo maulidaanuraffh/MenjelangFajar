@@ -30,6 +30,9 @@ public partial class Level2 : Node3D
         pintu.BisaPakaiKunci = true;
         pintu.NaikLevel = true;
 
+        if (GetNodeOrNull<Pintu>("Barang/PintuLorong") is Pintu pintuLorong)
+            pintuLorong.BukaLangsung(1.0f);
+
         _hud = GetNode<Hud>("Hud");
         var waktu = GetNode<WaktuLevel>("WaktuLevel");
         waktu.Habis += Kesiangan;
