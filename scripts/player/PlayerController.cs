@@ -20,15 +20,24 @@ public partial class PlayerController : CharacterBody3D
     [ExportGroup("Kamera & Postur")]
     [Export] public float SensitivitasMouse = 0.0025f;
     [Export] public float BatasPitchDerajat = 85.0f;
-    [Export] public float TinggiMataBerdiri = 0.90f;
-    [Export] public float TinggiMataMerunduk = 0.45f;
-    [Export] public float TinggiTubuhBerdiri = 1.05f;
-    [Export] public float TinggiTubuhMerunduk = 0.55f;
+    [Export] public float TinggiMataBerdiri = 0.72f;
+    [Export] public float TinggiMataMerunduk = 0.38f;
+    [Export] public float TinggiTubuhBerdiri = 0.85f;
+    [Export] public float TinggiTubuhMerunduk = 0.48f;
     [Export] public float KecepatanTransisiMerunduk = 12.0f;
 
     [ExportGroup("Interaksi (RayCast3D)")]
-    [Export] public float JarakInteraksi = 1.2f;
+    [Export] public float JarakInteraksi = 1.35f;
     [Export] public float JarakInteraksiPocong = 3.0f;
+
+    [ExportGroup("Ayunan Kamera (Head Bobbing)")]
+    [Export] public float FrekuensiBobJalan = 9.0f;
+    [Export] public float FrekuensiBobLari = 14.5f;
+    [Export] public float FrekuensiBobMerunduk = 6.0f;
+    [Export] public float AmplitudoBobJalan = 0.028f;
+    [Export] public float AmplitudoBobLari = 0.048f;
+    [Export] public float AmplitudoBobMerunduk = 0.016f;
+    [Export] public float KecepatanPulihBob = 10.0f;
 
     /// <summary>Dipakai AI penjaga (Bagas 4 m, Mang Dirman 5 m) untuk mendeteksi langkah lari.</summary>
     public bool SedangBerlari { get; private set; }
@@ -48,6 +57,7 @@ public partial class PlayerController : CharacterBody3D
     private CapsuleShape3D _bentukKapsul;
 
     private float _pitch;
+    private float _waktuBob;
 
     public override void _Ready()
     {
@@ -92,7 +102,35 @@ public partial class PlayerController : CharacterBody3D
 
         PerbaruiPosturMerunduk(dt);
         PerbaruiGerak(dt);
+        PerbaruiAyunanKamera(dt);
         PerbaruiRayInteraksi();
+    }
+
+    private void PerbaruiAyunanKamera(float dt)
+    {
+        float lajuDatar = new Vector2(Velocity.X, Velocity.Z).Length();
+        if (IsOnFloor() && lajuDatar > 0.15f)
+        {
+            float frekuensi = SedangMerunduk
+                ? FrekuensiBobMerunduk
+                : (SedangBerlari ? FrekuensiBobLari : FrekuensiBobJalan);
+            float amplitudo = SedangMerunduk
+                ? AmplitudoBobMerunduk
+                : (SedangBerlari ? AmplitudoBobLari : AmplitudoBobJalan);
+
+            _waktuBob += dt * frekuensi;
+            Vector3 targetOffset = new Vector3(
+                Mathf.Cos(_waktuBob * 0.5f) * amplitudo * 0.5f,
+                Mathf.Sin(_waktuBob) * amplitudo,
+                0.0f
+            );
+            _kamera.Position = _kamera.Position.Lerp(targetOffset, Mathf.Clamp(dt * 12.0f, 0, 1));
+        }
+        else
+        {
+            _waktuBob = 0.0f;
+            _kamera.Position = _kamera.Position.Lerp(Vector3.Zero, Mathf.Clamp(dt * KecepatanPulihBob, 0, 1));
+        }
     }
 
     private void PerbaruiPosturMerunduk(float dt)

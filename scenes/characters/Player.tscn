@@ -1,10 +1,10 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=3 format=3 uid="uid://bfvqe0yn3278y"]
 
 [ext_resource type="Script" path="res://scripts/player/PlayerController.cs" id="1_player"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ucil"]
-radius = 0.22
-height = 1.05
+radius = 0.16
+height = 0.85
 
 [node name="Player" type="CharacterBody3D" groups=["pemain"]]
 collision_layer = 2
@@ -12,19 +12,17 @@ collision_mask = 13
 script = ExtResource("1_player")
 
 [node name="Kolider" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
 shape = SubResource("CapsuleShape3D_ucil")
 
 [node name="CekAtas" type="RayCast3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
-target_position = Vector3(0, 0.6, 0)
-collision_mask = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+target_position = Vector3(0, 0.5, 0)
 
 [node name="Kepala" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 
 [node name="Kamera" type="Camera3D" parent="Kepala"]
-fov = 75.0
 current = true
 
 [node name="RayInteraksi" type="RayCast3D" parent="Kepala/Kamera"]
