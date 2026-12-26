@@ -20,9 +20,9 @@
 [ext_resource type="PackedScene" path="res://scenes/props/KarungBeras.tscn" id="d_KarungBeras"]
 [ext_resource type="PackedScene" path="res://scenes/props/KursiKerja.tscn" id="d_KursiKerja"]
 [ext_resource type="PackedScene" path="res://scenes/props/LampuMinyak.tscn" id="d_LampuMinyak"]
+[ext_resource type="PackedScene" uid="uid://cpcx4krvmfo7n" path="res://assets/models/lukisan.glb" id="d_lukisan"]
 [ext_resource type="PackedScene" path="res://scenes/props/MejaKecil.tscn" id="d_MejaKecil"]
 [ext_resource type="PackedScene" uid="uid://dosyy0f1u77y7" path="res://assets/models/papan_utang.glb" id="d_papan_utang"]
-[ext_resource type="PackedScene" uid="uid://bqoxfkt7doo1h" path="res://assets/models/peta_sawah.glb" id="d_peta_sawah"]
 [ext_resource type="PackedScene" path="res://scenes/props/PetiKayu.tscn" id="d_PetiKayu"]
 [ext_resource type="PackedScene" uid="uid://qesf7138m3xy" path="res://assets/models/potret_juragan.glb" id="d_potret_juragan"]
 [ext_resource type="PackedScene" path="res://scenes/props/RakBuku.tscn" id="d_RakBuku"]
@@ -122,7 +122,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.2, 0.78, 21.85)
 [node name="BangkuKayu" parent="Perabot/Dekorasi" instance=ExtResource("d_BangkuKayu")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.24, 0, 21.75)
 
-[node name="PetaSawah" parent="Perabot/Dekorasi" instance=ExtResource("d_peta_sawah")]
+[node name="Lukisan" parent="Perabot/Dekorasi" instance=ExtResource("d_lukisan")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18, 1.62, 21.75)
 
 [node name="Pintu" type="Node3D" parent="."]
