@@ -12,7 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/KantongUang.tscn" id="n_kantong"]
 [ext_resource type="PackedScene" path="res://scenes/ui/LayarAkhir.tscn" id="n_layar"]
 [ext_resource type="PackedScene" path="res://scenes/props/PintuKayu.tscn" id="n_pintu"]
-[ext_resource type="PackedScene" uid="uid://k8eaaxg7ma8o" path="res://assets/models/pocong.glb" id="n_pocong"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PocongPemandu.tscn" id="n_pocong"]
 [ext_resource type="Script" path="res://scripts/levels/WaktuLevel.cs" id="n_waktu"]
 [ext_resource type="Script" path="res://scripts/levels/Level3.cs" id="skrip_Level3"]
 

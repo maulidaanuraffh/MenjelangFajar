@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 
 namespace MenjelangFajar;
@@ -25,10 +26,13 @@ public partial class Level3 : Node3D
     private LayarAkhir _layar;
     private CharacterBody3D _pemain;
     private KaitJendela _kait;
-    private Node3D _pocong;
+    private DaunJendela _daun;
+    private PocongPemandu _pocong;
     private PatrolAI _bagas;
     private PatrolAI _dirman;
     private Transform3D _pocongDiJendela;
+    private bool _kacangDisapu;
+    private bool _panelTerbuka;
     private bool _bukuDiambil;
     private bool _melarikanDiri;
 
@@ -41,7 +45,10 @@ public partial class Level3 : Node3D
         _layar = GetNode<LayarAkhir>("LayarAkhir");
         _pemain = GetNode<CharacterBody3D>("Player");
         _kait = GetNode<KaitJendela>(Perabot + "JendelaKeluar/Kait");
-        _pocong = GetNode<Node3D>("Pocong");
+        _pocong = GetNode<PocongPemandu>("Pocong");
+        _pocong.BeriPetunjuk(_hud, PetunjukTersisa);
+        _daun = GetNode<DaunJendela>(Perabot + "JendelaKeluar/Daun");
+        _daun.Pocong = _pocong;
         _pocongDiJendela = _pocong.GlobalTransform;
         _bagas = GetNode<PatrolAI>("Penjaga/Bagas");
         _dirman = GetNode<PatrolAI>("Penjaga/MangDirman");
@@ -62,13 +69,19 @@ public partial class Level3 : Node3D
 
         // Setelah dua kali menghitung, pemain diberi tahu cara menyingkirkan kacangnya.
         int hitungan = 0;
-        GetNode<TumpukanKacang>("Barang/TumpukanKacang").SelesaiMenghitung += () =>
+        var kacang = GetNode<TumpukanKacang>("Barang/TumpukanKacang");
+        kacang.Disapu += () => _kacangDisapu = true;
+        kacang.SelesaiMenghitung += () =>
         {
             if (++hitungan == 2)
                 _hud.Pesan("Pocong: “Disapu dulu kacangnya, Cil! Nanti kamu menghitung terus.”", 5);
         };
 
-        panel.Terbuka += () => brankas.Terkunci = false;
+        panel.Terbuka += () =>
+        {
+            _panelTerbuka = true;
+            brankas.Terkunci = false;
+        };
         brankas.Terbuka += () => buku.Terkunci = false;
         buku.Diambil += SaatBukuDiambil;
 
@@ -101,6 +114,23 @@ public partial class Level3 : Node3D
             _hud.AturTujuan($"Cari Buku Utang dan kantong uang {TeksUang}");
     }
 
+    /// <summary>Ucapan Pocong di jendela, hanya untuk tujuan yang belum selesai.</summary>
+    private IEnumerable<string> PetunjukTersisa()
+    {
+        if (!_bukuDiambil)
+        {
+            if (!_kacangDisapu)
+                yield return SapuLidi.YangDigenggam(_pemain) == null
+                    ? "Kacang itu bikin kamu berhitung terus. Cari sapu lidi di ruangan ini."
+                    : "Nah, sapu kacangnya dari pinggir, Cil. Jangan diinjak.";
+            yield return _panelTerbuka
+                ? "Brankasnya tidak tertutup rapat. Merunduk, lalu buka."
+                : "Ada celah di bagian bawah lemari arsip. Merunduk, lalu geser panelnya.";
+        }
+        if (!GameManager.Instance.UangCukup)
+            yield return "Kantong uang terakhir ada di dalam peti kayu, Cil.";
+    }
+
     private void SaatBukuDiambil()
     {
         _bukuDiambil = true;
@@ -123,6 +153,8 @@ public partial class Level3 : Node3D
     {
         _melarikanDiri = true;
         _kait.Terkunci = false;
+        _daun.Pocong = null; // saat kabur, E di jendela hanya untuk kait
+        _pocong.CollisionLayer = 0;
         _hud.AturTujuan("Cari jalan keluar");
         _hud.Pesan("Pocong: “Cil, cepat keluar!”", 4);
     }
@@ -174,17 +206,13 @@ public partial class Level3 : Node3D
         _pemain.SetPhysicsProcess(false);
     }
 
-    /// <summary>Ucil dan Pocong saling menatap. Arah dihitung dari Ucil ke Pocong.</summary>
+    /// <summary>Ucil menatap Pocong, dan Pocong sendiri selalu menoleh ke Ucil.</summary>
     private void MenolehKe(Tween gerak, Vector3 arah)
     {
         float awal = _pemain.Rotation.Y;
         float hadap = Mathf.Atan2(-arah.X, -arah.Z);
         gerak.TweenProperty(_pemain, "rotation:y", awal + Mathf.AngleDifference(awal, hadap), 0.5f);
         gerak.Parallel().TweenProperty(_pemain.GetNode("Kepala"), "rotation:x", 0.0f, 0.5f);
-
-        float awalPocong = _pocong.Rotation.Y;
-        float hadapPocong = Mathf.Atan2(arah.X, arah.Z);
-        gerak.Parallel().TweenProperty(_pocong, "rotation:y", awalPocong + Mathf.AngleDifference(awalPocong, hadapPocong), 0.5f);
     }
 
     private void Epilog()

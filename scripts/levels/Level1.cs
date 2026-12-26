@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 
 namespace MenjelangFajar;
@@ -45,6 +46,8 @@ public partial class Level1 : Node3D
             l1.Diambil += _ => _hud.Pesan("Ucil: “Satu… dua… tiga…” — Pocong: “Cil, fokus dulu!”", 4.5);
         }
 
+        GetNode<PocongPemandu>("Pocong").BeriPetunjuk(_hud, PetunjukTersisa);
+
         PerbaruiTujuan();
         _hud.Pesan("Ambil 3 kantong uang warga dan kunci lorong di paku tinggi.", 5.5);
     }
@@ -79,6 +82,27 @@ public partial class Level1 : Node3D
             _hud.AturTujuan($"Cari kantong uang ({gm.Uang}/{gm.TargetSekarang})");
         else
             _hud.AturTujuan("Buka pintu lorong");
+    }
+
+    /// <summary>Ucapan Pocong di jendela dapur, hanya untuk tujuan yang belum selesai.</summary>
+    private IEnumerable<string> PetunjukTersisa()
+    {
+        GameManager gm = GameManager.Instance;
+        if (gm.PunyaKunci && gm.UangCukup)
+        {
+            yield return "Uang dan kunci sudah lengkap. Buka pintu lorong di ruang tengah, Cil.";
+            yield break;
+        }
+
+        if (!gm.PunyaKunci)
+            yield return "Kunci lorong ada di paku tinggi itu. Bawa dingklik ke bawahnya, lalu lompat.";
+        if (HasNode("Barang/KantongL1_1"))
+            yield return "Di lantai dekat meja kendi ada kantong uang, Cil.";
+        if (HasNode("Barang/KantongL1_2"))
+            yield return "Coba lihat di samping celengan ayam, di ruang tengah.";
+        if (HasNode("Barang/KantongL1_3"))
+            yield return "Di atas meja kecil di ruang tengah juga ada kantong uang.";
+        yield return "Bagas tidur di ruang tengah. Merunduk kalau lewat di dekatnya, dia gampang bangun.";
     }
 
     private void Kesiangan()

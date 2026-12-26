@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://o221vuk4ya8l"]
+[gd_scene load_steps=16 format=3 uid="uid://o221vuk4ya8l"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2_player"]
@@ -13,6 +13,7 @@
 [ext_resource type="Script" path="res://scripts/levels/WaktuLevel.cs" id="12_waktu"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Bagas.tscn" id="13_bagas"]
 [ext_resource type="PackedScene" uid="uid://cx0rqp2bn3eaf" path="res://scenes/characters/MangDirman.tscn" id="14_dirman"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PocongPemandu.tscn" id="p_pocong"]
 
 [sub_resource type="Environment" id="Env_1"]
 background_mode = 1
@@ -86,6 +87,9 @@ Aktif = false
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.6, 0.05, 18)
+
+[node name="Pocong" parent="." instance=ExtResource("p_pocong")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.2, 0, 20.5)
 
 [node name="KameraSementara" type="Camera3D" parent="."]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.3, 0.9, 18)
