@@ -1,10 +1,13 @@
-[gd_scene load_steps=16 format=3 uid="uid://brkk8af0p7gm8"]
+[gd_scene load_steps=19 format=3 uid="uid://brkk8af0p7gm8"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/props/Dingklik.tscn" id="3_dingklik"]
 [ext_resource type="PackedScene" path="res://scenes/props/Sajen.tscn" id="4_sajen"]
 [ext_resource type="PackedScene" path="res://scenes/props/TumpukanKacang.tscn" id="5_tumpukan"]
+[ext_resource type="PackedScene" path="res://scenes/props/Nakas.tscn" id="6_nakas"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Bagas.tscn" id="n_bagas"]
+[ext_resource type="PackedScene" path="res://scenes/characters/MangDirman.tscn" id="n_dirman"]
 [ext_resource type="PackedScene" path="res://scenes/ui/Hud.tscn" id="n_hud"]
 [ext_resource type="PackedScene" path="res://scenes/props/KantongUang.tscn" id="n_kantong"]
 [ext_resource type="PackedScene" path="res://scenes/ui/LayarAkhir.tscn" id="n_layar"]
@@ -59,8 +62,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.89, 0, 17.08)
 [node name="PintuKerja" parent="Barang" instance=ExtResource("n_pintu")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.75, 0, 20)
 
+[node name="PintuLorong" parent="Barang" instance=ExtResource("n_pintu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 15.97)
+
+[node name="Nakas" parent="Barang" instance=ExtResource("6_nakas")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17.9, 0, 7.22)
+
 [node name="Penjaga" type="Node3D" parent="."]
-editor_description = "Tidak ada penjaga di dalam ruang kerja"
+editor_description = "Bagas di lorong dan Mang Dirman di halaman gudang, seperti di level 2 (rutenya di PatroliPenjaga.cs)"
+
+[node name="Bagas" parent="Penjaga" instance=ExtResource("n_bagas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0.05, 14.5)
+
+[node name="MangDirman" parent="Penjaga" instance=ExtResource("n_dirman")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.25, 0.05, 5)
 
 [node name="Pemicu" type="Node3D" parent="."]
 editor_description = "MenujuDapur memindahkan Pocong ke PocongHalaman, KeluarDapur menyelesaikan pelarian lewat pintu"

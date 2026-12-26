@@ -1,18 +1,35 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/characters/BaseEnemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://assets/eksternal/Bagas.glb" id="2_model"]
+[ext_resource type="Script" path="res://scripts/enemies/AnimasiPenjaga.cs" id="3_animasi"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_bagas"]
-albedo_color = Color(0.75, 0.18, 0.16, 1)
-roughness = 0.72
+[sub_resource type="StandardMaterial3D" id="Mat_kaus"]
+albedo_color = Color(0.66, 0.14, 0.12, 1)
+roughness = 0.85
 
-[sub_resource type="CapsuleMesh" id="Mesh_bagas"]
-material = SubResource("Mat_bagas")
-radius = 0.28
-height = 1.65
+[sub_resource type="StandardMaterial3D" id="Mat_lengan"]
+albedo_color = Color(0.45, 0.09, 0.09, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_kulit"]
+albedo_color = Color(0.66, 0.46, 0.33, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_celana"]
+albedo_color = Color(0.2, 0.23, 0.32, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_sepatu"]
+albedo_color = Color(0.16, 0.13, 0.11, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="Mat_rambut"]
+albedo_color = Color(0.09, 0.075, 0.07, 1)
+roughness = 0.85
 
 [node name="Bagas" instance=ExtResource("1_base")]
-editor_description = "Bagas (kaus merah). Level 1 tidur di kursi (bangun jika Ucil lari <= 4 m), Level 2 patroli lorong L."
+editor_description = "Bagas (kaus merah, E-02). Level 1 tidur di kursi (bangun jika Ucil lari <= 4 m), Level 2 patroli lorong L. Warna pakaian diganti di Model > BaseHuman > Surface Material Override."
 NamaPenjaga = "Bagas"
 KecepatanJalan = 1.5
 JarakPandang = 5.0
@@ -22,4 +39,25 @@ WaktuDeteksi = 1.5
 PekaRadio = false
 
 [node name="Badan" parent="." index="0"]
-mesh = SubResource("Mesh_bagas")
+visible = false
+
+[node name="PenandaDepan" parent="." index="1"]
+visible = false
+
+[node name="Model" parent="." index="4" instance=ExtResource("2_model")]
+transform = Transform3D(-0.347, 0, 0, 0, 0.347, 0, 0, 0, -0.347, 0, 0, 0)
+script = ExtResource("3_animasi")
+PermukaanMata = 8
+
+[node name="BaseHuman" parent="Model/RootNode/HumanArmature/Skeleton3D" index="0"]
+surface_material_override/0 = SubResource("Mat_kaus")
+surface_material_override/1 = SubResource("Mat_lengan")
+surface_material_override/2 = SubResource("Mat_kulit")
+surface_material_override/3 = SubResource("Mat_celana")
+surface_material_override/4 = SubResource("Mat_sepatu")
+surface_material_override/5 = SubResource("Mat_celana")
+surface_material_override/6 = SubResource("Mat_rambut")
+surface_material_override/7 = SubResource("Mat_rambut")
+surface_material_override/8 = SubResource("Mat_rambut")
+
+[editable path="Model"]

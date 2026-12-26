@@ -326,22 +326,26 @@ public partial class PatrolAI : CharacterBody3D
             return;
         }
 
-        // Anti-macet: jika tersangkut perabot > 1,2 dtk, lewati titik jejak ini atau geser ke titik berikutnya
+        // Anti-macet: jika tersangkut perabot, lewati titik jejak ini atau geser ke titik berikutnya
+        if (Tertahan(dt))
+        {
+            _jejakBalik.Pop();
+            _waktuMacet = 0.0f;
+            _posisiCekMacet = GlobalPosition;
+        }
+    }
+
+    /// <summary>Benar jika penjaga tidak maju selama 1,2 detik karena tertahan dinding atau perabot.</summary>
+    private bool Tertahan(float dt)
+    {
         if (JarakDatar(GlobalPosition, _posisiCekMacet) > 0.1f)
         {
             _posisiCekMacet = GlobalPosition;
             _waktuMacet = 0.0f;
+            return false;
         }
-        else
-        {
-            _waktuMacet += dt;
-            if (_waktuMacet >= 1.2f)
-            {
-                _jejakBalik.Pop();
-                _waktuMacet = 0.0f;
-                _posisiCekMacet = GlobalPosition;
-            }
-        }
+        _waktuMacet += dt;
+        return _waktuMacet >= 1.2f;
     }
 
     private bool DalamZona(Vector3 pos)
@@ -393,13 +397,18 @@ public partial class PatrolAI : CharacterBody3D
                 _setelahInvestigasi = null;
                 _sedangCekRadio = false;
                 selesai?.Invoke();
-                Status = RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle;
+                if (_jejakBalik.Count > 0)
+                    Status = StatusAI.Return; // kembali dulu ke titik rute tempat suara terdengar
+                else
+                    Status = RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle;
             }
             return;
         }
 
-        if (BergerakMenuju(_targetInvestigasi, dt))
+        // Suara bisa berasal dari balik dinding, jadi penjaga yang tertahan cukup berhenti di situ.
+        if (BergerakMenuju(_targetInvestigasi, dt) || Tertahan(dt))
         {
+            _waktuMacet = 0.0f;
             _sisaJeda = _durasiInvestigasi;
         }
     }

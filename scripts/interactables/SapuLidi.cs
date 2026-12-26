@@ -3,8 +3,8 @@ using Godot;
 namespace MenjelangFajar;
 
 /// <summary>
-/// Sapu lidi (C-04) di kolong meja kerja. Diambil dengan merunduk + E, lalu menempel pada kamera
-/// sehingga terlihat digenggam Ucil. Q meletakkannya di lantai, dan sapu bisa diambil lagi.
+/// Sapu lidi (C-04) di kolong meja kerja. Diambil dengan E (merunduk dulu jika sapunya di kolong),
+/// lalu menempel pada kamera sehingga terlihat digenggam Ucil. Q meletakkannya di lantai, dan sapu bisa diambil lagi.
 /// </summary>
 public partial class SapuLidi : Area3D, IBisaInteraksi
 {
@@ -25,8 +25,11 @@ public partial class SapuLidi : Area3D, IBisaInteraksi
     [Export] public Vector3 UkuranRebah = new(0.32f, 0.12f, 0.9f);
     [Export] public float TinggiRebah = 0.09f;
 
+    /// <summary>Benda serendah ini di atas sapu dianggap kolong, sehingga Ucil harus merunduk.</summary>
+    [Export] public float TinggiKolong = 1.0f;
+
     public string Petunjuk => "Ambil sapu lidi";
-    public bool PerluMerunduk => true;
+    public bool PerluMerunduk => DiKolong();
 
     private Node _tempatAsal;
     private CharacterBody3D _pemegang;
@@ -46,7 +49,7 @@ public partial class SapuLidi : Area3D, IBisaInteraksi
     /// <summary>Dipanggil PlayerController saat E ditekan ke arah sapu.</summary>
     public void Interaksi(Node3D pemain)
     {
-        if (pemain is not CharacterBody3D badan || !IBisaInteraksi.SedangMerunduk(pemain))
+        if (pemain is not CharacterBody3D badan || (PerluMerunduk && !IBisaInteraksi.SedangMerunduk(pemain)))
             return;
         _pemegang = badan;
         _tempatAsal = GetParent();
@@ -63,6 +66,14 @@ public partial class SapuLidi : Area3D, IBisaInteraksi
         // Gerak pemain dimatikan saat menghitung kacang dan saat kabur, jadi sapu tetap digenggam.
         if (_pemegang != null && _pemegang.IsPhysicsProcessing() && Input.IsActionJustPressed("lepas"))
             Letakkan();
+    }
+
+    /// <summary>Benar jika ada meja atau perabot lain tepat di atas bagian tengah sapu.</summary>
+    private bool DiKolong()
+    {
+        Vector3 tengah = ToGlobal(Vector3.Up * (UkuranRebah.Z / 2));
+        var sinar = PhysicsRayQueryParameters3D.Create(tengah, tengah + Vector3.Up * TinggiKolong, LapisanDunia);
+        return GetWorld3D().DirectSpaceState.IntersectRay(sinar).Count > 0;
     }
 
     /// <summary>Ayunan ke kiri dan kanan selama menyapu.</summary>
