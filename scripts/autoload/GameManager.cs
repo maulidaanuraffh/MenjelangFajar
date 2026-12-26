@@ -26,8 +26,11 @@ public partial class GameManager : Node
         "res://scenes/levels/level3.tscn",
     };
 
-    /// <summary>Target uang yang tampil di HUD untuk tiap level (3/3, lalu 6/6).</summary>
-    public static readonly int[] TargetUang = { 3, 6, 6 };
+    /// <summary>
+    /// Target uang tiap level (3/3, 5/5, lalu 6/6). Kantong keenam ada di peti ruang kerja,
+    /// jadi pintu ruang kerja di level 2 cukup dengan 5.
+    /// </summary>
+    public static readonly int[] TargetUang = { 3, 5, 6 };
 
     public int TargetSekarang => TargetUang[Mathf.Max(LevelSekarang, 0)];
     public bool UangCukup => Uang >= TargetSekarang;

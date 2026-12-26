@@ -1,180 +1,82 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=13 format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/lemari_arsip.glb" id="1_model"]
+[ext_resource type="PackedScene" path="res://assets/models/lemari_arsip_panel.glb" id="2_panel"]
 [ext_resource type="Script" path="res://scripts/interactables/PanelGeser.cs" id="skrip_PanelGeser"]
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
-albedo_color = Color(0.3, 0.19, 0.11, 1)
-roughness = 0.8
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
-albedo_color = Color(0.4, 0.26, 0.15, 1)
-roughness = 0.8
+[sub_resource type="BoxShape3D" id="Bentuk_panel"]
+size = Vector3(0.66, 0.72, 0.03)
 
-[sub_resource type="BoxMesh" id="BoxMesh_3"]
-material = SubResource("StandardMaterial3D_1")
-size = Vector3(0.03, 2.1, 0.65)
+[sub_resource type="BoxShape3D" id="Bentuk_0"]
+size = Vector3(0.045, 1.96, 0.6)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
-size = Vector3(0.03, 2.1, 0.65)
+[sub_resource type="BoxShape3D" id="Bentuk_1"]
+size = Vector3(0.045, 1.96, 0.6)
 
-[sub_resource type="BoxMesh" id="BoxMesh_5"]
-material = SubResource("StandardMaterial3D_1")
-size = Vector3(0.03, 2.1, 0.65)
+[sub_resource type="BoxShape3D" id="Bentuk_2"]
+size = Vector3(1.31, 1.96, 0.036)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_6"]
-size = Vector3(0.03, 2.1, 0.65)
+[sub_resource type="BoxShape3D" id="Bentuk_3"]
+size = Vector3(1.5, 0.14, 0.7)
 
-[sub_resource type="BoxMesh" id="BoxMesh_7"]
-material = SubResource("StandardMaterial3D_1")
-size = Vector3(1.44, 2.1, 0.03)
+[sub_resource type="BoxShape3D" id="Bentuk_4"]
+size = Vector3(1.31, 0.055, 0.57)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8"]
-size = Vector3(1.44, 2.1, 0.03)
+[sub_resource type="BoxShape3D" id="Bentuk_5"]
+size = Vector3(0.03, 0.8, 0.55)
 
-[sub_resource type="BoxMesh" id="BoxMesh_9"]
-material = SubResource("StandardMaterial3D_1")
-size = Vector3(1.44, 0.03, 0.65)
+[sub_resource type="BoxShape3D" id="Bentuk_6"]
+size = Vector3(1.36, 1.05, 0.05)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_10"]
-size = Vector3(1.44, 0.03, 0.65)
-
-[sub_resource type="BoxMesh" id="BoxMesh_11"]
-material = SubResource("StandardMaterial3D_1")
-size = Vector3(1.44, 0.03, 0.65)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_12"]
-size = Vector3(1.44, 0.03, 0.65)
-
-[sub_resource type="BoxMesh" id="BoxMesh_13"]
-material = SubResource("StandardMaterial3D_1")
-size = Vector3(0.03, 0.8, 0.57)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_14"]
-size = Vector3(0.03, 0.8, 0.57)
-
-[sub_resource type="BoxMesh" id="BoxMesh_15"]
-material = SubResource("StandardMaterial3D_2")
-size = Vector3(0.715, 1.22, 0.03)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_16"]
-size = Vector3(0.715, 1.22, 0.03)
-
-[sub_resource type="BoxMesh" id="BoxMesh_17"]
-material = SubResource("StandardMaterial3D_2")
-size = Vector3(0.715, 1.22, 0.03)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_18"]
-size = Vector3(0.715, 1.22, 0.03)
-
-[sub_resource type="BoxMesh" id="BoxMesh_19"]
-material = SubResource("StandardMaterial3D_2")
-size = Vector3(0.72, 0.72, 0.025)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_20"]
-size = Vector3(0.72, 0.72, 0.025)
-
-[sub_resource type="BoxMesh" id="BoxMesh_21"]
-material = SubResource("StandardMaterial3D_2")
-size = Vector3(0.72, 0.72, 0.025)
-
-[sub_resource type="BoxMesh" id="BoxMesh_22"]
-material = SubResource("StandardMaterial3D_1")
-size = Vector3(0.03, 0.16, 0.015)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_23"]
-size = Vector3(0.72, 0.72, 0.03)
+[sub_resource type="BoxShape3D" id="Bentuk_7"]
+size = Vector3(0.66, 0.72, 0.03)
 
 [node name="LemariArsip" type="StaticBody3D"]
-editor_description = "PENGGANTI SEMENTARA B-01 (Callista). Tukar balok Badan dan mesh PanelGeser dengan lemari.glb. Panel terbuka jika digeser 0,72 m ke -X."
+editor_description = "B-01 varian arsip, dibuat dari lemari Callista (tools/blender/lemari_arsip.py). Depan menghadap -Z. Panel kanan bergeser ke kiri dan membuka ruang brankas."
 
-[node name="Badan" type="Node3D" parent="."]
-
-[node name="Kiri" type="MeshInstance3D" parent="Badan"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.735, 1.05, 0)
-mesh = SubResource("BoxMesh_3")
+[node name="Model" parent="." instance=ExtResource("1_model")]
 
 [node name="TabrakKiri" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.735, 1.05, 0)
-shape = SubResource("BoxShape3D_4")
-
-[node name="Kanan" type="MeshInstance3D" parent="Badan"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.735, 1.05, 0)
-mesh = SubResource("BoxMesh_5")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6775, 0.98, 0)
+shape = SubResource("Bentuk_0")
 
 [node name="TabrakKanan" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.735, 1.05, 0)
-shape = SubResource("BoxShape3D_6")
-
-[node name="Belakang" type="MeshInstance3D" parent="Badan"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.31)
-mesh = SubResource("BoxMesh_7")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6775, 0.98, 0)
+shape = SubResource("Bentuk_1")
 
 [node name="TabrakBelakang" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.31)
-shape = SubResource("BoxShape3D_8")
-
-[node name="Atas" type="MeshInstance3D" parent="Badan"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.085, 0)
-mesh = SubResource("BoxMesh_9")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0.282)
+shape = SubResource("Bentuk_2")
 
 [node name="TabrakAtas" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.085, 0)
-shape = SubResource("BoxShape3D_10")
-
-[node name="Rak" type="MeshInstance3D" parent="Badan"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.815, 0)
-mesh = SubResource("BoxMesh_11")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.025, 0)
+shape = SubResource("Bentuk_3")
 
 [node name="TabrakRak" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.815, 0)
-shape = SubResource("BoxShape3D_12")
-
-[node name="Sekat" type="MeshInstance3D" parent="Badan"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.01)
-mesh = SubResource("BoxMesh_13")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8145, 0)
+shape = SubResource("Bentuk_4")
 
 [node name="TabrakSekat" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.01)
-shape = SubResource("BoxShape3D_14")
+shape = SubResource("Bentuk_5")
 
-[node name="PintuAtasKiri" type="MeshInstance3D" parent="Badan"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.362, 1.45, -0.31)
-mesh = SubResource("BoxMesh_15")
-
-[node name="TabrakPintuAtasKiri" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.362, 1.45, -0.31)
-shape = SubResource("BoxShape3D_16")
-
-[node name="PintuAtasKanan" type="MeshInstance3D" parent="Badan"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.362, 1.45, -0.31)
-mesh = SubResource("BoxMesh_17")
-
-[node name="TabrakPintuAtasKanan" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.362, 1.45, -0.31)
-shape = SubResource("BoxShape3D_18")
-
-[node name="PanelTetap" type="MeshInstance3D" parent="Badan"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.44, -0.29)
-mesh = SubResource("BoxMesh_19")
+[node name="TabrakPintu" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, -0.325)
+shape = SubResource("Bentuk_6")
 
 [node name="TabrakPanelTetap" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 0.44, -0.29)
-shape = SubResource("BoxShape3D_20")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.322, 0.44, -0.277)
+shape = SubResource("Bentuk_7")
 
 [node name="PanelGeser" type="AnimatableBody3D" parent="."]
-script = ExtResource("skrip_PanelGeser")
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 0.44, -0.3225)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.322, 0.44, -0.3225)
 collision_layer = 9
 collision_mask = 0
 sync_to_physics = false
+script = ExtResource("skrip_PanelGeser")
+JarakGeser = -0.64
 
-[node name="Mesh" type="MeshInstance3D" parent="PanelGeser"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-mesh = SubResource("BoxMesh_21")
-
-[node name="Gagang" type="MeshInstance3D" parent="PanelGeser"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 0, -0.02)
-mesh = SubResource("BoxMesh_22")
+[node name="Model" parent="PanelGeser" instance=ExtResource("2_panel")]
 
 [node name="Tabrak" type="CollisionShape3D" parent="PanelGeser"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("BoxShape3D_23")
+shape = SubResource("Bentuk_panel")

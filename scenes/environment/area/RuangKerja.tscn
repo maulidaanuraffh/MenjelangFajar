@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://bm125u05lt2v1"]
+[gd_scene load_steps=30 format=3 uid="uid://bm125u05lt2v1"]
 
 [ext_resource type="PackedScene" path="res://scenes/environment/struktur/RuangKerja_Struktur.tscn" id="1_struktur"]
 [ext_resource type="PackedScene" path="res://scenes/props/Pohon.tscn" id="2_pohon"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://q5abiv7g2me" path="res://assets/models/karpet.glb" id="d_karpet"]
 [ext_resource type="PackedScene" path="res://scenes/props/KarungBeras.tscn" id="d_KarungBeras"]
 [ext_resource type="PackedScene" path="res://scenes/props/KursiKerja.tscn" id="d_KursiKerja"]
+[ext_resource type="PackedScene" path="res://scenes/props/LampuMinyak.tscn" id="d_LampuMinyak"]
 [ext_resource type="PackedScene" path="res://scenes/props/MejaKecil.tscn" id="d_MejaKecil"]
 [ext_resource type="PackedScene" uid="uid://dosyy0f1u77y7" path="res://assets/models/papan_utang.glb" id="d_papan_utang"]
 [ext_resource type="PackedScene" uid="uid://bqoxfkt7doo1h" path="res://assets/models/peta_sawah.glb" id="d_peta_sawah"]
@@ -114,6 +115,9 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 20.9, 0.78, 21.8)
 
 [node name="Sempoa" parent="Perabot/Dekorasi" instance=ExtResource("d_sempoa")]
 transform = Transform3D(-0.10453, 0, -0.99452, 0, 1, 0, 0.99452, 0, -0.10453, 20.98, 0.78, 22.14)
+
+[node name="LampuMinyak" parent="Perabot/Dekorasi" instance=ExtResource("d_LampuMinyak")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.2, 0.78, 21.85)
 
 [node name="BangkuKayu" parent="Perabot/Dekorasi" instance=ExtResource("d_BangkuKayu")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.24, 0, 21.75)

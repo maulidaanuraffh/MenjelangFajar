@@ -7,6 +7,12 @@
 | A-03 | Celengan ayam | Alvin | `celengan.py` | `celengan.glb` | 1 |
 | A-04 | Sajen | Alvin | `sajen.py` | `sajen.glb` | 1, 2, 3 |
 | A-05 | Pocong | Alvin | `pocong.py` | `pocong.glb` | Pembuka, 1, 2, 3 |
+| B-01 | Lemari | Callista | `lemari.py` | `lemari.glb` | 2 |
+| B-01 | Lemari varian arsip, panel bawah bisa digeser | Callista (lemari), Maulida (varian) | `lemari_arsip.py` | `lemari_arsip.glb`, `lemari_arsip_panel.glb` | 3 |
+| B-02 | Ranjang | Callista | `ranjang.py` | `ranjang.glb` | 2 |
+| B-03 | Radio baterai | Callista | `radio_baterai.py` | `radio.glb` | 2 |
+| B-04 | Lampu minyak | Callista | `lampu_minyak.py` | `lampu_minyak.glb` | 3 |
+| B-05 | Kantung uang | Callista | `kantung_uang.py` | `kantung_uang.glb` | 1, 2 |
 | C-01 | Brankas | Maulida | `brankas.py` | `brankas.glb` | 3 |
 | C-02 | Meja kerja dan meja kecil | Maulida | `meja.py` | `meja.glb`, `meja_kecil.glb` | 3 |
 | C-03 | Jendela berkait | Maulida | `jendela.py` | `jendela.glb` | 3 |

@@ -3,7 +3,7 @@ using Godot;
 namespace MenjelangFajar;
 
 /// <summary>
-/// Alur level 2: ambil kunci ruang kerja dan lengkapi uang 6/6, lalu buka pintu ruang kerja
+/// Alur level 2: ambil kunci ruang kerja dan lengkapi uang 5/5, lalu buka pintu ruang kerja
 /// untuk naik ke level 3.
 /// </summary>
 public partial class Level2 : Node3D
@@ -12,10 +12,10 @@ public partial class Level2 : Node3D
     [Export] public float LamaDetik = 360.0f;
 
     /// <summary>
-    /// Uang di awal level jika level2.tscn dijalankan langsung (F6). Isi 6 selama kantong
-    /// uang belum dipasang, dan 3 untuk menguji syarat uang di pintu.
+    /// Uang di awal level jika level2.tscn dijalankan langsung (F6). Isi 3 seperti sisa dari
+    /// level 1, atau 5 untuk langsung menguji pintu ruang kerja tanpa mengambil kantong.
     /// </summary>
-    [Export] public int UjiUang = 6;
+    [Export] public int UjiUang = 3;
 
     private Hud _hud;
 

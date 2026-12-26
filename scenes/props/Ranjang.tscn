@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/ranjang.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="Bentuk_0"]
+size = Vector3(1.66, 0.32, 2.06)
+
+[sub_resource type="BoxShape3D" id="Bentuk_1"]
+size = Vector3(1.7, 0.76, 0.1)
+
+[sub_resource type="BoxShape3D" id="Bentuk_2"]
+size = Vector3(0.15, 0.57, 0.15)
+
+[sub_resource type="BoxShape3D" id="Bentuk_3"]
+size = Vector3(0.15, 0.57, 0.15)
+
+[sub_resource type="BoxShape3D" id="Bentuk_4"]
+size = Vector3(0.15, 0.57, 0.15)
+
+[sub_resource type="BoxShape3D" id="Bentuk_5"]
+size = Vector3(0.15, 0.57, 0.15)
+
+[node name="Ranjang" type="StaticBody3D"]
+editor_description = "B-02 (Callista). Kepala ranjang di -Z. Kolongnya 0,57 m, muat untuk Ucil yang merunduk."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="TabrakKasur" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.73, 0)
+shape = SubResource("Bentuk_0")
+
+[node name="TabrakSandaran" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, -1.035)
+shape = SubResource("Bentuk_1")
+
+[node name="TabrakKakiKiriKepala" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.285, -0.94)
+shape = SubResource("Bentuk_2")
+
+[node name="TabrakKakiKiriUjung" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.76, 0.285, 0.94)
+shape = SubResource("Bentuk_3")
+
+[node name="TabrakKakiKananKepala" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 0.285, -0.94)
+shape = SubResource("Bentuk_4")
+
+[node name="TabrakKakiKananUjung" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.76, 0.285, 0.94)
+shape = SubResource("Bentuk_5")
