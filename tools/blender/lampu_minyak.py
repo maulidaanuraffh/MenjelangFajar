@@ -98,9 +98,7 @@ def buat_material():
     }
     kaca = material_logam("MAT_Kaca_Semprong", (0.94, 0.97, 0.93), 0.075, 0)
     p = kaca.node_tree.nodes.get("Principled BSDF")
-    # Blender 3.6 menamai masukan ini "Transmission", Blender 4 "Transmission Weight".
-    tembus = "Transmission Weight" if "Transmission Weight" in p.inputs else "Transmission"
-    p.inputs[tembus].default_value = 1.0
+    p.inputs["Transmission Weight"].default_value = 1.0
     p.inputs["IOR"].default_value = 1.46
     mat["kaca"] = kaca
     api = bpy.data.materials.new("MAT_Emisi_Api")
