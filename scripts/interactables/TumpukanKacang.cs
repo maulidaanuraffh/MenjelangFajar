@@ -4,8 +4,8 @@ namespace MenjelangFajar;
 
 /// <summary>
 /// Tumpukan kacang di depan panel lemari arsip (level 3). Aturan GDD: jika terinjak, gerak
-/// dan E terhenti 4 detik sementara waktu level tetap berjalan, dan efeknya hanya berulang
-/// saat Ucil masuk lagi. Jika Ucil membawa sapu, E menyapu kacang ke tepi.
+/// dan E terhenti 4 detik sementara waktu level tetap berjalan, dan pandangan Ucil terkunci ke
+/// kacang. Efeknya hanya berulang saat Ucil masuk lagi. Jika Ucil membawa sapu, E menyapu kacang ke tepi.
 /// </summary>
 public partial class TumpukanKacang : Area3D, IBisaInteraksi
 {
@@ -15,6 +15,9 @@ public partial class TumpukanKacang : Area3D, IBisaInteraksi
 
     [Export] public float LamaMenghitung = 4.0f;
     [Export] public float LamaMenyapu = 0.8f;
+
+    /// <summary>Lama kamera menunduk ke kacang, dan lama kembali ke arah pandang semula.</summary>
+    [Export] public float LamaMenoleh = 0.35f;
 
     // Satu teks per detik. Sementara tampil di sini, nanti pindah ke sistem dialog.
     private static readonly string[] Hitungan =
@@ -30,6 +33,9 @@ public partial class TumpukanKacang : Area3D, IBisaInteraksi
     private CharacterBody3D _pemain; // terisi selama Ucil berada di atas tumpukan
     private bool _sudahDihitung;
     private float _sisa;
+    private Tween _tatapan;
+    private float _hadapAwal;
+    private float _tundukAwal;
 
     private bool AdaSapu => GetTree().GetFirstNodeInGroup("pemain") is Node3D p && SapuLidi.YangDigenggam(p) != null;
     public string Petunjuk => AdaSapu ? "Sapu kacang" : "";
@@ -100,7 +106,8 @@ public partial class TumpukanKacang : Area3D, IBisaInteraksi
         _sudahDihitung = true;
         _sisa = LamaMenghitung;
         _pemain.Velocity = Vector3.Zero;
-        _pemain.SetPhysicsProcess(false); // gerak dan E berhenti, kamera masih bisa menoleh
+        _pemain.SetPhysicsProcess(false); // gerak dan E berhenti
+        TatapKacang();
         PerbaruiTeks();
         _teks.Visible = true;
         EmitSignal(SignalName.MulaiMenghitung);
@@ -110,8 +117,40 @@ public partial class TumpukanKacang : Area3D, IBisaInteraksi
     {
         _sisa = 0;
         _teks.Visible = false;
-        _pemain?.SetPhysicsProcess(true);
+        LepasTatapan();
+        _pemain.SetPhysicsProcess(true);
         EmitSignal(SignalName.SelesaiMenghitung);
+    }
+
+    /// <summary>Mouse diabaikan, kamera menunduk ke tengah tumpukan, lalu kembali menjelang hitungan selesai.</summary>
+    private void TatapKacang()
+    {
+        var kepala = _pemain.GetNode<Node3D>("Kepala");
+        _hadapAwal = _pemain.Rotation.Y;
+        _tundukAwal = kepala.Rotation.X;
+        _pemain.SetProcessUnhandledInput(false);
+
+        Vector3 arah = GlobalPosition - kepala.GlobalPosition;
+        float datar = new Vector2(arah.X, arah.Z).Length();
+        // Jika Ucil berdiri tepat di tengah tumpukan, arah hadapnya dipertahankan.
+        float hadap = datar < 0.1f ? _hadapAwal : _hadapAwal + Mathf.AngleDifference(_hadapAwal, Mathf.Atan2(-arah.X, -arah.Z));
+        float tunduk = Mathf.Atan2(arah.Y, Mathf.Max(datar, 0.2f));
+
+        _tatapan = CreateTween().SetTrans(Tween.TransitionType.Sine);
+        _tatapan.TweenProperty(_pemain, "rotation:y", hadap, LamaMenoleh);
+        _tatapan.Parallel().TweenProperty(kepala, "rotation:x", tunduk, LamaMenoleh);
+        _tatapan.TweenInterval(LamaMenghitung - 2 * LamaMenoleh);
+        _tatapan.TweenProperty(_pemain, "rotation:y", _hadapAwal, LamaMenoleh);
+        _tatapan.Parallel().TweenProperty(kepala, "rotation:x", _tundukAwal, LamaMenoleh);
+    }
+
+    /// <summary>Arah pandang harus persis seperti semula, karena PlayerController mengingatnya sendiri.</summary>
+    private void LepasTatapan()
+    {
+        _tatapan.Kill();
+        _pemain.Rotation = new Vector3(0, _hadapAwal, 0);
+        _pemain.GetNode<Node3D>("Kepala").Rotation = new Vector3(_tundukAwal, 0, 0);
+        _pemain.SetProcessUnhandledInput(true);
     }
 
     private void PerbaruiTeks()
