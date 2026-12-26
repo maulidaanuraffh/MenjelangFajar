@@ -92,7 +92,18 @@ public partial class Hud : CanvasLayer
 
         var pemain = GetTree().GetFirstNodeInGroup("pemain") as PlayerController;
         Isi(_interaksi, pemain == null ? "" : TeksInteraksi(pemain));
-        Isi(_pegangan, pemain != null && SapuLidi.YangDigenggam(pemain) != null ? "[Q] Lepas sapu" : "");
+
+        float curigaMaks = 0.0f;
+        foreach (Node node in GetTree().GetNodesInGroup(PatrolAI.Grup))
+        {
+            if (node is PatrolAI penjaga && penjaga.Kecurigaan > curigaMaks)
+                curigaMaks = penjaga.Kecurigaan;
+        }
+
+        if (curigaMaks > 0.01f)
+            Isi(_pegangan, $"Kecurigaan: {Mathf.RoundToInt(curigaMaks * 100)}%");
+        else
+            Isi(_pegangan, pemain != null && SapuLidi.YangDigenggam(pemain) != null ? "[Q] Lepas sapu" : "");
     }
 
     /// <summary>Label kosong disembunyikan supaya kotak dari tema tidak ikut tampil.</summary>

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://ch3vn0eoammgf"]
+[gd_scene load_steps=11 format=3 uid="uid://ch3vn0eoammgf"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
 [ext_resource type="PackedScene" uid="uid://bfvqe0yn3278y" path="res://scenes/characters/Player.tscn" id="2_player"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/PintuKayu.tscn" id="n_pintu"]
 [ext_resource type="Script" path="res://scripts/levels/WaktuLevel.cs" id="n_waktu"]
 [ext_resource type="Script" path="res://scripts/levels/Level2.cs" id="skrip_Level2"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Bagas.tscn" id="n_bagas"]
 
 [sub_resource type="Environment" id="Env_2"]
 background_mode = 1
@@ -40,10 +41,13 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 17.9, 0, 7.22)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.75, 0, 20)
 
 [node name="PintuLorong" parent="Barang" instance=ExtResource("n_pintu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 15.53)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 15.97)
 
 [node name="Penjaga" type="Node3D" parent="."]
 editor_description = "Bagas berpatroli di lorong, Mang Dirman di bangku dan jalan setapak"
+
+[node name="Bagas" parent="Penjaga" instance=ExtResource("n_bagas")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0.05, 14.5)
 
 [node name="Pemicu" type="Node3D" parent="."]
 

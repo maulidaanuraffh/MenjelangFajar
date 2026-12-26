@@ -23,6 +23,7 @@ public partial class Level1 : Node3D
         var pintu = GetNode<Pintu>("Barang/PintuLorong");
         pintu.BisaPakaiKunci = true;
         pintu.NaikLevel = true;
+        pintu.ArahBukaPaksa = -1.0f; // buka ke dalam Ruang Tengah agar lorong bebas patroli Bagas
 
         if (GetNodeOrNull<Kunci>("Barang/KunciLorong") is Kunci kunciLorong)
             kunciLorong.TinggiMinimalPemain = 0.55f;
@@ -33,6 +34,13 @@ public partial class Level1 : Node3D
         var waktu = GetNode<WaktuLevel>("WaktuLevel");
         waktu.Habis += Kesiangan;
         waktu.Mulai(LamaDetik);
+
+        if (GetNodeOrNull<PatrolAI>("Penjaga/Bagas") is PatrolAI bagas)
+        {
+            bagas.AturTidur(true);
+            bagas.BatasXMin = 5.1f; // Bagas tidak keluar rumah lewat pintu barat dapur
+            bagas.Tertangkap += Tertangkap;
+        }
 
         if (GetNodeOrNull<KantongUang>("Barang/KantongL1_1") is KantongUang l1)
         {
@@ -80,6 +88,21 @@ public partial class Level1 : Node3D
         _layar.Tampilkan(
             "Kesiangan",
             "Ayam sudah berkokok sebelum Ucil membuka pintu lorong.",
+            "Ulangi Level",
+            GameManager.Instance.UlangiLevel
+        );
+    }
+
+    private void Tertangkap(string namaPenjaga)
+    {
+        if (GetNodeOrNull<WaktuLevel>("WaktuLevel") is WaktuLevel waktu)
+            waktu.Berjalan = false;
+        if (GetNodeOrNull<Node3D>("Player") is Node3D pemain)
+            pemain.SetPhysicsProcess(false);
+
+        _layar.Tampilkan(
+            "Tertangkap",
+            $"{namaPenjaga} terbangun mendengar langkah lari Ucil!",
             "Ulangi Level",
             GameManager.Instance.UlangiLevel
         );

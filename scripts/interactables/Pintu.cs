@@ -25,6 +25,9 @@ public partial class Pintu : StaticBody3D, IBisaInteraksi
     [Export] public float SudutBuka = 88.0f;
     [Export] public float LamaBuka = 0.5f;
 
+    /// <summary>Jika != 0, memaksa arah ayun pintu (+1 atau -1) agar tidak menghalangi lorong.</summary>
+    public float ArahBukaPaksa { get; set; }
+
     /// <summary>Menampilkan pintu dalam keadaan sudah terbuka sejak awal level (tanpa animasi).</summary>
     public void BukaLangsung(float arah = 1.0f)
     {
@@ -72,8 +75,10 @@ public partial class Pintu : StaticBody3D, IBisaInteraksi
         _dibuka = true;
         GetNode<CollisionShape3D>("Tabrak").SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
 
-        // Daun berayun menjauhi Ucil supaya tidak menutupi pandangannya.
-        float arah = ToLocal(pemain.GlobalPosition).Z > 0 ? 1.0f : -1.0f;
+        // Daun berayun sesuai ArahBukaPaksa (jika diatur), atau menjauhi Ucil.
+        float arah = ArahBukaPaksa != 0.0f
+            ? Mathf.Sign(ArahBukaPaksa)
+            : (ToLocal(pemain.GlobalPosition).Z > 0 ? 1.0f : -1.0f);
         Tween buka = CreateTween();
         buka.TweenProperty(GetNode("Engsel"), "rotation:y", arah * Mathf.DegToRad(SudutBuka), LamaBuka)
             .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);

@@ -1,0 +1,493 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+
+namespace MenjelangFajar;
+
+/// <summary>
+/// AI bersama untuk Bagas (dalam rumah) dan Mang Dirman (halaman luar).
+/// Menggunakan 6 kondisi FSM sesuai GDD halaman 10:
+/// Sleeping, Patrol, Idle, Investigate, Suspicious, dan Catch.
+/// </summary>
+public partial class PatrolAI : CharacterBody3D
+{
+    public const string Grup = "penjaga";
+
+    public enum StatusAI
+    {
+        Sleeping,
+        Patrol,
+        Idle,
+        Investigate,
+        Suspicious,
+        Chase,
+        Return,
+        Catch
+    }
+
+    [Signal] public delegate void TertangkapEventHandler(string namaPenjaga);
+
+    [ExportGroup("Identitas & Mode")]
+    [Export] public string NamaPenjaga = "Penjaga";
+    [Export] public bool Aktif = true;
+    [Export] public bool ModeTidur;
+    [Export] public bool PekaRadio;
+
+    [ExportGroup("Gerak & Rute")]
+    [Export] public float KecepatanJalan = 1.5f;
+    [Export] public float KecepatanKejar = 3.2f;
+    [Export] public float JarakTangkap = 1.05f;
+    [Export] public float WaktuMenyerahKejar = 4.0f;
+    [Export] public float KecepatanPutar = 6.0f;
+    [Export] public float JedaTitik = 1.0f;
+    [Export] public float JarakSampai = 0.25f;
+    [Export] public Vector3[] RutePatroli = Array.Empty<Vector3>();
+
+    [ExportGroup("Batas Zona (0 = tanpa batas)")]
+    [Export] public float BatasXMin;
+    [Export] public float BatasXMax;
+
+    [ExportGroup("Deteksi (Penglihatan & Pendengaran)")]
+    [Export] public float JarakPandang = 5.0f;
+    [Export] public float SudutPandangDerajat = 60.0f;
+    [Export] public float JarakDengarLari = 4.0f;
+    [Export] public float WaktuDeteksi = 1.5f;
+    [Export] public float TinggiMata = 1.45f;
+
+    public StatusAI Status { get; private set; } = StatusAI.Patrol;
+
+    /// <summary>Persentase kecurigaan 0..1 untuk ditampilkan di HUD.</summary>
+    public float Kecurigaan { get; private set; }
+
+    private int _indeksTitik;
+    private float _sisaJeda;
+    private Vector3 _targetInvestigasi;
+    private float _durasiInvestigasi;
+    private Action _setelahInvestigasi;
+    private bool _sedangCekRadio;
+    private bool _sudahMenangkap;
+    private Vector3 _posisiTerakhirPemain;
+    private float _waktuHilangPandang;
+    private Vector3 _posisiAwalTidur;
+    private Vector3 _rotasiAwalTidur;
+    private readonly Stack<Vector3> _jejakBalik = new();
+    private Vector3 _posisiCekMacet;
+    private float _waktuMacet;
+
+    private SpotLight3D _senter;
+
+    public override void _Ready()
+    {
+        AddToGroup(Grup);
+        _senter = GetNodeOrNull<SpotLight3D>("Senter");
+        _posisiAwalTidur = GlobalPosition;
+        _rotasiAwalTidur = Rotation;
+
+        if (!Aktif)
+        {
+            Status = StatusAI.Idle;
+            AturSenter(false);
+            return;
+        }
+
+        if (ModeTidur)
+        {
+            Status = StatusAI.Sleeping;
+            AturSenter(false);
+        }
+        else
+        {
+            Status = RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle;
+            AturSenter(true);
+        }
+    }
+
+    /// <summary>Mengatur mode tidur secara aman dari skrip level (setelah _Ready anak).</summary>
+    public void AturTidur(bool tidur)
+    {
+        ModeTidur = tidur;
+        if (!Aktif)
+            return;
+        if (tidur)
+        {
+            Status = StatusAI.Sleeping;
+            AturSenter(false);
+        }
+        else
+        {
+            Status = RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle;
+            AturSenter(true);
+        }
+    }
+
+    /// <summary>Dipanggil oleh RadioBaterai (khusus Mang Dirman saat PekaRadio = true).</summary>
+    public void PanggilKeRadio(Vector3 lokasi, float durasiCek = 8.0f, Action setelahSelesai = null)
+    {
+        if (!Aktif || !PekaRadio || Status == StatusAI.Catch || Status == StatusAI.Suspicious)
+            return;
+
+        _targetInvestigasi = lokasi;
+        _durasiInvestigasi = durasiCek;
+        _setelahInvestigasi = setelahSelesai;
+        _sedangCekRadio = true;
+        _sisaJeda = 0;
+        Status = StatusAI.Investigate;
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        if (!Aktif || _sudahMenangkap)
+            return;
+
+        float dt = (float)delta;
+        var pemain = GetTree().GetFirstNodeInGroup("pemain") as PlayerController;
+
+        if (Status == StatusAI.Sleeping)
+        {
+            ProsesTidur(pemain, dt);
+            return;
+        }
+
+        if (Status == StatusAI.Chase)
+        {
+            ProsesKejar(pemain, dt);
+            return;
+        }
+
+        // 1. Cek pandangan langsung terlebih dahulu (pandangan selalu mengalahkan bunyi).
+        if (pemain != null && BisaMelihat(pemain))
+        {
+            Status = StatusAI.Suspicious;
+            HadapKe(pemain.GlobalPosition, dt * 1.6f);
+            Velocity = Vector3.Zero;
+            Kecurigaan = Mathf.Min(Kecurigaan + dt / Mathf.Max(WaktuDeteksi, 0.1f), 1.0f);
+
+            if (Kecurigaan >= 1.0f)
+                MulaiKejar(pemain);
+            return;
+        }
+
+        // Jika Ucil hilang dari pandangan saat Suspicious, batalkan hitungan & kembali ke rute.
+        if (Status == StatusAI.Suspicious)
+        {
+            Kecurigaan = 0.0f;
+            if (_jejakBalik.Count > 0)
+                Status = StatusAI.Return;
+            else
+                Status = _sedangCekRadio
+                    ? StatusAI.Investigate
+                    : (RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle);
+        }
+        else if (Kecurigaan > 0.0f)
+        {
+            Kecurigaan = Mathf.Max(Kecurigaan - dt * 1.5f, 0.0f);
+        }
+
+        // 2. Cek suara langkah lari Ucil (berjalan & merunduk senyap).
+        if (Status != StatusAI.Return && pemain != null && pemain.SedangBerlari
+            && JarakDatar(GlobalPosition, pemain.GlobalPosition) <= JarakDengarLari
+            && DalamZona(pemain.GlobalPosition))
+        {
+            if (!_sedangCekRadio)
+            {
+                if (_jejakBalik.Count == 0)
+                    _jejakBalik.Push(GlobalPosition);
+                _targetInvestigasi = pemain.GlobalPosition;
+                _durasiInvestigasi = 2.5f;
+                _setelahInvestigasi = null;
+                _sisaJeda = 0;
+                Status = StatusAI.Investigate;
+            }
+        }
+
+        // 3. Jalankan state aktif.
+        switch (Status)
+        {
+            case StatusAI.Patrol:
+                ProsesPatroli(dt);
+                break;
+            case StatusAI.Idle:
+                ProsesIdle(dt);
+                break;
+            case StatusAI.Investigate:
+                ProsesInvestigasi(dt);
+                break;
+            case StatusAI.Return:
+                ProsesKembali(dt);
+                break;
+        }
+    }
+
+    private void ProsesTidur(PlayerController pemain, float dt)
+    {
+        if (pemain == null)
+            return;
+
+        // Di Level 1, kecurigaan Bagas naik saat Ucil berlari dalam jarak 4 m.
+        // Ucil punya jeda singkat untuk melepas Shift sebelum mencapai 100% dan terbangun.
+        if (pemain.SedangBerlari && JarakDatar(GlobalPosition, pemain.GlobalPosition) <= JarakDengarLari)
+        {
+            Kecurigaan = Mathf.Min(Kecurigaan + dt / Mathf.Max(WaktuDeteksi, 0.1f), 1.0f);
+            if (Kecurigaan >= 1.0f)
+            {
+                MulaiKejar(pemain);
+            }
+        }
+        else if (Kecurigaan > 0.0f)
+        {
+            Kecurigaan = Mathf.Max(Kecurigaan - dt * 0.6f, 0.0f);
+        }
+    }
+
+    private void MulaiKejar(PlayerController pemain)
+    {
+        Status = StatusAI.Chase;
+        AturSenter(true);
+        // Tegakkan badan jika sebelumnya miring tidur di kursi
+        Rotation = new Vector3(0, Rotation.Y, 0);
+        if (GlobalPosition.Y > 0.1f)
+            GlobalPosition = new Vector3(GlobalPosition.X + 0.45f, 0.05f, GlobalPosition.Z);
+
+        // Simpan titik awal sebelum mengejar agar bisa menelusuri jalan pulang dengan tepat
+        if (_jejakBalik.Count == 0)
+            _jejakBalik.Push(GlobalPosition);
+
+        _posisiTerakhirPemain = pemain.GlobalPosition;
+        _waktuHilangPandang = 0.0f;
+        _waktuMacet = 0.0f;
+        _posisiCekMacet = GlobalPosition;
+    }
+
+    private void ProsesKejar(PlayerController pemain, float dt)
+    {
+        if (pemain == null)
+            return;
+
+        if (JarakDatar(GlobalPosition, pemain.GlobalPosition) <= JarakTangkap)
+        {
+            TangkapPemain();
+            return;
+        }
+
+        // Rekam jejak tiap 0,6 m saat mengejar supaya jalan pulang lewat pintu & belokan yang sama
+        if (_jejakBalik.Count == 0 || JarakDatar(GlobalPosition, _jejakBalik.Peek()) >= 0.6f)
+            _jejakBalik.Push(GlobalPosition);
+
+        bool terlihat = DalamZona(pemain.GlobalPosition)
+            && (BisaMelihat(pemain) || JarakDatar(GlobalPosition, pemain.GlobalPosition) <= 2.5f);
+
+        if (terlihat)
+        {
+            _posisiTerakhirPemain = pemain.GlobalPosition;
+            _waktuHilangPandang = 0.0f;
+        }
+        else
+        {
+            _waktuHilangPandang += dt;
+            if (_waktuHilangPandang >= WaktuMenyerahKejar)
+            {
+                Kecurigaan = 0.0f;
+                _waktuMacet = 0.0f;
+                _posisiCekMacet = GlobalPosition;
+                Status = StatusAI.Return;
+                return;
+            }
+        }
+
+        if (DalamZona(_posisiTerakhirPemain))
+            BergerakMenuju(_posisiTerakhirPemain, dt, KecepatanKejar);
+        else
+            _waktuHilangPandang += dt * 1.5f;
+    }
+
+    private void ProsesKembali(float dt)
+    {
+        if (_jejakBalik.Count == 0)
+        {
+            if (ModeTidur)
+            {
+                GlobalPosition = _posisiAwalTidur;
+                Rotation = _rotasiAwalTidur;
+                AturTidur(true);
+            }
+            else
+            {
+                Status = RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle;
+            }
+            return;
+        }
+
+        Vector3 titikPulang = _jejakBalik.Peek();
+        if (BergerakMenuju(titikPulang, dt, KecepatanJalan))
+        {
+            _jejakBalik.Pop();
+            _waktuMacet = 0.0f;
+            _posisiCekMacet = GlobalPosition;
+            return;
+        }
+
+        // Anti-macet: jika tersangkut perabot > 1,2 dtk, lewati titik jejak ini atau geser ke titik berikutnya
+        if (JarakDatar(GlobalPosition, _posisiCekMacet) > 0.1f)
+        {
+            _posisiCekMacet = GlobalPosition;
+            _waktuMacet = 0.0f;
+        }
+        else
+        {
+            _waktuMacet += dt;
+            if (_waktuMacet >= 1.2f)
+            {
+                _jejakBalik.Pop();
+                _waktuMacet = 0.0f;
+                _posisiCekMacet = GlobalPosition;
+            }
+        }
+    }
+
+    private bool DalamZona(Vector3 pos)
+    {
+        if (BatasXMin != 0 && pos.X < BatasXMin)
+            return false;
+        if (BatasXMax != 0 && pos.X > BatasXMax)
+            return false;
+        return true;
+    }
+
+    private void ProsesPatroli(float dt)
+    {
+        if (RutePatroli == null || RutePatroli.Length == 0)
+        {
+            Status = StatusAI.Idle;
+            return;
+        }
+
+        Vector3 tujuan = RutePatroli[_indeksTitik];
+        if (BergerakMenuju(tujuan, dt))
+        {
+            _indeksTitik = (_indeksTitik + 1) % RutePatroli.Length;
+            _sisaJeda = JedaTitik;
+            Status = StatusAI.Idle;
+        }
+    }
+
+    private void ProsesIdle(float dt)
+    {
+        Velocity = Vector3.Zero;
+        if (RutePatroli == null || RutePatroli.Length == 0)
+            return;
+
+        _sisaJeda -= dt;
+        if (_sisaJeda <= 0)
+            Status = StatusAI.Patrol;
+    }
+
+    private void ProsesInvestigasi(float dt)
+    {
+        if (_sisaJeda > 0)
+        {
+            Velocity = Vector3.Zero;
+            _sisaJeda -= dt;
+            if (_sisaJeda <= 0)
+            {
+                Action selesai = _setelahInvestigasi;
+                _setelahInvestigasi = null;
+                _sedangCekRadio = false;
+                selesai?.Invoke();
+                Status = RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle;
+            }
+            return;
+        }
+
+        if (BergerakMenuju(_targetInvestigasi, dt))
+        {
+            _sisaJeda = _durasiInvestigasi;
+        }
+    }
+
+    private bool BergerakMenuju(Vector3 tujuan, float dt, float? lajuKhusus = null)
+    {
+        Vector3 selisih = tujuan - GlobalPosition;
+        selisih.Y = 0;
+
+        if (selisih.Length() <= JarakSampai)
+        {
+            Velocity = Vector3.Zero;
+            return true;
+        }
+
+        Vector3 arah = selisih.Normalized();
+        HadapKe(tujuan, dt);
+
+        float laju = lajuKhusus ?? KecepatanJalan;
+        Vector3 kec = arah * laju;
+        if (!IsOnFloor())
+            kec.Y = Velocity.Y - 9.8f * dt;
+
+        Velocity = kec;
+        MoveAndSlide();
+        return false;
+    }
+
+    private void HadapKe(Vector3 titik, float dt)
+    {
+        Vector3 arah = titik - GlobalPosition;
+        arah.Y = 0;
+        if (arah.LengthSquared() < 0.0001f)
+            return;
+
+        float targetY = Mathf.Atan2(-arah.X, -arah.Z);
+        Rotation = new Vector3(0, Mathf.LerpAngle(Rotation.Y, targetY, Mathf.Clamp(dt * KecepatanPutar, 0, 1)), 0);
+    }
+
+    private bool BisaMelihat(PlayerController pemain)
+    {
+        Vector3 mataPenjaga = GlobalPosition + new Vector3(0, TinggiMata, 0);
+        float tinggiTarget = pemain.SedangMerunduk ? 0.35f : 0.70f;
+        Vector3 targetPemain = pemain.GlobalPosition + new Vector3(0, tinggiTarget, 0);
+
+        Vector3 vektor = targetPemain - mataPenjaga;
+        float jarak = vektor.Length();
+        if (jarak > JarakPandang)
+            return false;
+
+        // Cek sudut pandang (setengah kerucut dari arah depan -Z penjaga)
+        Vector3 depan = -GlobalTransform.Basis.Z;
+        depan.Y = 0;
+        Vector3 arahDatar = new Vector3(vektor.X, 0, vektor.Z);
+        if (arahDatar.LengthSquared() > 0.0001f)
+        {
+            float sudut = Mathf.RadToDeg(depan.Normalized().AngleTo(arahDatar.Normalized()));
+            if (sudut > SudutPandangDerajat * 0.5f)
+                return false;
+        }
+
+        // Cek penghalang pandangan (dinding, lemari, kolong ranjang pada lapisan 1 = Dunia)
+        var ruang = GetWorld3D().DirectSpaceState;
+        var kueri = PhysicsRayQueryParameters3D.Create(mataPenjaga, targetPemain, 1);
+        kueri.Exclude = new Godot.Collections.Array<Rid> { GetRid(), pemain.GetRid() };
+        var kena = ruang.IntersectRay(kueri);
+        return kena.Count == 0;
+    }
+
+    private void TangkapPemain()
+    {
+        if (_sudahMenangkap)
+            return;
+        _sudahMenangkap = true;
+        Status = StatusAI.Catch;
+        Velocity = Vector3.Zero;
+        EmitSignal(SignalName.Tertangkap, NamaPenjaga);
+    }
+
+    private void AturSenter(bool nyala)
+    {
+        if (_senter != null)
+            _senter.Visible = nyala;
+    }
+
+    private static float JarakDatar(Vector3 a, Vector3 b)
+    {
+        Vector2 d = new Vector2(a.X - b.X, a.Z - b.Z);
+        return d.Length();
+    }
+}

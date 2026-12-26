@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://eojvu5npo7ay"]
+[gd_scene load_steps=9 format=3 uid="uid://eojvu5npo7ay"]
 
 [ext_resource type="PackedScene" path="res://scenes/environment/struktur/DapurRuangTengah_Struktur.tscn" id="1_struktur"]
 [ext_resource type="PackedScene" path="res://scenes/props/Pohon.tscn" id="2_pohon"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/Celengan.tscn" id="5_celengan"]
 [ext_resource type="PackedScene" path="res://scenes/props/JejakKacang.tscn" id="6_kacang"]
 [ext_resource type="PackedScene" path="res://scenes/props/PintuKayu.tscn" id="7_pintu"]
+[ext_resource type="PackedScene" path="res://scenes/props/KursiBagas.tscn" id="8_kursi"]
 
 [node name="DapurRuangTengah" type="Node3D"]
 
@@ -34,6 +35,9 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.35,
 
 [node name="Celengan" parent="Perabot" instance=ExtResource("5_celengan")]
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 10.35, 0.75, 22.1)
+
+[node name="KursiBagas" parent="Perabot" instance=ExtResource("8_kursi")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.85, 0, 18.2)
 
 [node name="Pintu" type="Node3D" parent="."]
 

@@ -1,0 +1,50 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/PatrolAI.cs" id="1_ai"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_badan"]
+albedo_color = Color(0.5, 0.5, 0.55, 1)
+roughness = 0.75
+
+[sub_resource type="StandardMaterial3D" id="Mat_mata"]
+albedo_color = Color(0.12, 0.12, 0.14, 1)
+roughness = 0.4
+
+[sub_resource type="CapsuleMesh" id="Mesh_badan"]
+material = SubResource("Mat_badan")
+radius = 0.28
+height = 1.65
+
+[sub_resource type="BoxMesh" id="Mesh_visor"]
+material = SubResource("Mat_mata")
+size = Vector3(0.32, 0.12, 0.14)
+
+[sub_resource type="CapsuleShape3D" id="Shape_badan"]
+radius = 0.28
+height = 1.65
+
+[node name="BaseEnemy" type="CharacterBody3D"]
+editor_description = "Kapsul dasar penjaga (Bagas & Mang Dirman). Nanti ganti MeshInstance dengan Bagas.glb / MangDirman.glb."
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_ai")
+
+[node name="Badan" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+mesh = SubResource("Mesh_badan")
+
+[node name="PenandaDepan" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -0.24)
+mesh = SubResource("Mesh_visor")
+
+[node name="Senter" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 1.2, -0.3)
+light_color = Color(1, 0.92, 0.72, 1)
+light_energy = 2.8
+shadow_enabled = true
+spot_range = 6.5
+spot_angle = 32.0
+
+[node name="Tabrak" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+shape = SubResource("Shape_badan")
