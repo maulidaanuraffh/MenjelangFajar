@@ -24,7 +24,7 @@ public partial class Pembuka : Node3D
     private const string PesanMerunduk = "Dekati semak, lalu tahan Ctrl untuk merunduk.";
     private const string PesanIntip = "Pocong: “Yang di bangku itu masih melek, Cil. Masuk lewat dapur.”";
     private const string PesanListrik = "Pocong: “Listriknya kupadamkan dulu.”";
-    private const string PesanMasuk = "Pocong: “Di dalam jangan lari dekat orang tidur, Cil. Langkahmu kedengaran.”";
+    private const string PesanMasuk = "Pocong: “Merunduk kalau dekat orang tidur, Cil. Kalau bingung, cari aku di jendela dapur.”";
     private const string PesanBatas = "Pocong: “Jangan ke sana, Cil. Nanti ketahuan.”";
     private const double Selamanya = 86400; // pesan tetap tampil sampai diganti
 

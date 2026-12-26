@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 
 namespace MenjelangFajar;
@@ -17,7 +18,11 @@ public partial class Level2 : Node3D
     /// </summary>
     [Export] public int UjiUang = 3;
 
+    private const string JalurLemari = "Rumah/LorongKamar/Perabot/LemariJuragan/Model";
+
     private Hud _hud;
+    private PocongPemandu _pocong;
+    private bool _sudahBerbisik;
 
     public override void _Ready()
     {
@@ -49,7 +54,53 @@ public partial class Level2 : Node3D
         var waktu = GetNode<WaktuLevel>("WaktuLevel");
         waktu.Habis += Kesiangan;
         waktu.Mulai(gm.WaktuBawaan > 0 ? gm.WaktuBawaan : UjiLamaDetik);
+        SiapkanPocong();
         PerbaruiTujuan();
+    }
+
+    /// <summary>
+    /// Pocong mengintip dari separuh lemari Juragan. Separuh lainnya tetap tertutup, dan papan
+    /// raknya disembunyikan karena setinggi badan Pocong.
+    /// </summary>
+    private void SiapkanPocong()
+    {
+        Node lemari = GetNode(JalurLemari);
+        ((Node3D)lemari.FindChild("Lemari_Door_Left", true, false)).RotationDegrees = new Vector3(0, -80, 0);
+        ((Node3D)lemari.FindChild("Lemari_Shelf", true, false)).Visible = false;
+
+        _pocong = GetNode<PocongPemandu>("Pocong");
+        _pocong.BeriPetunjuk(_hud, PetunjukTersisa);
+        GetNode<Area3D>("Pemicu/KamarJuragan").BodyEntered += BerbisikSekali;
+    }
+
+    /// <summary>Saat Ucil pertama kali masuk kamar Juragan, Pocong menyapa lebih dulu.</summary>
+    private void BerbisikSekali(Node3D badan)
+    {
+        if (_sudahBerbisik || badan is not PlayerController)
+            return;
+        _sudahBerbisik = true;
+        _pocong.Bilang(HasNode("Barang/KantongL2_1")
+            ? "Sst, di lemari sini! Radio Mang Dirman masih pakai baterai, Cil."
+            : "Sst, di lemari sini! Kalau bingung, tanya aku.");
+    }
+
+    /// <summary>Ucapan Pocong di lemari, hanya untuk tujuan yang belum selesai.</summary>
+    private IEnumerable<string> PetunjukTersisa()
+    {
+        GameManager gm = GameManager.Instance;
+        if (gm.PunyaKunci && gm.UangCukup)
+            yield return "Sudah lengkap, Cil. Ruang kerja ada di ujung lorong.";
+
+        if (!gm.PunyaKunci)
+            yield return "Kunci ruang kerja ada di laci samping ranjang Juragan.";
+        if (HasNode("Barang/KantongL2_3"))
+            yield return "Ada kantong uang di lantai, di sisi lain ranjang Juragan.";
+        if (HasNode("Barang/KantongL2_1"))
+        {
+            yield return "Di gudang masih ada uang warga. Keluarnya lewat pintu dapur.";
+            yield return "Radio Mang Dirman masih pakai baterai, Cil. Nyalakan, lalu menyelinap ke gudang.";
+        }
+        yield return "Bagas bolak-balik di lorong. Kamarnya kosong, tunggu di sana sampai dia lewat.";
     }
 
     public override void _ExitTree()
