@@ -1,49 +1,19 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/interactables/KantongUang.cs" id="1_kantong"]
-
-[sub_resource type="StandardMaterial3D" id="Mat_karung"]
-albedo_color = Color(0.68, 0.52, 0.3, 1)
-roughness = 0.85
-
-[sub_resource type="StandardMaterial3D" id="Mat_koin"]
-albedo_color = Color(0.98, 0.82, 0.22, 1)
-metallic = 0.7
-roughness = 0.25
-emission_enabled = true
-emission = Color(0.9, 0.72, 0.15, 1)
-emission_energy_multiplier = 0.35
-
-[sub_resource type="SphereMesh" id="Mesh_badan"]
-material = SubResource("Mat_karung")
-radius = 0.1
-height = 0.2
-
-[sub_resource type="CylinderMesh" id="Mesh_koin"]
-material = SubResource("Mat_koin")
-top_radius = 0.055
-bottom_radius = 0.055
-height = 0.04
+[ext_resource type="PackedScene" path="res://assets/models/kantung_uang.glb" id="2_model"]
 
 [sub_resource type="SphereShape3D" id="Shape_kantong"]
 radius = 0.2
 
 [node name="KantongUang" type="Area3D"]
-editor_description = "Placeholder kantong uang warga (nanti ganti mesh dengan B-05 kantong.glb milik Callista)."
+editor_description = "B-05 (Callista). Kantong uang warga, diambil dengan E."
 collision_layer = 8
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_kantong")
 
-[node name="Model" type="Node3D" parent="."]
-
-[node name="Badan" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 0.9, 0, 0, 0, 1, 0, 0.09, 0)
-mesh = SubResource("Mesh_badan")
-
-[node name="KoinAtas" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.185, 0)
-mesh = SubResource("Mesh_koin")
+[node name="Model" parent="." instance=ExtResource("2_model")]
 
 [node name="Jangkauan" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)

@@ -10,7 +10,7 @@ size = Vector3(0.82, 0.48, 0.48)
 size = Vector3(0.84, 0.5, 0.54)
 
 [node name="PetiKayu" type="StaticBody3D"]
-editor_description = "C-06. Peti sitaan, depan menghadap -Z. Bisa dibuka dan ditutup dengan E, isinya hanya kain sarung (pengecoh). Beri jarak 0,23 m di belakangnya untuk tutup yang terbuka."
+editor_description = "C-06. Peti sitaan, depan menghadap -Z. Bisa dibuka dan ditutup dengan E, isinya kain sarung. Kantong uang di level 3 dipasang lewat level3.tscn (Barang/KantongPeti). Beri jarak 0,23 m di belakangnya untuk tutup yang terbuka."
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
 

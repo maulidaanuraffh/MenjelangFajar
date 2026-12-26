@@ -17,8 +17,11 @@ public partial class KaitJendela : Area3D, IBisaInteraksi
     [Export] public float TinggiKakiMinimum = 0.52f;
     [Export] public float TinggiPijakan = 0.3f;
 
-    /// <summary>Dibuka kuncinya oleh level setelah Buku Utang diambil.</summary>
+    /// <summary>Dibuka kuncinya oleh level setelah Buku Utang dan semua kantong uang diambil.</summary>
     public bool Terkunci { get; set; } = true;
+
+    /// <summary>Teks yang tampil selama kait masih terkunci.</summary>
+    public string AlasanTerkunci { get; set; } = "Buku Utang belum diambil";
 
     public bool SudahDibuka => _dibuka;
 
@@ -35,7 +38,7 @@ public partial class KaitJendela : Area3D, IBisaInteraksi
                 return "Kaitnya terlalu tinggi";
             if (kaki < TinggiKakiMinimum)
                 return "Kaitnya hampir terjangkau";
-            return Terkunci ? "Buku Utang belum diambil" : "Buka kait jendela";
+            return Terkunci ? AlasanTerkunci : "Buka kait jendela";
         }
     }
 

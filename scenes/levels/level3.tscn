@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://brkk8af0p7gm8"]
+[gd_scene load_steps=16 format=3 uid="uid://brkk8af0p7gm8"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2_player"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/Sajen.tscn" id="4_sajen"]
 [ext_resource type="PackedScene" path="res://scenes/props/TumpukanKacang.tscn" id="5_tumpukan"]
 [ext_resource type="PackedScene" path="res://scenes/ui/Hud.tscn" id="n_hud"]
+[ext_resource type="PackedScene" path="res://scenes/props/KantongUang.tscn" id="n_kantong"]
 [ext_resource type="PackedScene" path="res://scenes/ui/LayarAkhir.tscn" id="n_layar"]
 [ext_resource type="PackedScene" path="res://scenes/props/PintuKayu.tscn" id="n_pintu"]
 [ext_resource type="PackedScene" uid="uid://k8eaaxg7ma8o" path="res://assets/models/pocong.glb" id="n_pocong"]
@@ -40,13 +41,17 @@ light_energy = 0.6
 shadow_enabled = true
 
 [node name="Barang" type="Node3D" parent="."]
-editor_description = "Panel lemari arsip, brankas C-01, Buku Utang C-05, sapu C-04, kacang, dingklik"
+editor_description = "Panel lemari arsip, brankas C-01, Buku Utang C-05, sapu C-04, kacang, dingklik, kantong uang terakhir di dalam peti"
 
 [node name="Dingklik" parent="Barang" instance=ExtResource("3_dingklik")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 19.95, 0, 21.6)
 
 [node name="Sajen" parent="Barang" instance=ExtResource("4_sajen")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.15, 0, 17.2)
+
+[node name="KantongPeti" parent="Barang" instance=ExtResource("n_kantong")]
+transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, 20.25, 0.2, 23.55)
+Kode = "L3-1"
 
 [node name="TumpukanKacang" parent="Barang" instance=ExtResource("5_tumpukan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.89, 0, 17.08)

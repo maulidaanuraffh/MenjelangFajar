@@ -1,12 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://bdsanxqaq2b0l"]
+[gd_scene load_steps=4 format=3 uid="uid://bdsanxqaq2b0l"]
 
 [ext_resource type="PackedScene" path="res://scenes/environment/struktur/LorongKamar_Struktur.tscn" id="1_struktur"]
+[ext_resource type="PackedScene" path="res://scenes/props/Ranjang.tscn" id="3_ranjang"]
+[ext_resource type="PackedScene" path="res://scenes/props/Lemari.tscn" id="4_lemari"]
 
 [node name="LorongKamar" type="Node3D"]
 
 [node name="LorongKamarStruktur" parent="." instance=ExtResource("1_struktur")]
 
 [node name="Perabot" type="Node3D" parent="."]
+
+[node name="RanjangJuragan" parent="Perabot" instance=ExtResource("3_ranjang")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.65, 0, 8.14)
+
+[node name="LemariJuragan" parent="Perabot" instance=ExtResource("4_lemari")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 18.1, 0, 11.2)
+
+[node name="RanjangBagas" parent="Perabot" instance=ExtResource("3_ranjang")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20.15, 0, 8.05)
 
 [node name="Pintu" type="Node3D" parent="."]
 

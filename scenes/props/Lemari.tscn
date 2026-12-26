@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/lemari.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="Bentuk_0"]
+size = Vector3(1.4, 2.05, 0.64)
+
+[node name="Lemari" type="StaticBody3D"]
+editor_description = "B-01 (Callista). Lemari pakaian, depan menghadap +Z. Pintunya bisa diputar lewat Lemari_Door_Left dan Lemari_Door_Right."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="TabrakBadan" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.025, -0.01)
+shape = SubResource("Bentuk_0")

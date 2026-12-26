@@ -3,7 +3,8 @@ using Godot;
 namespace MenjelangFajar;
 
 /// <summary>
-/// Alur level 3: panel, brankas, Buku Utang, pelarian, lalu epilog. Waktunya melanjutkan sisa
+/// Alur level 3: ambil Buku Utang (panel, brankas) dan kantong uang terakhir di peti, dalam urutan
+/// bebas, lalu pelarian dan epilog. Waktunya melanjutkan sisa
 /// waktu level 2 dan terus berjalan selama pelarian. Epilognya ditentukan oleh Akta Tanah
 /// Sitaan. Ucil bisa kabur lewat jendela timur, atau lewat pintu
 /// ruang kerja lalu keluar dari pintu dapur, yaitu jalan masuknya di level 1.
@@ -25,6 +26,7 @@ public partial class Level3 : Node3D
     private KaitJendela _kait;
     private Node3D _pocong;
     private Transform3D _pocongDiJendela;
+    private bool _bukuDiambil;
     private bool _melarikanDiri;
 
     public override void _Ready()
@@ -45,7 +47,14 @@ public partial class Level3 : Node3D
         GetNode<Pintu>("Barang/PintuKerja").Terkunci = false; // sudah dibuka di akhir level 2
         panel.Terbuka += () => brankas.Terkunci = false;
         brankas.Terbuka += () => buku.Terkunci = false;
-        buku.Diambil += MulaiPelarian;
+        buku.Diambil += SaatBukuDiambil;
+
+        // Selama di dalam peti, kantong hanya bisa diambil lewat peti yang sudah terbuka.
+        var kantong = GetNode<KantongUang>("Barang/KantongPeti");
+        kantong.CollisionLayer = 0;
+        kantong.Diambil += _ => PeriksaKelengkapan();
+        GetNode<Peti>(Perabot + "Dekorasi/PetiKayu/Peti").Isi = kantong;
+
         _kait.Dibuka += KaburLewatJendela;
         GetNode<Area3D>("Pemicu/MenujuDapur").BodyEntered += PocongPindahKeHalaman;
         GetNode<Area3D>("Pemicu/KeluarDapur").BodyEntered += KaburLewatPintu;
@@ -53,8 +62,38 @@ public partial class Level3 : Node3D
         float bawaan = GameManager.Instance.WaktuBawaan;
         _waktu.Mulai(bawaan > 0 ? bawaan : UjiLamaDetik);
 
-        _hud.AturTujuan("Cari Buku Utang");
+        PerbaruiTujuan();
         _hud.Pesan("Pocong: “Kalau Juragan repot-repot menebar kacang di situ, apa yang dia lindungi?”", 6);
+    }
+
+    private string TeksUang => $"({GameManager.Instance.Uang}/{GameManager.Instance.TargetSekarang})";
+
+    private void PerbaruiTujuan()
+    {
+        if (GameManager.Instance.UangCukup)
+            _hud.AturTujuan("Cari Buku Utang");
+        else if (_bukuDiambil)
+            _hud.AturTujuan($"Cari kantong uang {TeksUang}");
+        else
+            _hud.AturTujuan($"Cari Buku Utang dan kantong uang {TeksUang}");
+    }
+
+    private void SaatBukuDiambil()
+    {
+        _bukuDiambil = true;
+        _kait.AlasanTerkunci = "Kantong uang belum lengkap";
+        PeriksaKelengkapan();
+        if (!_melarikanDiri)
+            _hud.Pesan("Pocong: “Cil, uang warga masih kurang satu kantong!”", 4);
+    }
+
+    /// <summary>Ucil baru bisa kabur jika Buku Utang dan semua kantong uang sudah di tangan.</summary>
+    private void PeriksaKelengkapan()
+    {
+        if (_bukuDiambil && GameManager.Instance.UangCukup)
+            MulaiPelarian();
+        else
+            PerbaruiTujuan();
     }
 
     private void MulaiPelarian()
