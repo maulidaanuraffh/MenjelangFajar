@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://du3xqagnbptjf"]
+[gd_scene load_steps=7 format=3 uid="uid://du3xqagnbptjf"]
 
 [ext_resource type="PackedScene" uid="uid://bqiork8nw4h1i" path="res://scenes/environment/area/HalamanBelakang.tscn" id="1_halamanbelakang"]
 [ext_resource type="PackedScene" uid="uid://eojvu5npo7ay" path="res://scenes/environment/area/DapurRuangTengah.tscn" id="2_dapurruangtengah"]
 [ext_resource type="PackedScene" uid="uid://bdsanxqaq2b0l" path="res://scenes/environment/area/LorongKamar.tscn" id="3_lorongkamar"]
 [ext_resource type="PackedScene" uid="uid://ddnl74a2jwpog" path="res://scenes/environment/area/HalamanGudang.tscn" id="4_halamangudang"]
 [ext_resource type="PackedScene" uid="uid://bm125u05lt2v1" path="res://scenes/environment/area/RuangKerja.tscn" id="5_ruangkerja"]
+[ext_resource type="PackedScene" path="res://scenes/environment/BatasLahan.tscn" id="6_batas"]
 
 [node name="Rumah" type="Node3D"]
 
@@ -24,3 +25,5 @@ gizmo_extents = 1.0
 [node name="HalamanGudang" parent="." instance=ExtResource("4_halamangudang")]
 
 [node name="RuangKerja" parent="." instance=ExtResource("5_ruangkerja")]
+
+[node name="BatasLahan" parent="." instance=ExtResource("6_batas")]

@@ -8,8 +8,6 @@ namespace MenjelangFajar;
 /// </summary>
 public partial class Level1 : Node3D
 {
-    [Export] public float LamaDetik = 240.0f;
-
     private Hud _hud;
     private LayarAkhir _layar;
 
@@ -33,7 +31,7 @@ public partial class Level1 : Node3D
 
         var waktu = GetNode<WaktuLevel>("WaktuLevel");
         waktu.Habis += Kesiangan;
-        waktu.Mulai(LamaDetik);
+        waktu.Mulai(GameManager.LamaPermainan);
 
         if (GetNodeOrNull<PatrolAI>("Penjaga/Bagas") is PatrolAI bagas)
         {
@@ -48,7 +46,7 @@ public partial class Level1 : Node3D
         }
 
         PerbaruiTujuan();
-        _hud.Pesan("Masuk dapur, ambil 3 kantong uang warga dan kunci lorong di paku tinggi.", 5.5);
+        _hud.Pesan("Ambil 3 kantong uang warga dan kunci lorong di paku tinggi.", 5.5);
     }
 
     public override void _ExitTree()

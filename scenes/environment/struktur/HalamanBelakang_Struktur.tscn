@@ -42,10 +42,10 @@ size = Vector3(0.5, 1, 1.5)
 
 [sub_resource type="BoxMesh" id="BoxMesh_11"]
 material = SubResource("StandardMaterial3D_8")
-size = Vector3(3.5, 1, 0.5)
+size = Vector3(3.5, 0.6, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_12"]
-size = Vector3(3.5, 1, 0.5)
+size = Vector3(3.5, 0.6, 0.5)
 
 [node name="HalamanBelakangStruktur" type="Node3D"]
 metadata/dibuat_oleh = "tools/denah/bangun_denah.py, jangan disunting manual"
@@ -96,11 +96,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.5, 16.75)
 shape = SubResource("BoxShape3D_10")
 
 [node name="Semak2" type="MeshInstance3D" parent="Luar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.5, 19.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.3, 19.25)
 mesh = SubResource("BoxMesh_11")
 
 [node name="Semak2_Tabrak" type="CollisionShape3D" parent="Luar"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.5, 19.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.3, 19.25)
 shape = SubResource("BoxShape3D_12")
 
 [node name="PocongJendelaDapur" type="Marker3D" parent="Penanda"]
