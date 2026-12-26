@@ -1,23 +1,23 @@
 [gd_scene load_steps=4 format=3]
 
-[ext_resource type="PackedScene" path="res://assets/eksternal/loungeChairRelax.glb" id="1_model"]
+[ext_resource type="PackedScene" path="res://assets/eksternal/loungeSofa.glb" id="1_model"]
 
 [sub_resource type="BoxShape3D" id="Shape_dudukan"]
-size = Vector3(0.68, 0.44, 0.72)
+size = Vector3(1.76, 0.42, 0.74)
 
 [sub_resource type="BoxShape3D" id="Shape_sandaran"]
-size = Vector3(0.68, 0.52, 0.16)
+size = Vector3(1.76, 0.42, 0.22)
 
 [node name="KursiBagas" type="StaticBody3D"]
-editor_description = "E-01 (Kenney Furniture Kit, CC0). Kursi santai tempat Bagas tidur di Ruang Tengah."
+editor_description = "E-01 (Kenney Furniture Kit, CC0). Sofa lebar tempat Bagas tidur di Ruang Tengah."
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
-transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, -0.331, 0, 0.455)
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, 0, 0, 1.8, -0.882, 0, 0.369)
 
 [node name="TabrakDudukan" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, 0)
 shape = SubResource("Shape_dudukan")
 
 [node name="TabrakSandaran" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, -0.24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, -0.26)
 shape = SubResource("Shape_sandaran")

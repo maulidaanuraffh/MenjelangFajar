@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://o221vuk4ya8l"]
+[gd_scene load_steps=15 format=3 uid="uid://o221vuk4ya8l"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2_player"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/LayarAkhir.tscn" id="10_layar"]
 [ext_resource type="Script" path="res://scripts/levels/WaktuLevel.cs" id="12_waktu"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Bagas.tscn" id="13_bagas"]
+[ext_resource type="PackedScene" uid="uid://cx0rqp2bn3eaf" path="res://scenes/characters/MangDirman.tscn" id="14_dirman"]
 
 [sub_resource type="Environment" id="Env_1"]
 background_mode = 1
@@ -51,7 +52,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.35, 0, 17.05)
 transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, 9.45, 2.15, 18.2)
 
 [node name="KantongL1_1" parent="Barang" instance=ExtResource("7_kantong")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.65, 0, 17.15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.95, 0, 17.15)
 
 [node name="KantongL1_2" parent="Barang" instance=ExtResource("7_kantong")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.35, 0.75, 21.8)
@@ -71,11 +72,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 15.97)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 4.75, 0, 18)
 
 [node name="Penjaga" type="Node3D" parent="."]
-editor_description = "Bagas tidur di kursi ruang tengah"
+editor_description = "Bagas tidur di kursi ruang tengah, Mang Dirman duduk statis di bangku luar"
 
 [node name="Bagas" parent="Penjaga" instance=ExtResource("13_bagas")]
-transform = Transform3D(-4.15719e-08, 0.309017, -0.951057, 0, 0.951057, 0.309017, 1, 1.35076e-08, -4.15719e-08, 10.85, 0.22, 18.2)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 0, 18.0)
 ModeTidur = true
+
+[node name="MangDirman" parent="Penjaga" instance=ExtResource("14_dirman")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.45, 0.08, 4.35)
+Aktif = false
 
 [node name="Pemicu" type="Node3D" parent="."]
 
