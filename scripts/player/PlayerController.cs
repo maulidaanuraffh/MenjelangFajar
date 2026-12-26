@@ -9,9 +9,9 @@ namespace MenjelangFajar;
 public partial class PlayerController : CharacterBody3D
 {
     [ExportGroup("Kecepatan Gerak (m/s)")]
-    [Export] public float KecepatanJalan = 2.5f;
-    [Export] public float KecepatanLari = 4.5f;
-    [Export] public float KecepatanMerunduk = 1.4f;
+    [Export] public float KecepatanJalan = 1.85f;
+    [Export] public float KecepatanLari = 3.15f;
+    [Export] public float KecepatanMerunduk = 0.95f;
 
     [ExportGroup("Lompat & Fisika")]
     [Export] public float TinggiLompat = 0.45f;
@@ -31,9 +31,9 @@ public partial class PlayerController : CharacterBody3D
     [Export] public float JarakInteraksiPocong = 3.0f;
 
     [ExportGroup("Ayunan Kamera (Head Bobbing)")]
-    [Export] public float FrekuensiBobJalan = 9.0f;
-    [Export] public float FrekuensiBobLari = 14.5f;
-    [Export] public float FrekuensiBobMerunduk = 6.0f;
+    [Export] public float FrekuensiBobJalan = 7.2f;
+    [Export] public float FrekuensiBobLari = 11.5f;
+    [Export] public float FrekuensiBobMerunduk = 4.8f;
     [Export] public float AmplitudoBobJalan = 0.028f;
     [Export] public float AmplitudoBobLari = 0.048f;
     [Export] public float AmplitudoBobMerunduk = 0.016f;
