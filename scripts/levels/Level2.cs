@@ -4,12 +4,12 @@ namespace MenjelangFajar;
 
 /// <summary>
 /// Alur level 2: ambil kunci ruang kerja dan lengkapi uang 5/5, lalu buka pintu ruang kerja
-/// untuk naik ke level 3.
+/// untuk naik ke level 3. Waktunya melanjutkan sisa waktu level 1.
 /// </summary>
 public partial class Level2 : Node3D
 {
-    /// <summary>Untuk level 2 dan 3 sekaligus, karena sisanya dibawa ke level 3.</summary>
-    [Export] public float LamaDetik = 360.0f;
+    /// <summary>Hanya berlaku saat level2.tscn dijalankan langsung (F6), karena tidak ada sisa waktu level 1.</summary>
+    [Export] public float UjiLamaDetik = GameManager.LamaPermainan;
 
     /// <summary>
     /// Uang di awal level jika level2.tscn dijalankan langsung (F6). Isi 3 seperti sisa dari
@@ -48,7 +48,7 @@ public partial class Level2 : Node3D
         _hud = GetNode<Hud>("Hud");
         var waktu = GetNode<WaktuLevel>("WaktuLevel");
         waktu.Habis += Kesiangan;
-        waktu.Mulai(LamaDetik);
+        waktu.Mulai(gm.WaktuBawaan > 0 ? gm.WaktuBawaan : UjiLamaDetik);
         PerbaruiTujuan();
     }
 

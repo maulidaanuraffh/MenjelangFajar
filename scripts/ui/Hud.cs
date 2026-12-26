@@ -37,6 +37,7 @@ public partial class Hud : CanvasLayer
         _pegangan = GetNode<Label>("%Pegangan");
 
         // Teks di Hud.tscn hanya contoh untuk memudahkan penataan di editor.
+        Isi(_waktu, ""); // tetap kosong di pembuka, karena tidak ada hitung mundurnya
         Isi(_tujuan, "");
         Isi(_interaksi, "");
         Isi(_pesan, "");
@@ -86,7 +87,7 @@ public partial class Hud : CanvasLayer
                 _sumberWaktu = waktu;
                 waktu.Ditambah += SaatDitambah;
             }
-            _waktu.Text = WaktuLevel.Tulis(waktu.Sisa);
+            Isi(_waktu, WaktuLevel.Tulis(waktu.Sisa));
             _waktu.ThemeTypeVariation = waktu.Sisa <= BatasKritis ? GayaWaktuKritis : GayaWaktu;
         }
 

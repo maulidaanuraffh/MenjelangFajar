@@ -19,7 +19,8 @@
   "luar": {
     ".": {"jenis": "tanah", "warna": [0.36, 0.46, 0.25]},
     ",": {"jenis": "jalan", "warna": [0.55, 0.55, 0.52]},
-    "*": {"jenis": "semak", "warna": [0.22, 0.40, 0.18], "tinggi": 1.0}
+    "*": {"jenis": "semak", "warna": [0.22, 0.40, 0.18], "tinggi": 1.0},
+    "~": {"jenis": "semak", "warna": [0.22, 0.40, 0.18], "tinggi": 0.6, "catatan": "semak rendah di pembuka: Ucil (0,85 m) terlihat saat berdiri dan tertutup saat merunduk"}
   },
   "area_luar_bawaan": "HalamanGudang",
   "area_luar": [

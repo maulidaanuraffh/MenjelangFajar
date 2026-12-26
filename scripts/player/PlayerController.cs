@@ -204,6 +204,8 @@ public partial class PlayerController : CharacterBody3D
             {
                 float jarak = _kamera.GlobalPosition.DistanceTo(_rayInteraksi.GetCollisionPoint());
                 float batas = objek.IsInGroup("pocong") ? JarakInteraksiPocong : JarakInteraksi;
+                if (objek is IBisaInteraksi benda)
+                    batas = Mathf.Min(batas, benda.Jangkauan);
 
                 if (jarak <= batas)
                 {

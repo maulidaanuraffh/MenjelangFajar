@@ -7,11 +7,15 @@ public partial class BukuUtang : Area3D, IBisaInteraksi
 {
     [Signal] public delegate void DiambilEventHandler();
 
+    /// <summary>Sengaja dekat, sehingga Ucil harus berdiri di tempat kacang ditebar.</summary>
+    [Export] public float JarakJangkau = 1.0f;
+
     /// <summary>Dibuka kuncinya oleh level setelah brankas terbuka.</summary>
     public bool Terkunci { get; set; } = true;
 
     public string Petunjuk => Terkunci ? "" : "Ambil Buku Utang";
     public bool PerluMerunduk => true;
+    public float Jangkauan => JarakJangkau;
 
     public void Interaksi(Node3D pemain)
     {

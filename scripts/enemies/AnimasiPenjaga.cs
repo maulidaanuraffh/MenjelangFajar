@@ -59,6 +59,16 @@ public partial class AnimasiPenjaga : Node3D
         _animasi.Play(Diam);
     }
 
+    /// <summary>Duduk diam di bangku dengan mata terbuka, untuk Mang Dirman di pembuka.</summary>
+    public void DudukTerjaga()
+    {
+        _animasi.Play(Duduk, 0);
+        _animasi.Seek(4.0, true);
+        _animasi.Pause();
+        SetProcess(false);
+        SetPhysicsProcess(false);
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         Vector3 geser = _penjaga.GlobalPosition - _posisiLalu;

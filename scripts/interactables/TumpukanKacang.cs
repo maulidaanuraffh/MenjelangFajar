@@ -5,7 +5,8 @@ namespace MenjelangFajar;
 /// <summary>
 /// Tumpukan kacang di depan panel lemari arsip (level 3). Aturan GDD: jika terinjak, gerak
 /// dan E terhenti 4 detik sementara waktu level tetap berjalan, dan pandangan Ucil terkunci ke
-/// kacang. Efeknya hanya berulang saat Ucil masuk lagi. Jika Ucil membawa sapu, E menyapu kacang ke tepi.
+/// kacang. Hitungan berulang jika Ucil masuk lagi
+/// atau tidak segera pergi. Panel hanya terjangkau dari atas kacang. Jika Ucil membawa sapu, E menyapu kacang ke tepi.
 /// </summary>
 public partial class TumpukanKacang : Area3D, IBisaInteraksi
 {
@@ -15,6 +16,9 @@ public partial class TumpukanKacang : Area3D, IBisaInteraksi
 
     [Export] public float LamaMenghitung = 4.0f;
     [Export] public float LamaMenyapu = 0.8f;
+
+    /// <summary>Kesempatan pergi dari kacang (detik) sebelum Ucil menghitung lagi.</summary>
+    [Export] public float JedaUlang = 1.2f;
 
     /// <summary>Lama kamera menunduk ke kacang, dan lama kembali ke arah pandang semula.</summary>
     [Export] public float LamaMenoleh = 0.35f;
@@ -32,6 +36,7 @@ public partial class TumpukanKacang : Area3D, IBisaInteraksi
 
     private CharacterBody3D _pemain; // terisi selama Ucil berada di atas tumpukan
     private bool _sudahDihitung;
+    private float _jeda;
     private float _sisa;
     private Tween _tatapan;
     private float _hadapAwal;
@@ -62,6 +67,12 @@ public partial class TumpukanKacang : Area3D, IBisaInteraksi
         else if (_pemain != null && !_sudahDihitung && _pemain.IsOnFloor())
         {
             Mulai(); // menunggu Ucil mendarat supaya tidak berhenti di udara
+        }
+        else if (_pemain != null && _sudahDihitung)
+        {
+            _jeda -= (float)delta;
+            if (_jeda <= 0)
+                _sudahDihitung = false; // belum pergi juga, jadi menghitung lagi
         }
     }
 
@@ -116,6 +127,7 @@ public partial class TumpukanKacang : Area3D, IBisaInteraksi
     private void Selesai()
     {
         _sisa = 0;
+        _jeda = JedaUlang;
         _teks.Visible = false;
         LepasTatapan();
         _pemain.SetPhysicsProcess(true);
@@ -165,6 +177,7 @@ public partial class TumpukanKacang : Area3D, IBisaInteraksi
         _butir = (MultiMesh)wadah.Multimesh.Duplicate();
         wadah.Multimesh = _butir;
 
+        float tepi = ((BoxShape3D)GetNode<CollisionShape3D>("Jangkauan").Shape).Size.X / 2;
         int jumlah = _butir.InstanceCount;
         _awal = new Transform3D[jumlah];
         _tepi = new Transform3D[jumlah];
@@ -173,7 +186,7 @@ public partial class TumpukanKacang : Area3D, IBisaInteraksi
         {
             _awal[i] = _butir.GetInstanceTransform(i);
             float sisi = _awal[i].Origin.X < 0 ? -1.0f : 1.0f;
-            var tujuan = new Vector3(sisi * acak.RandfRange(0.62f, 0.85f), 0.008f, _awal[i].Origin.Z * 1.2f);
+            var tujuan = new Vector3(sisi * (tepi + acak.RandfRange(0.05f, 0.3f)), 0.008f, _awal[i].Origin.Z * 1.1f);
             _tepi[i] = new Transform3D(_awal[i].Basis, tujuan);
         }
     }

@@ -36,7 +36,7 @@
 .......,,+ddddddddd#tttttttttt#llll#kkkkkkkkk#..
 .......,,+ddddddddd#tttttttttt#llll#kkkkkkkkk#..
 .......,,#ddddddddd#tttttttttt#llll#kkkkkkkkk#..
-*******..#ddddddddd_tttttttttt#llll#kkkkkkkkkJ6.
+~~~~~~~..#ddddddddd_tttttttttt#llll#kkkkkkkkkJ6.
 .........#ddddddddd_tttttttttt#llllKkkkkkkkkkJ..
 .........=ddddddddd#tttttttttt#llllKkkkkkkkkk#..
 ........5=ddddddddd#tttttttttt#llll#kkkkkkkkk#..

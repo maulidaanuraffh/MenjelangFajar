@@ -13,6 +13,9 @@ public partial class PintuBrankas : AnimatableBody3D, IBisaInteraksi
     [Export] public float SudutTerbuka = 95.0f;
     [Export] public float LamaBuka = 0.7f;
 
+    /// <summary>Sengaja dekat, sehingga Ucil harus berdiri di tempat kacang ditebar.</summary>
+    [Export] public float JarakJangkau = 0.9f;
+
     /// <summary>Dibuka kuncinya oleh level setelah panel digeser.</summary>
     public bool Terkunci { get; set; } = true;
 
@@ -20,6 +23,7 @@ public partial class PintuBrankas : AnimatableBody3D, IBisaInteraksi
 
     public string Petunjuk => Terkunci || _dibuka ? "" : "Buka brankas";
     public bool PerluMerunduk => true;
+    public float Jangkauan => JarakJangkau;
 
     public void Interaksi(Node3D pemain)
     {

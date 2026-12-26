@@ -34,7 +34,8 @@ Setelah itu buka Godot. Scene struktur akan dimuat ulang otomatis.
 | `g` | gudang |
 | `k` | ruang kerja |
 | `.` `,` | tanah halaman, jalan setapak |
-| `*` | semak |
+| `*` | semak setinggi 1 m |
+| `~` | semak rendah setinggi 0,6 m |
 | `1`–`6` | penanda: bangku Mang Dirman, radio, titik mulai Ucil, tiga posisi Pocong |
 
 ## Koordinat

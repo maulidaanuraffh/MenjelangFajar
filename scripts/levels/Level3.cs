@@ -60,6 +60,14 @@ public partial class Level3 : Node3D
         _bagas.Tertangkap += Tertangkap;
         _dirman.Tertangkap += Tertangkap;
 
+        // Setelah dua kali menghitung, pemain diberi tahu cara menyingkirkan kacangnya.
+        int hitungan = 0;
+        GetNode<TumpukanKacang>("Barang/TumpukanKacang").SelesaiMenghitung += () =>
+        {
+            if (++hitungan == 2)
+                _hud.Pesan("Pocong: “Disapu dulu kacangnya, Cil! Nanti kamu menghitung terus.”", 5);
+        };
+
         panel.Terbuka += () => brankas.Terkunci = false;
         brankas.Terbuka += () => buku.Terkunci = false;
         buku.Diambil += SaatBukuDiambil;

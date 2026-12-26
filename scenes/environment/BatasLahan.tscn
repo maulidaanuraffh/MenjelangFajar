@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="BoxShape3D" id="Bentuk_utara_selatan"]
+size = Vector3(25, 5, 0.5)
+
+[sub_resource type="BoxShape3D" id="Bentuk_barat_timur"]
+size = Vector3(0.5, 5, 27)
+
+[node name="BatasLahan" type="StaticBody3D"]
+editor_description = "Dinding tak terlihat di tepi lahan 24 x 26 m supaya Ucil tidak jatuh keluar."
+
+[node name="Utara" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, -0.25)
+shape = SubResource("Bentuk_utara_selatan")
+
+[node name="Selatan" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, 26.25)
+shape = SubResource("Bentuk_utara_selatan")
+
+[node name="Barat" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 2.5, 13)
+shape = SubResource("Bentuk_barat_timur")
+
+[node name="Timur" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.25, 2.5, 13)
+shape = SubResource("Bentuk_barat_timur")
