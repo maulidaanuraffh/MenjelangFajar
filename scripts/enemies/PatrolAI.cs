@@ -37,7 +37,7 @@ public partial class PatrolAI : CharacterBody3D
 
     [ExportGroup("Gerak & Rute")]
     [Export] public float KecepatanJalan = 1.5f;
-    [Export] public float KecepatanKejar = 3.2f;
+    [Export] public float KecepatanKejar = 2.45f;
     [Export] public float JarakTangkap = 1.05f;
     [Export] public float WaktuMenyerahKejar = 4.0f;
     [Export] public float KecepatanPutar = 6.0f;
@@ -53,6 +53,8 @@ public partial class PatrolAI : CharacterBody3D
     [Export] public float JarakPandang = 5.0f;
     [Export] public float SudutPandangDerajat = 60.0f;
     [Export] public float JarakDengarLari = 4.0f;
+    /// <summary>Laju kenaikan kecurigaan saat Ucil berjalan berdiri di dekat penjaga tidur (relatif terhadap lari).</summary>
+    [Export] public float PengaliCurigaJalanTidur = 0.35f;
     [Export] public float WaktuDeteksi = 1.5f;
     [Export] public float TinggiMata = 1.45f;
 
@@ -275,11 +277,13 @@ public partial class PatrolAI : CharacterBody3D
         if (pemain == null)
             return;
 
-        // Di Level 1, kecurigaan Bagas naik saat Ucil berlari dalam jarak 4 m.
-        // Ucil punya jeda singkat untuk melepas Shift sebelum mencapai 100% dan terbangun.
-        if (pemain.SedangBerlari && JarakDatar(GlobalPosition, pemain.GlobalPosition) <= JarakDengarLari)
+        // Di Level 1, kecurigaan Bagas naik cepat saat Ucil berlari, naik lambat saat berjalan berdiri,
+        // dan benar-benar senyap saat Ucil merunduk (Ctrl) atau diam.
+        bool dalamJarak = JarakDatar(GlobalPosition, pemain.GlobalPosition) <= JarakDengarLari;
+        if (dalamJarak && pemain.SedangBergerak && !pemain.SedangMerunduk)
         {
-            Kecurigaan = Mathf.Min(Kecurigaan + dt / Mathf.Max(WaktuDeteksi, 0.1f), 1.0f);
+            float faktor = pemain.SedangBerlari ? 1.0f : PengaliCurigaJalanTidur;
+            Kecurigaan = Mathf.Min(Kecurigaan + (dt * faktor) / Mathf.Max(WaktuDeteksi, 0.1f), 1.0f);
             if (Kecurigaan >= 1.0f)
             {
                 MulaiBangun(pemain);
