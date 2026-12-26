@@ -45,17 +45,18 @@ public partial class Dingklik : CharacterBody3D, IBisaInteraksi
         _pembawa = badan;
         _kamera = badan.GetNodeOrNull<Camera3D>("Kepala/Kamera");
         _indukAsli = GetParent();
-        _aktif = this;
         _baruDiambil = true;
         _tabrak.Disabled = true;
 
         // Tempelkan langsung ke kamera agar 0 ms lag (tidak pernah berbayang saat WASD atau mouse).
+        // Set _aktif SETELAH Reparent karena Reparent sempat memicu _ExitTree().
         if (_kamera != null)
         {
             Reparent(_kamera, false);
             Position = new Vector3(0, OffsetBawahKamera, -JarakBawa);
             Rotation = Vector3.Zero;
         }
+        _aktif = this;
     }
 
     public override void _Process(double delta)

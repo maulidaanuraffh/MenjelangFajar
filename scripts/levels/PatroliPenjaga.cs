@@ -23,6 +23,9 @@ public static class PatroliPenjaga
     /// <summary>Mang Dirman berjaga di bangku gudang lalu menyusuri jalan batu.</summary>
     public static void MulaiMangDirman(PatrolAI dirman)
     {
+        dirman.ModeTidur = false;
+        dirman.PekaRadio = true;
+        dirman.BatasXMax = 10.2f; // Mang Dirman hanya di halaman luar, tidak masuk rumah
         var bangku = new Vector3(8.25f, 0.05f, 5.0f);
         dirman.RutePatroli = new[]
         {

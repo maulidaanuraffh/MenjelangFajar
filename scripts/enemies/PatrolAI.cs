@@ -16,6 +16,8 @@ public partial class PatrolAI : CharacterBody3D
     public enum StatusAI
     {
         Sleeping,
+        WakingUp,
+        GoingToSleep,
         Patrol,
         Idle,
         Investigate,
@@ -54,10 +56,22 @@ public partial class PatrolAI : CharacterBody3D
     [Export] public float WaktuDeteksi = 1.5f;
     [Export] public float TinggiMata = 1.45f;
 
+    [ExportGroup("Transisi Tidur & Bangun")]
+    [Export] public float DurasiBangun = 1.2f;
+    [Export] public float DurasiTidurKembali = 1.45f;
+    [Export] public float JarakBerdiriDepanKursi = 0.62f;
+
     public StatusAI Status { get; private set; } = StatusAI.Patrol;
 
     /// <summary>Persentase kecurigaan 0..1 untuk ditampilkan di HUD.</summary>
     public float Kecurigaan { get; private set; }
+
+    /// <summary>0 = tidur penuh di sofa/kursi, 1 = berdiri penuh di depan sofa/kursi.</summary>
+    public float ProgresTransisiTidur { get; private set; }
+    public Vector3 PosisiAcuanTidur => _posisiAwalTidur;
+    public Vector3 RotasiAcuanTidur => _rotasiAwalTidur;
+    public Vector3 PosisiBerdiriTidur { get; private set; }
+    public Vector3 PosisiBerdiriTransisi { get; private set; }
 
     private int _indeksTitik;
     private float _sisaJeda;
@@ -71,17 +85,22 @@ public partial class PatrolAI : CharacterBody3D
     private Vector3 _posisiAwalTidur;
     private Vector3 _rotasiAwalTidur;
     private readonly Stack<Vector3> _jejakBalik = new();
+    private readonly Queue<Vector3> _jejakPemain = new();
+    private Vector3 _titikTerakhirRekamPemain;
     private Vector3 _posisiCekMacet;
     private float _waktuMacet;
 
     private SpotLight3D _senter;
+    private CollisionShape3D _tabrak;
 
     public override void _Ready()
     {
         AddToGroup(Grup);
         _senter = GetNodeOrNull<SpotLight3D>("Senter");
+        _tabrak = GetNodeOrNull<CollisionShape3D>("Tabrak");
         _posisiAwalTidur = GlobalPosition;
         _rotasiAwalTidur = Rotation;
+        HitungPosisiBerdiriTidur();
 
         if (!Aktif)
         {
@@ -93,13 +112,30 @@ public partial class PatrolAI : CharacterBody3D
         if (ModeTidur)
         {
             Status = StatusAI.Sleeping;
+            ProgresTransisiTidur = 0.0f;
             AturSenter(false);
+            AturTabrak(false);
         }
         else
         {
             Status = RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle;
+            ProgresTransisiTidur = 1.0f;
             AturSenter(true);
+            AturTabrak(true);
         }
+    }
+
+    private void HitungPosisiBerdiriTidur()
+    {
+        var basisAwal = Basis.FromEuler(_rotasiAwalTidur);
+        Vector3 depan = -basisAwal.Z;
+        depan.Y = 0;
+        depan = depan.LengthSquared() > 1e-4f ? depan.Normalized() : Vector3.Back;
+        PosisiBerdiriTidur = new Vector3(
+            _posisiAwalTidur.X + depan.X * JarakBerdiriDepanKursi,
+            0.02f,
+            _posisiAwalTidur.Z + depan.Z * JarakBerdiriDepanKursi);
+        PosisiBerdiriTransisi = PosisiBerdiriTidur;
     }
 
     /// <summary>Mengatur mode tidur secara aman dari skrip level (setelah _Ready anak).</summary>
@@ -111,12 +147,16 @@ public partial class PatrolAI : CharacterBody3D
         if (tidur)
         {
             Status = StatusAI.Sleeping;
+            ProgresTransisiTidur = 0.0f;
             AturSenter(false);
+            AturTabrak(false);
         }
         else
         {
             Status = RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle;
+            ProgresTransisiTidur = 1.0f;
             AturSenter(true);
+            AturTabrak(true);
         }
     }
 
@@ -145,6 +185,18 @@ public partial class PatrolAI : CharacterBody3D
         if (Status == StatusAI.Sleeping)
         {
             ProsesTidur(pemain, dt);
+            return;
+        }
+
+        if (Status == StatusAI.WakingUp)
+        {
+            ProsesBangun(pemain, dt);
+            return;
+        }
+
+        if (Status == StatusAI.GoingToSleep)
+        {
+            ProsesTidurKembali(pemain, dt);
             return;
         }
 
@@ -230,7 +282,7 @@ public partial class PatrolAI : CharacterBody3D
             Kecurigaan = Mathf.Min(Kecurigaan + dt / Mathf.Max(WaktuDeteksi, 0.1f), 1.0f);
             if (Kecurigaan >= 1.0f)
             {
-                MulaiKejar(pemain);
+                MulaiBangun(pemain);
             }
         }
         else if (Kecurigaan > 0.0f)
@@ -239,20 +291,112 @@ public partial class PatrolAI : CharacterBody3D
         }
     }
 
+    private void MulaiBangun(PlayerController pemain)
+    {
+        Status = StatusAI.WakingUp;
+        Velocity = Vector3.Zero;
+        PosisiBerdiriTransisi = PosisiBerdiriTidur;
+        AturTabrak(false);
+        if (pemain != null)
+        {
+            _posisiTerakhirPemain = pemain.GlobalPosition;
+            _jejakPemain.Clear();
+            _jejakPemain.Enqueue(pemain.GlobalPosition);
+            _titikTerakhirRekamPemain = pemain.GlobalPosition;
+        }
+    }
+
+    private void ProsesBangun(PlayerController pemain, float dt)
+    {
+        Velocity = Vector3.Zero;
+        ProgresTransisiTidur = Mathf.Min(ProgresTransisiTidur + dt / Mathf.Max(DurasiBangun, 0.2f), 1.0f);
+
+        // Tetap rekam arah lari Ucil selama Bagas bangun dari sofa
+        if (pemain != null)
+        {
+            if (JarakDatar(pemain.GlobalPosition, _titikTerakhirRekamPemain) >= 0.45f)
+            {
+                _jejakPemain.Enqueue(pemain.GlobalPosition);
+                _titikTerakhirRekamPemain = pemain.GlobalPosition;
+            }
+            _posisiTerakhirPemain = pemain.GlobalPosition;
+
+            if (ProgresTransisiTidur > 0.55f)
+                HadapKe(pemain.GlobalPosition, dt * 1.4f);
+        }
+
+        if (ProgresTransisiTidur <= 0.55f)
+            Rotation = new Vector3(0, _rotasiAwalTidur.Y, 0);
+
+        GlobalPosition = _posisiAwalTidur.Lerp(PosisiBerdiriTransisi, ProgresTransisiTidur);
+
+        if (ProgresTransisiTidur >= 1.0f)
+        {
+            GlobalPosition = PosisiBerdiriTransisi;
+            AturTabrak(true);
+            AturSenter(true);
+            _jejakBalik.Clear();
+            _jejakBalik.Push(PosisiBerdiriTidur);
+
+            _waktuHilangPandang = 0.0f;
+            _waktuMacet = 0.0f;
+            _posisiCekMacet = GlobalPosition;
+            Status = StatusAI.Chase;
+        }
+    }
+
+    private void ProsesTidurKembali(PlayerController pemain, float dt)
+    {
+        Velocity = Vector3.Zero;
+
+        // Jika Ucil kembali berlari berisik saat Bagas baru mau rebahan, langsung bangun lagi!
+        if (pemain != null && ((pemain.SedangBerlari && JarakDatar(GlobalPosition, pemain.GlobalPosition) <= JarakDengarLari)
+            || (ProgresTransisiTidur > 0.45f && BisaMelihat(pemain))))
+        {
+            Kecurigaan = 1.0f;
+            MulaiBangun(pemain);
+            return;
+        }
+
+        // Putar badan membelakangi sofa sambil duduk di tepi sofa
+        if (ProgresTransisiTidur > 0.45f)
+        {
+            Rotation = new Vector3(0,
+                Mathf.LerpAngle(Rotation.Y, _rotasiAwalTidur.Y, Mathf.Clamp(dt * 8.0f, 0, 1)), 0);
+        }
+        else
+        {
+            Rotation = _rotasiAwalTidur;
+        }
+
+        ProgresTransisiTidur = Mathf.Max(ProgresTransisiTidur - dt / Mathf.Max(DurasiTidurKembali, 0.2f), 0.0f);
+        GlobalPosition = _posisiAwalTidur.Lerp(PosisiBerdiriTransisi, ProgresTransisiTidur);
+
+        if (ProgresTransisiTidur <= 0.0f)
+        {
+            GlobalPosition = _posisiAwalTidur;
+            Rotation = _rotasiAwalTidur;
+            ProgresTransisiTidur = 0.0f;
+            Status = StatusAI.Sleeping;
+        }
+    }
+
     private void MulaiKejar(PlayerController pemain)
     {
         Status = StatusAI.Chase;
+        ProgresTransisiTidur = 1.0f;
+        AturTabrak(true);
         AturSenter(true);
-        // Tegakkan badan jika sebelumnya miring tidur di kursi
         Rotation = new Vector3(0, Rotation.Y, 0);
-        if (GlobalPosition.Y > 0.1f)
-            GlobalPosition = new Vector3(GlobalPosition.X + 0.45f, 0.05f, GlobalPosition.Z);
 
         // Simpan titik awal sebelum mengejar agar bisa menelusuri jalan pulang dengan tepat
         if (_jejakBalik.Count == 0)
-            _jejakBalik.Push(GlobalPosition);
+            _jejakBalik.Push(ModeTidur ? PosisiBerdiriTidur : GlobalPosition);
 
         _posisiTerakhirPemain = pemain.GlobalPosition;
+        _jejakPemain.Clear();
+        _jejakPemain.Enqueue(pemain.GlobalPosition);
+        _titikTerakhirRekamPemain = pemain.GlobalPosition;
         _waktuHilangPandang = 0.0f;
         _waktuMacet = 0.0f;
         _posisiCekMacet = GlobalPosition;
@@ -273,29 +417,53 @@ public partial class PatrolAI : CharacterBody3D
         if (_jejakBalik.Count == 0 || JarakDatar(GlobalPosition, _jejakBalik.Peek()) >= 0.6f)
             _jejakBalik.Push(GlobalPosition);
 
-        bool terlihat = DalamZona(pemain.GlobalPosition)
-            && (BisaMelihat(pemain) || JarakDatar(GlobalPosition, pemain.GlobalPosition) <= 2.5f);
+        bool dalamZona = DalamZona(pemain.GlobalPosition);
+        bool terlihatLangsung = dalamZona && BisaMelihat(pemain);
+        bool cukupDekat = dalamZona && JarakDatar(GlobalPosition, pemain.GlobalPosition) <= 4.5f;
 
-        if (terlihat)
+        if (terlihatLangsung)
         {
-            _posisiTerakhirPemain = pemain.GlobalPosition;
             _waktuHilangPandang = 0.0f;
+            _posisiTerakhirPemain = pemain.GlobalPosition;
+            _jejakPemain.Clear();
+            _jejakPemain.Enqueue(pemain.GlobalPosition);
+            _titikTerakhirRekamPemain = pemain.GlobalPosition;
+        }
+        else if (dalamZona && (cukupDekat || _waktuHilangPandang < 1.8f))
+        {
+            if (!cukupDekat)
+                _waktuHilangPandang += dt;
+            else
+                _waktuHilangPandang += dt * 0.35f;
+
+            if (JarakDatar(pemain.GlobalPosition, _titikTerakhirRekamPemain) >= 0.45f)
+            {
+                _jejakPemain.Enqueue(pemain.GlobalPosition);
+                _titikTerakhirRekamPemain = pemain.GlobalPosition;
+            }
+            _posisiTerakhirPemain = pemain.GlobalPosition;
         }
         else
         {
             _waktuHilangPandang += dt;
-            if (_waktuHilangPandang >= WaktuMenyerahKejar)
-            {
-                Kecurigaan = 0.0f;
-                _waktuMacet = 0.0f;
-                _posisiCekMacet = GlobalPosition;
-                Status = StatusAI.Return;
-                return;
-            }
         }
 
-        if (DalamZona(_posisiTerakhirPemain))
-            BergerakMenuju(_posisiTerakhirPemain, dt, KecepatanKejar);
+        if (_waktuHilangPandang >= WaktuMenyerahKejar)
+        {
+            Kecurigaan = 0.0f;
+            _jejakPemain.Clear();
+            _waktuMacet = 0.0f;
+            _posisiCekMacet = GlobalPosition;
+            Status = StatusAI.Return;
+            return;
+        }
+
+        while (_jejakPemain.Count > 1 && JarakDatar(GlobalPosition, _jejakPemain.Peek()) <= 0.45f)
+            _jejakPemain.Dequeue();
+
+        Vector3 sasaran = _jejakPemain.Count > 0 ? _jejakPemain.Peek() : _posisiTerakhirPemain;
+        if (DalamZona(sasaran))
+            BergerakMenuju(sasaran, dt, KecepatanKejar);
         else
             _waktuHilangPandang += dt * 1.5f;
     }
@@ -306,9 +474,13 @@ public partial class PatrolAI : CharacterBody3D
         {
             if (ModeTidur)
             {
-                GlobalPosition = _posisiAwalTidur;
-                Rotation = _rotasiAwalTidur;
-                AturTidur(true);
+                Velocity = Vector3.Zero;
+                // Pakai posisi berdiri aktual tepat di depan sofa agar transisi 0 mm tanpa snap/teleport
+                PosisiBerdiriTransisi = GlobalPosition;
+                ProgresTransisiTidur = 1.0f;
+                AturSenter(false);
+                AturTabrak(false);
+                Status = StatusAI.GoingToSleep;
             }
             else
             {
@@ -317,8 +489,31 @@ public partial class PatrolAI : CharacterBody3D
             return;
         }
 
+        // Saat tinggal titik terakhir menuju depan sofa, jika masih di sisi samping sofa, memutar lewat depan sofa dulu agar tidak menabrak pegangan samping sofa
+        if (ModeTidur && _jejakBalik.Count == 1)
+        {
+            Vector3 depanSofa = (PosisiBerdiriTidur - _posisiAwalTidur);
+            depanSofa.Y = 0;
+            if (depanSofa.LengthSquared() > 1e-4f)
+            {
+                Vector3 nDepan = depanSofa.Normalized();
+                Vector3 nSamping = new Vector3(-nDepan.Z, 0, nDepan.X);
+                Vector3 rel = GlobalPosition - PosisiBerdiriTidur;
+                float maju = rel.X * nDepan.X + rel.Z * nDepan.Z;
+                float samping = rel.X * nSamping.X + rel.Z * nSamping.Z;
+
+                // Jika posisi masih di belakang garis depan sofa & di samping pegangan sofa, tambah titik belok di depan ruang tengah
+                if (maju < -0.08f && Mathf.Abs(samping) > 0.35f)
+                {
+                    Vector3 titikPutar = PosisiBerdiriTidur + nDepan * 0.35f + nSamping * samping;
+                    _jejakBalik.Push(titikPutar);
+                }
+            }
+        }
+
         Vector3 titikPulang = _jejakBalik.Peek();
-        if (BergerakMenuju(titikPulang, dt, KecepatanJalan))
+        float batasSampai = (ModeTidur && _jejakBalik.Count == 1) ? 0.10f : JarakSampai;
+        if (BergerakMenuju(titikPulang, dt, KecepatanJalan, batasSampai))
         {
             _jejakBalik.Pop();
             _waktuMacet = 0.0f;
@@ -326,10 +521,22 @@ public partial class PatrolAI : CharacterBody3D
             return;
         }
 
-        // Anti-macet: jika tersangkut perabot, lewati titik jejak ini atau geser ke titik berikutnya
+        // Anti-macet: jangan pernah pop titik akhir depan sofa (supaya tidak teleport); buat titik belok memutari perabot
         if (Tertahan(dt))
         {
-            _jejakBalik.Pop();
+            if (ModeTidur && _jejakBalik.Count == 1)
+            {
+                Vector3 depanSofa = (PosisiBerdiriTidur - _posisiAwalTidur).Normalized();
+                Vector3 titikBelok = new Vector3(
+                    Mathf.Max(GlobalPosition.X, PosisiBerdiriTidur.X) + depanSofa.X * 0.35f,
+                    GlobalPosition.Y,
+                    GlobalPosition.Z + depanSofa.Z * 0.35f);
+                _jejakBalik.Push(titikBelok);
+            }
+            else
+            {
+                _jejakBalik.Pop();
+            }
             _waktuMacet = 0.0f;
             _posisiCekMacet = GlobalPosition;
         }
@@ -413,21 +620,40 @@ public partial class PatrolAI : CharacterBody3D
         }
     }
 
-    private bool BergerakMenuju(Vector3 tujuan, float dt, float? lajuKhusus = null)
+    private bool BergerakMenuju(Vector3 tujuan, float dt, float? lajuKhusus = null, float? jarakSampaiKhusus = null)
     {
         Vector3 selisih = tujuan - GlobalPosition;
         selisih.Y = 0;
 
-        if (selisih.Length() <= JarakSampai)
+        if (selisih.Length() <= (jarakSampaiKhusus ?? JarakSampai))
         {
             Velocity = Vector3.Zero;
             return true;
         }
 
         Vector3 arah = selisih.Normalized();
-        HadapKe(tujuan, dt);
-
         float laju = lajuKhusus ?? KecepatanJalan;
+
+        // Jika langkah sebelumnya menabrak sisi perabot/sofa secara tegak lurus, belokkan menyusuri tepi penghalang
+        if (GetSlideCollisionCount() > 0)
+        {
+            Vector3 normal = GetSlideCollision(0).GetNormal();
+            normal.Y = 0;
+            if (normal.LengthSquared() > 1e-4f)
+            {
+                normal = normal.Normalized();
+                if (arah.Dot(normal) < -0.55f)
+                {
+                    Vector3 t1 = new Vector3(-normal.Z, 0, normal.X);
+                    Vector3 t2 = -t1;
+                    Vector3 geser = t1.Dot(arah) >= t2.Dot(arah) ? t1 : t2;
+                    arah = (arah * 0.35f + geser * 0.85f).Normalized();
+                }
+            }
+        }
+
+        HadapKe(GlobalPosition + arah, dt);
+
         Vector3 kec = arah * laju;
         if (!IsOnFloor())
             kec.Y = Velocity.Y - 9.8f * dt;
@@ -492,6 +718,12 @@ public partial class PatrolAI : CharacterBody3D
     {
         if (_senter != null)
             _senter.Visible = nyala;
+    }
+
+    private void AturTabrak(bool aktif)
+    {
+        if (_tabrak != null)
+            _tabrak.Disabled = !aktif;
     }
 
     private static float JarakDatar(Vector3 a, Vector3 b)

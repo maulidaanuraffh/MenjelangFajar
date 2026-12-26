@@ -1,7 +1,7 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=11 format=3 uid="uid://cx0rqp2bn3eaf"]
 
-[ext_resource type="PackedScene" path="res://scenes/characters/BaseEnemy.tscn" id="1_base"]
-[ext_resource type="PackedScene" path="res://assets/eksternal/MangDirman.glb" id="2_model"]
+[ext_resource type="PackedScene" uid="uid://c7a6k7her3ny1" path="res://scenes/characters/BaseEnemy.tscn" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://b55s20unvbuq2" path="res://assets/eksternal/MangDirman.glb" id="2_model"]
 [ext_resource type="Script" path="res://scripts/enemies/AnimasiPenjaga.cs" id="3_animasi"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_baju"]
@@ -27,7 +27,6 @@ roughness = 0.85
 [sub_resource type="StandardMaterial3D" id="Mat_peci"]
 albedo_color = Color(0.06, 0.06, 0.07, 1)
 roughness = 0.85
-
 
 [sub_resource type="CylinderMesh" id="Mesh_peci"]
 material = SubResource("Mat_peci")
@@ -64,8 +63,9 @@ surface_material_override/4 = SubResource("Mat_rambut")
 
 [node name="Kepala" type="BoneAttachment3D" parent="Model/RootNode/HumanArmature/Skeleton3D" index="1"]
 bone_name = "Head"
+bone_idx = 8
 
-[node name="Peci" type="MeshInstance3D" parent="Model/RootNode/HumanArmature/Skeleton3D/Kepala"]
+[node name="Peci" type="MeshInstance3D" parent="Model/RootNode/HumanArmature/Skeleton3D/Kepala" index="0"]
 transform = Transform3D(0.0088, 0, 0, 0, 0.0088, 0, 0, 0, 0.0112, 0, 0.0053, 0.0004)
 mesh = SubResource("Mesh_peci")
 
