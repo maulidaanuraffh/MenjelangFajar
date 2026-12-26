@@ -7,7 +7,8 @@ namespace MenjelangFajar;
 /// bebas, lalu pelarian dan epilog. Waktunya melanjutkan sisa
 /// waktu level 2 dan terus berjalan selama pelarian. Epilognya ditentukan oleh Akta Tanah
 /// Sitaan. Ucil bisa kabur lewat jendela timur, atau lewat pintu
-/// ruang kerja lalu keluar dari pintu dapur, yaitu jalan masuknya di level 1.
+/// ruang kerja lalu keluar dari pintu dapur, yaitu jalan masuknya di level 1. Bagas masih
+/// berpatroli di lorong, dan Mang Dirman di halaman gudang.
 /// </summary>
 public partial class Level3 : Node3D
 {
@@ -25,6 +26,8 @@ public partial class Level3 : Node3D
     private CharacterBody3D _pemain;
     private KaitJendela _kait;
     private Node3D _pocong;
+    private PatrolAI _bagas;
+    private PatrolAI _dirman;
     private Transform3D _pocongDiJendela;
     private bool _bukuDiambil;
     private bool _melarikanDiri;
@@ -40,11 +43,23 @@ public partial class Level3 : Node3D
         _kait = GetNode<KaitJendela>(Perabot + "JendelaKeluar/Kait");
         _pocong = GetNode<Node3D>("Pocong");
         _pocongDiJendela = _pocong.GlobalTransform;
+        _bagas = GetNode<PatrolAI>("Penjaga/Bagas");
+        _dirman = GetNode<PatrolAI>("Penjaga/MangDirman");
         var panel = GetNode<PanelGeser>(Perabot + "LemariArsip/PanelGeser");
         var brankas = GetNode<PintuBrankas>(Perabot + "Brankas/Model/Brankas_Pintu_Engsel/BadanPintu");
         var buku = GetNode<BukuUtang>(Perabot + "BukuUtang");
 
         GetNode<Pintu>("Barang/PintuKerja").Terkunci = false; // sudah dibuka di akhir level 2
+
+        // Keadaan rumah melanjutkan akhir level 2: pintu lorong terbuka, dan kunci di laci nakas sudah diambil.
+        GetNode<Pintu>("Barang/PintuLorong").BukaLangsung(-1.0f);
+        GetNode("Barang/Nakas/Model/Nakas_Laci/Kunci").QueueFree();
+        GetNode<Laci>("Barang/Nakas/Model/Nakas_Laci/Laci").Interaksi(_pemain);
+        PatroliPenjaga.MulaiBagas(_bagas);
+        PatroliPenjaga.MulaiMangDirman(_dirman);
+        _bagas.Tertangkap += Tertangkap;
+        _dirman.Tertangkap += Tertangkap;
+
         panel.Terbuka += () => brankas.Terkunci = false;
         brankas.Terbuka += () => buku.Terkunci = false;
         buku.Diambil += SaatBukuDiambil;
@@ -146,6 +161,8 @@ public partial class Level3 : Node3D
     {
         _melarikanDiri = false;
         _waktu.Berjalan = false;
+        _bagas.Aktif = false; // para penjaga tidak bisa menangkap Ucil selama adegan kabur
+        _dirman.Aktif = false;
         _pemain.SetPhysicsProcess(false);
     }
 
@@ -171,6 +188,13 @@ public partial class Level3 : Node3D
             : "Uang warga kembali, dan Buku Utang membuktikan kecurangan Juragan Broto. Warga bebas dari utang, tetapi tanpa akta, tanah mereka masih dikuasai Juragan.";
         _layar.Tampilkan(judul, isi, "Main Lagi", GameManager.Instance.MulaiBaru,
             $"SISA WAKTU {WaktuLevel.Tulis(_waktu.Sisa)}");
+    }
+
+    private void Tertangkap(string namaPenjaga)
+    {
+        BerhentiBermain();
+        _layar.Tampilkan("Tertangkap", $"Ucil ketahuan oleh {namaPenjaga}!",
+            "Ulangi Level", GameManager.Instance.UlangiLevel);
     }
 
     private void Kesiangan()

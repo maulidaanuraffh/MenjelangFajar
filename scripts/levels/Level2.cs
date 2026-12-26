@@ -35,17 +35,14 @@ public partial class Level2 : Node3D
 
         if (GetNodeOrNull<PatrolAI>("Penjaga/Bagas") is PatrolAI bagas)
         {
-            bagas.ModeTidur = false;
-            bagas.BatasXMin = 5.1f; // Bagas tidak keluar rumah lewat pintu barat dapur
-            bagas.RutePatroli = new[]
-            {
-                new Vector3(21.0f, 0.05f, 14.5f), // ujung timur lorong (dekat kamar Bagas)
-                new Vector3(16.5f, 0.05f, 14.5f), // simpang lorong L
-                new Vector3(16.5f, 0.05f, 20.5f), // depan pintu ruang kerja
-                new Vector3(16.5f, 0.05f, 14.5f), // kembali ke simpang
-                new Vector3(9.5f, 0.05f, 14.5f),  // ujung barat lorong
-            };
+            PatroliPenjaga.MulaiBagas(bagas);
             bagas.Tertangkap += Tertangkap;
+        }
+
+        if (GetNodeOrNull<PatrolAI>("Penjaga/MangDirman") is PatrolAI dirman)
+        {
+            PatroliPenjaga.MulaiMangDirman(dirman);
+            dirman.Tertangkap += Tertangkap;
         }
 
         _hud = GetNode<Hud>("Hud");
