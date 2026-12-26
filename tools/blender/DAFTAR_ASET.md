@@ -10,6 +10,7 @@
 | B-01 | Lemari | Callista | `lemari.py` | `lemari.glb` | 2 |
 | B-01 | Lemari varian arsip, panel bawah bisa digeser | Callista (lemari), Maulida (varian) | `lemari_arsip.py` | `lemari_arsip.glb`, `lemari_arsip_panel.glb` | 3 |
 | B-02 | Ranjang | Callista | `ranjang.py` | `ranjang.glb` | 2 |
+| B-02 | Ranjang varian terisi, Juragan tidur berselimut lurik | Callista (ranjang), Maulida (Juragan) | `juragan_tidur.py` | `juragan_tidur.glb` | 2 |
 | B-03 | Radio baterai | Callista | `radio_baterai.py` | `radio.glb` | 2 |
 | B-04 | Lampu minyak | Callista | `lampu_minyak.py` | `lampu_minyak.glb` | 3 |
 | B-05 | Kantung uang | Callista | `kantung_uang.py` | `kantung_uang.glb` | 1, 2 |

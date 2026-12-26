@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/Ranjang.tscn" id="1_ranjang"]
+[ext_resource type="PackedScene" path="res://assets/models/juragan_tidur.glb" id="2_juragan"]
+
+[sub_resource type="BoxShape3D" id="Bentuk_badan"]
+size = Vector3(0.62, 0.32, 1.7)
+
+[sub_resource type="Animation" id="Animasi_napas"]
+resource_name = "napas"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Juragan/JuraganTidur/Selimut:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.6, 2.1, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1, 1.07, 1), Vector3(1, 1.07, 1), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="Pustaka_napas"]
+_data = {
+"napas": SubResource("Animasi_napas")
+}
+
+[node name="RanjangJuragan" instance=ExtResource("1_ranjang")]
+editor_description = "B-02 varian terisi. Rangkanya tetap Ranjang.tscn (Callista), Juragan dari juragan_tidur.py (Maulida). Selimut polos disembunyikan karena diganti selimut lurik. AnimationPlayer membuat perutnya naik turun."
+
+[node name="Ranjang_Blanket" parent="Model/Ranjang" index="0"]
+visible = false
+
+[node name="Juragan" parent="." instance=ExtResource("2_juragan")]
+
+[node name="TabrakBadan" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 1, -0.05)
+shape = SubResource("Bentuk_badan")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("Pustaka_napas")
+}
+autoplay = "napas"
+
+[editable path="Model"]
