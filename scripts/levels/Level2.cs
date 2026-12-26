@@ -21,8 +21,12 @@ public partial class Level2 : Node3D
     private const string JalurLemari = "Rumah/LorongKamar/Perabot/LemariJuragan/Model";
 
     private Hud _hud;
+    /// <summary>Jeda paling singkat antarketukan dari lemari, dalam detik.</summary>
+    private const double JedaKetukan = 20;
+
     private PocongPemandu _pocong;
-    private bool _sudahBerbisik;
+    private PintuLemari _pintuLemari;
+    private double _sejakKetukan = JedaKetukan;
 
     public override void _Ready()
     {
@@ -59,29 +63,45 @@ public partial class Level2 : Node3D
     }
 
     /// <summary>
-    /// Pocong mengintip dari separuh lemari Juragan. Separuh lainnya tetap tertutup, dan papan
-    /// raknya disembunyikan karena setinggi badan Pocong.
+    /// Pocong bersembunyi di separuh lemari Juragan dan baru terlihat setelah Ucil membukanya.
+    /// Papan raknya disembunyikan karena setinggi badan Pocong.
     /// </summary>
     private void SiapkanPocong()
     {
         Node lemari = GetNode(JalurLemari);
-        ((Node3D)lemari.FindChild("Lemari_Door_Left", true, false)).RotationDegrees = new Vector3(0, -80, 0);
         ((Node3D)lemari.FindChild("Lemari_Shelf", true, false)).Visible = false;
 
         _pocong = GetNode<PocongPemandu>("Pocong");
+        _pocong.GetNode<Node3D>("Bentuk").Position += new Vector3(0, 0, -0.1f); // supaya terjangkau di depan badan lemari
         _pocong.BeriPetunjuk(_hud, PetunjukTersisa);
-        GetNode<Area3D>("Pemicu/KamarJuragan").BodyEntered += BerbisikSekali;
+        _pocong.Visible = false;
+        _pocong.CollisionLayer = 0;
+
+        _pintuLemari = GetNode<PintuLemari>("Barang/PintuLemari");
+        _pintuLemari.Daun = (Node3D)lemari.FindChild("Lemari_Door_Left", true, false);
+        _pintuLemari.Dibuka += PocongMengejutkan;
+        GetNode<Area3D>("Pemicu/DekatLemari").BodyEntered += MengetukDariLemari;
     }
 
-    /// <summary>Saat Ucil pertama kali masuk kamar Juragan, Pocong menyapa lebih dulu.</summary>
-    private void BerbisikSekali(Node3D badan)
+    public override void _Process(double delta) => _sejakKetukan += delta;
+
+    /// <summary>Memancing Ucil membuka lemari, tanpa menyebut siapa yang ada di dalamnya.</summary>
+    private void MengetukDariLemari(Node3D badan)
     {
-        if (_sudahBerbisik || badan is not PlayerController)
+        if (badan is not PlayerController || _pintuLemari.SudahDibuka || _sejakKetukan < JedaKetukan)
             return;
-        _sudahBerbisik = true;
+        _sejakKetukan = 0;
+        _pintuLemari.Bergetar();
+        _hud.Pesan("Duk… duk… Ada suara dari dalam lemari.", 4);
+    }
+
+    private void PocongMengejutkan()
+    {
+        _pocong.Visible = true;
+        _pocong.CollisionLayer = 8;
         _pocong.Bilang(HasNode("Barang/KantongL2_1")
-            ? "Sst, di lemari sini! Radio Mang Dirman masih pakai baterai, Cil."
-            : "Sst, di lemari sini! Kalau bingung, tanya aku.");
+            ? "Cilukba! Ini aku, Cil. Radio Mang Dirman masih pakai baterai, lho."
+            : "Cilukba! Ini aku, Cil. Kalau bingung, tanya aku.");
     }
 
     /// <summary>Ucapan Pocong di lemari, hanya untuk tujuan yang belum selesai.</summary>

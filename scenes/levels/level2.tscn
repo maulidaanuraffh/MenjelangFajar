@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://ch3vn0eoammgf"]
+[gd_scene load_steps=18 format=3 uid="uid://ch3vn0eoammgf"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2_player"]
@@ -13,9 +13,13 @@
 [ext_resource type="Script" path="res://scripts/levels/WaktuLevel.cs" id="n_waktu"]
 [ext_resource type="Script" path="res://scripts/levels/Level2.cs" id="skrip_Level2"]
 [ext_resource type="PackedScene" path="res://scenes/characters/PocongPemandu.tscn" id="p_pocong"]
+[ext_resource type="Script" path="res://scripts/interactables/PintuLemari.cs" id="skrip_PintuLemari"]
 
-[sub_resource type="BoxShape3D" id="Bentuk_kamar_juragan"]
-size = Vector3(6.2, 2, 5.4)
+[sub_resource type="BoxShape3D" id="Bentuk_dekat_lemari"]
+size = Vector3(3.4, 2, 6)
+
+[sub_resource type="BoxShape3D" id="Bentuk_pintu_lemari"]
+size = Vector3(0.1, 1.4, 1.36)
 
 [sub_resource type="Environment" id="Env_2"]
 background_mode = 1
@@ -62,6 +66,16 @@ Kode = "L2-3"
 editor_description = "Sajen level 1 yang belum dimakan. Nama node dan letaknya harus sama dengan SajenLevel1 di level1.tscn."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 21.85)
 
+[node name="PintuLemari" type="Area3D" parent="Barang"]
+editor_description = "Bagian depan lemari Juragan. Membukanya memperlihatkan Pocong (Level2.cs)."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.74, 1.23, 11.2)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("skrip_PintuLemari")
+
+[node name="Bentuk" type="CollisionShape3D" parent="Barang/PintuLemari"]
+shape = SubResource("Bentuk_pintu_lemari")
+
 [node name="Penjaga" type="Node3D" parent="."]
 editor_description = "Bagas berpatroli di lorong, Mang Dirman di bangku dan jalan setapak"
 
@@ -73,16 +87,16 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.25, 0.05, 5)
 
 [node name="Pemicu" type="Node3D" parent="."]
 
-[node name="KamarJuragan" type="Area3D" parent="Pemicu"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.75, 1, 10)
+[node name="DekatLemari" type="Area3D" parent="Pemicu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.2, 1, 10.2)
 collision_layer = 0
 collision_mask = 2
 
-[node name="Bentuk" type="CollisionShape3D" parent="Pemicu/KamarJuragan"]
-shape = SubResource("Bentuk_kamar_juragan")
+[node name="Bentuk" type="CollisionShape3D" parent="Pemicu/DekatLemari"]
+shape = SubResource("Bentuk_dekat_lemari")
 
 [node name="Pocong" parent="." instance=ExtResource("p_pocong")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18, 0.1, 10.86)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18.08, 0.235, 10.86)
 
 [node name="Player" parent="." instance=ExtResource("2_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0.05, 14.7)
