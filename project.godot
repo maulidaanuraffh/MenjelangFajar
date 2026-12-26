@@ -95,6 +95,10 @@ pause={
 3d_physics/layer_4="Interaksi"
 3d_physics/layer_5="Pemicu"
 
+[physics]
+
+common/physics_ticks_per_second=120
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
