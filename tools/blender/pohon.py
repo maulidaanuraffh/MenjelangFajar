@@ -8,10 +8,9 @@ Jalankan:
 
 import math
 import os
-import random
 import bpy
 import bmesh
-from mathutils import Matrix, Vector
+from mathutils import Vector
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 KELUAR = os.path.normpath(os.path.join(FOLDER, "..", "..", "assets", "models", "pohon.glb"))
