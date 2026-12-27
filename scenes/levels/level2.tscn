@@ -27,6 +27,12 @@ background_color = Color(0.03, 0.03, 0.06, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.35, 0.38, 0.5, 1)
 ambient_light_energy = 0.4
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.03, 0.03, 0.06, 1)
+fog_density = 1.0
+fog_depth_begin = 6.5
+fog_depth_end = 18.5
 
 [node name="Level2" type="Node3D"]
 script = ExtResource("skrip_Level2")
@@ -55,7 +61,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.75, 0, 20)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 15.97)
 
 [node name="KantongL2_1" parent="Barang" instance=ExtResource("n_kantong")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, 2.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, -9.7)
 Kode = "L2-1"
 
 [node name="KantongL2_3" parent="Barang" instance=ExtResource("n_kantong")]
@@ -83,7 +89,7 @@ editor_description = "Bagas berpatroli di lorong, Mang Dirman di bangku dan jala
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0.05, 14.5)
 
 [node name="MangDirman" parent="Penjaga" instance=ExtResource("n_dirman")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.25, 0.05, 5)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.25, 0.05, -7)
 
 [node name="Pemicu" type="Node3D" parent="."]
 

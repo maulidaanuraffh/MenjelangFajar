@@ -16,6 +16,12 @@ background_color = Color(0.03, 0.03, 0.06, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.35, 0.38, 0.5, 1)
 ambient_light_energy = 0.4
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.03, 0.03, 0.06, 1)
+fog_density = 1.0
+fog_depth_begin = 6.5
+fog_depth_end = 18.5
 
 [sub_resource type="StandardMaterial3D" id="Mat_bohlam"]
 albedo_color = Color(1, 0.97, 0.88, 1)
@@ -92,14 +98,14 @@ transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, 4.75, 0,
 [node name="Penjaga" type="Node3D" parent="."]
 
 [node name="MangDirman" parent="Penjaga" instance=ExtResource("5_dirman")]
-transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 8.45, 0.06, 4.42)
+transform = Transform3D(-1, 0, 1.22465e-16, 0, 1, 0, -1.22465e-16, 0, -1, 8.45, 0.06, -7.58)
 Aktif = false
 
 [node name="LampuMinyak" parent="Penjaga" instance=ExtResource("9_lampu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, 4.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, -7.15)
 
 [node name="CahayaLampu" type="OmniLight3D" parent="Penjaga"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 0.75, 5.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 0.75, -6.65)
 light_color = Color(1, 0.72, 0.38, 1)
 light_energy = 1.6
 omni_range = 4.0
@@ -137,7 +143,7 @@ shape = SubResource("Bentuk_batas_timur")
 transform = Transform3D(0.935472, 0.0014693, -0.353398, 0, 0.999991, 0.00415762, 0.353401, -0.00388934, 0.935464, 1.75, 0.85, 20.25)
 
 [node name="LihatPenjaga" type="Marker3D" parent="Pemicu"]
-transform = Transform3D(0.984428, 0.0362843, -0.172005, 0, 0.978466, 0.206406, 0.175791, -0.203192, 0.963229, 7.9, 1.2, 7.2)
+transform = Transform3D(0.984428, 0.0362843, -0.172005, 0, 0.978466, 0.206406, 0.175791, -0.203192, 0.963229, 7.9, 1.2, -4.8)
 
 [node name="LihatRumah" type="Marker3D" parent="Pemicu"]
 transform = Transform3D(0.535052, -0.047506, -0.843482, 0, 0.998418, -0.0562322, 0.844819, 0.0300871, 0.534205, 1.6, 1.25, 20.6)
