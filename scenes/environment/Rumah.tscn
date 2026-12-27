@@ -10,6 +10,7 @@
 [node name="Rumah" type="Node3D"]
 
 [node name="SudutBaratLaut" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
 gizmo_extents = 1.0
 
 [node name="SudutTenggara" type="Marker3D" parent="."]

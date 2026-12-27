@@ -21,6 +21,12 @@ background_color = Color(0.03, 0.03, 0.06, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.35, 0.38, 0.5, 1)
 ambient_light_energy = 0.4
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.03, 0.03, 0.06, 1)
+fog_density = 1.0
+fog_depth_begin = 6.5
+fog_depth_end = 18.5
 
 [node name="Level1" type="Node3D"]
 script = ExtResource("5_level1")
@@ -80,7 +86,7 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10.5, 
 ModeTidur = true
 
 [node name="MangDirman" parent="Penjaga" instance=ExtResource("14_dirman")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.45, 0.08, 4.35)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.45, 0.08, -7.65)
 Aktif = false
 
 [node name="Pemicu" type="Node3D" parent="."]
