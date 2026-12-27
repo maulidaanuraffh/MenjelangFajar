@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 
 namespace MenjelangFajar;
@@ -5,6 +6,7 @@ namespace MenjelangFajar;
 /// <summary>
 /// Autoload yang menyimpan progres antarlevel: uang yang sudah diambil, status akta,
 /// dan kunci. Akses dari skrip lain lewat <c>GameManager.Instance</c>.
+/// Sajen yang sudah dimakan juga dicatat supaya tidak muncul lagi di level berikutnya.
 /// Aturan dari GDD: uang dan akta dibawa ke level berikutnya, kunci habis terpakai,
 /// dan Ulangi Level mengembalikan keadaan seperti saat level itu dimulai.
 /// </summary>
@@ -17,6 +19,7 @@ public partial class GameManager : Node
     [Signal] public delegate void KunciBerubahEventHandler(bool punyaKunci);
 
     public const string JalurMenu = "res://scenes/ui/MainMenu.tscn";
+    public const string JalurPembuka = "res://scenes/levels/pembuka.tscn";
     public const string JalurJeda = "res://scenes/ui/MenuJeda.tscn";
 
     public static readonly string[] JalurLevel =
@@ -35,26 +38,38 @@ public partial class GameManager : Node
     public int TargetSekarang => TargetUang[Mathf.Max(LevelSekarang, 0)];
     public bool UangCukup => Uang >= TargetSekarang;
 
-    /// <summary>Indeks level yang sedang dimainkan; -1 berarti sedang di menu.</summary>
+    /// <summary>Indeks level yang sedang dimainkan; -1 berarti di menu atau di pembuka.</summary>
     public int LevelSekarang { get; private set; } = -1;
     public int Uang { get; private set; }
     public bool PunyaAkta { get; private set; }
     public bool PunyaKunci { get; private set; }
 
     /// <summary>
-    /// Sisa waktu dari level sebelumnya dalam detik, dipakai level 3 untuk melanjutkan waktu level 2.
-    /// 0 berarti tidak ada, misalnya saat level dijalankan langsung (F6).
+    /// Waktu untuk seluruh permainan dalam detik (6 menit). Hitungannya mulai di level 1 dan
+    /// terus berjalan sampai level 3. Ubah angka ini saja untuk mengganti durasi permainan.
+    /// </summary>
+    public const float LamaPermainan = 360.0f;
+
+    /// <summary>
+    /// Sisa waktu dari level sebelumnya dalam detik, dilanjutkan oleh level 2 dan 3.
+    /// 0 berarti tidak ada, misalnya di level 1 atau saat level dijalankan langsung (F6).
     /// </summary>
     public float WaktuBawaan { get; private set; }
 
     /// <summary>
-    /// Ulangi Level memberi waktu paling sedikit sekian detik. Tanpa ini, pemain yang masuk level 3
-    /// dengan sisa beberapa detik akan selalu gagal walaupun mengulang.
+    /// Ulangi Level memberi waktu paling sedikit sekian detik untuk tiap level. Tanpa ini, pemain yang
+    /// masuk level 2 atau 3 dengan sisa beberapa detik akan selalu gagal walaupun mengulang. Level 2
+    /// lebih panjang karena sisanya masih dipakai untuk level 3. Level 1 selalu mulai dari waktu penuh.
     /// </summary>
-    private const float WaktuUlangMinimum = 90.0f;
+    private static readonly float[] WaktuUlangMinimum = { 0, 180, 90 };
+
+    /// <summary>Latar cerita di pembuka hanya tampil sekali, tidak lagi saat pembuka diulang.</summary>
+    public bool CeritaSelesai { get; set; }
 
     private int _uangAwalLevel;
     private bool _aktaAwalLevel;
+    private HashSet<string> _sajenDimakan = new();
+    private HashSet<string> _sajenAwalLevel = new();
     private ColorRect _tiraiFade;
     private bool _sedangTransisi;
 
@@ -76,12 +91,15 @@ public partial class GameManager : Node
         AddChild(lapisan);
     }
 
-    /// <summary>Benar di level mana pun, termasuk level yang dijalankan langsung dengan F6.</summary>
+    /// <summary>Benar di pembuka dan level mana pun, termasuk yang dijalankan langsung dengan F6.</summary>
     public bool SedangDiLevel
     {
         get
         {
-            int indeks = System.Array.IndexOf(JalurLevel, GetTree().CurrentScene?.SceneFilePath);
+            string jalur = GetTree().CurrentScene?.SceneFilePath;
+            if (jalur == JalurPembuka)
+                return true;
+            int indeks = System.Array.IndexOf(JalurLevel, jalur);
             if (indeks >= 0)
                 TandaiLevel(indeks);
             return indeks >= 0;
@@ -102,11 +120,27 @@ public partial class GameManager : Node
         Uang = _uangAwalLevel = uang ?? (indeks > 0 ? TargetUang[indeks - 1] : 0);
     }
 
+    /// <summary>Dari menu utama: latar cerita dan tutorial, lalu level 1.</summary>
+    public void MulaiCerita()
+    {
+        LevelSekarang = -1;
+        Uang = 0;
+        PunyaAkta = false;
+        PunyaKunci = false;
+        WaktuBawaan = 0;
+        _sajenDimakan.Clear();
+        CeritaSelesai = false;
+        GetTree().Paused = false;
+        GetTree().ChangeSceneToFile(JalurPembuka);
+    }
+
+    /// <summary>Main Lagi: langsung ke level 1 tanpa mengulang pembuka.</summary>
     public void MulaiBaru()
     {
         Uang = 0;
         PunyaAkta = false;
         WaktuBawaan = 0;
+        _sajenDimakan.Clear();
         MasukLevel(0);
     }
 
@@ -114,16 +148,28 @@ public partial class GameManager : Node
     {
         if (LevelSekarang + 1 >= JalurLevel.Length || _sedangTransisi)
             return;
-        WaktuBawaan = GetTree().GetFirstNodeInGroup(WaktuLevel.Grup) is WaktuLevel waktu ? waktu.Sisa : 0;
+        WaktuBawaan = 0;
+        if (GetTree().GetFirstNodeInGroup(WaktuLevel.Grup) is WaktuLevel waktu)
+        {
+            WaktuBawaan = waktu.Sisa;
+            waktu.Berjalan = false; // supaya waktu tidak habis di tengah layar yang memudar
+        }
         MasukLevelDenganFade(LevelSekarang + 1);
     }
 
     public void UlangiLevel()
     {
+        if (LevelSekarang < 0) // di pembuka
+        {
+            GetTree().Paused = false;
+            GetTree().ReloadCurrentScene();
+            return;
+        }
         Uang = _uangAwalLevel;
         PunyaAkta = _aktaAwalLevel;
+        _sajenDimakan = new HashSet<string>(_sajenAwalLevel);
         if (WaktuBawaan > 0)
-            WaktuBawaan = Mathf.Max(WaktuBawaan, WaktuUlangMinimum);
+            WaktuBawaan = Mathf.Max(WaktuBawaan, WaktuUlangMinimum[LevelSekarang]);
         MasukLevel(LevelSekarang);
     }
 
@@ -147,6 +193,11 @@ public partial class GameManager : Node
         EmitSignal(SignalName.AktaBerubah, true);
     }
 
+    /// <summary>Sajen dikenali dari nama node-nya, sehingga piring yang sama dikenali di setiap level.</summary>
+    public void MakanSajen(string nama) => _sajenDimakan.Add(nama);
+
+    public bool SajenSudahDimakan(string nama) => _sajenDimakan.Contains(nama);
+
     public void AmbilKunci()
     {
         PunyaKunci = true;
@@ -165,6 +216,7 @@ public partial class GameManager : Node
         PunyaKunci = false;
         _uangAwalLevel = Uang;
         _aktaAwalLevel = PunyaAkta;
+        _sajenAwalLevel = new HashSet<string>(_sajenDimakan);
         GetTree().Paused = false;
         GetTree().ChangeSceneToFile(JalurLevel[indeks]);
     }

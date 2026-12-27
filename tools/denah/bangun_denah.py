@@ -14,6 +14,7 @@ timur dan +Z ke selatan, sehingga -Z (arah depan Godot) menghadap utara.
 """
 
 import json
+import math
 import os
 import sys
 from collections import Counter, deque
@@ -58,6 +59,7 @@ class Denah:
         self.W = len(baris[0])
         self.s = cfg["ukuran_sel"]
         self.tinggi = cfg["tinggi_dinding"]
+        self.baris_asal = cfg.get("baris_asal", 0)
 
     def ch(self, c, r):
         if 0 <= c < self.W and 0 <= r < self.H:
@@ -130,7 +132,7 @@ class Denah:
         return self.area_luar(c, r)
 
     def pusat(self, c0, c1, r0, r1):
-        return ((c0 + c1 + 1) / 2 * self.s, (r0 + r1 + 1) / 2 * self.s)
+        return ((c0 + c1 + 1) / 2 * self.s, ((r0 + r1 + 1) / 2 - self.baris_asal) * self.s)
 
     def ukuran(self, c0, c1, r0, r1):
         return ((c1 - c0 + 1) * self.s, (r1 - r0 + 1) * self.s)
@@ -219,6 +221,20 @@ class Scene:
             self.kunci[kunci] = rid
             self.ext.append((jalur, rid))
         return self.kunci[kunci]
+
+    def pasang_skala(self, induk, nama, jalur_scene, posisi, rot_y=0.0, skala=(1.0, 1.0, 1.0)):
+        rid = self.scene_luar(jalur_scene)
+        nama = self.nama_unik(induk, nama)
+        c, s = math.cos(rot_y), math.sin(rot_y)
+        sx, sy, sz = skala
+        x, y, z = posisi
+        tf = (
+            f"Transform3D({angka(c * sx)}, 0, {angka(s * sz)}, "
+            f"0, {angka(sy)}, 0, "
+            f"{angka(-s * sx)}, 0, {angka(c * sz)}, "
+            f"{angka(x)}, {angka(y)}, {angka(z)})"
+        )
+        self.node.append((nama, None, induk, [f"transform = {tf}"], rid))
 
     def pasang(self, induk, nama, jalur_scene, posisi):
         rid = self.scene_luar(jalur_scene)
@@ -370,7 +386,7 @@ def bangun_area(d, area, sel_area):
                    f"metadata/tinggi = {angka(atas - bawah)}"]
             sc.tambah(nama, "Marker3D", "Bukaan", isi)
 
-    # --- semak --------------------------------------------------------------
+    # --- semak (kolider balok tetap utuh, visual memakai model 3D semak.glb) ---
     for ch, info in cfg["luar"].items():
         if info["jenis"] != "semak":
             continue
@@ -378,7 +394,22 @@ def bangun_area(d, area, sel_area):
         for c0, c1, r0, r1 in gabung_persegi(sel_ch):
             x, z = d.pusat(c0, c1, r0, r1)
             ux, uz = d.ukuran(c0, c1, r0, r1)
-            sc.balok("Luar", "Semak", (x, info["tinggi"] / 2, z), (ux, info["tinggi"], uz), info["warna"])
+            shape = sc.box_shape((ux, info["tinggi"], uz))
+            sc.tambah("Semak_Tabrak", "CollisionShape3D", "Luar",
+                      [f"transform = {transform(x, info['tinggi'] / 2, z)}",
+                       f'shape = SubResource("{shape}")'])
+        for c, r in sorted(sel_ch, key=lambda p: (p[1], p[0])):
+            x, z = d.pusat(c, c, r, r)
+            # Rotasi, geseran kecil, & variasi skala acak deterministik supaya rumpun semak terlihat liar & organik
+            h = (c * 73856093 ^ r * 19349663) & 0xFFFFFF
+            rot_y = (h % 360) * math.pi / 180.0
+            jx = (((h >> 9) % 25) - 12) * 0.01   # -0.12..+0.12 m
+            jz = (((h >> 14) % 25) - 12) * 0.01  # -0.12..+0.12 m
+            var_x = 0.78 + ((h >> 4) % 27) * 0.01   # 0.78..1.04
+            var_y = 0.85 + ((h >> 19) % 21) * 0.01  # 0.85..1.05
+            sc.pasang_skala("Luar", "Semak", "res://assets/models/semak.glb",
+                            (x + jx, -0.03, z + jz), rot_y=rot_y,
+                            skala=(var_x, info["tinggi"] * var_y, var_x))
 
     # --- atap ---------------------------------------------------------------
     beratap = []
@@ -432,14 +463,17 @@ def buat_scene_area(area):
 def buat_rumah(d, daftar_area):
     if os.path.exists(JALUR_RUMAH):
         return False
-    lebar, panjang = d.W * d.s, d.H * d.s
+    lebar = d.W * d.s
+    z_utara = -d.baris_asal * d.s
+    z_selatan = (d.H - d.baris_asal) * d.s
     baris = [f"[gd_scene load_steps={len(daftar_area) + 1} format=3]", ""]
     for i, a in enumerate(daftar_area):
         baris.append(f'[ext_resource type="PackedScene" path="res://scenes/environment/area/{a}.tscn" id="{i + 1}_{a.lower()}"]')
     baris += ["", '[node name="Rumah" type="Node3D"]', "",
-              '[node name="SudutBaratLaut" type="Marker3D" parent="."]', "gizmo_extents = 1.0", "",
+              '[node name="SudutBaratLaut" type="Marker3D" parent="."]',
+              f"transform = {transform(0, 0, z_utara)}", "gizmo_extents = 1.0", "",
               '[node name="SudutTenggara" type="Marker3D" parent="."]',
-              f"transform = {transform(lebar, 0, panjang)}", "gizmo_extents = 1.0", ""]
+              f"transform = {transform(lebar, 0, z_selatan)}", "gizmo_extents = 1.0", ""]
     for i, a in enumerate(daftar_area):
         baris += [f'[node name="{a}" parent="." instance=ExtResource("{i + 1}_{a.lower()}")]', ""]
     with open(JALUR_RUMAH, "w", encoding="utf8", newline="\n") as f:

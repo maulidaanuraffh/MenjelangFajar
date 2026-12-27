@@ -9,6 +9,8 @@ Tampilan dan kode dipisah. Untuk mengganti gaya atau tata letak, skrip C# tidak 
 | Gambar kertas, kayu, dan cap | `assets/textures/ui/` |
 | Detik mulai waktu kritis dan lebar pesan | Inspector simpul `Hud` |
 | Isi pesan, tujuan, dan epilog | `scripts/levels/` |
+| Latar cerita di awal | Label di dalam `Halaman` pada `LayarCerita.tscn` |
+| Gambar di belakang latar cerita | Kamera di dalam `KameraCerita` pada `scenes/levels/pembuka.tscn` |
 
 Tema dipasang untuk seluruh proyek di *Project Settings > GUI > Theme > Custom*, jadi satu
 perubahan berlaku di semua layar. Untuk mencoba tema lain, buat berkas Theme baru dengan nama
@@ -19,6 +21,7 @@ gaya yang sama, lalu ganti berkas di pengaturan itu.
 | Scene | Isi |
 |---|---|
 | `MainMenu.tscn` | Menu utama |
+| `LayarCerita.tscn` | Latar cerita sebelum bermain. Satu Label adalah satu halaman |
 | `Hud.tscn` | Waktu, tujuan, petunjuk, titik bidik, pesan |
 | `MenuJeda.tscn` | Menu Esc, dipasang otomatis di semua level |
 | `LayarAkhir.tscn` | Kedua epilog dan layar gagal |

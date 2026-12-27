@@ -2,7 +2,7 @@ using Godot;
 
 namespace MenjelangFajar;
 
-/// <summary>Hitung mundur satu level. Ikut berhenti saat permainan dijeda.</summary>
+/// <summary>Hitung mundur permainan. Ikut berhenti saat permainan dijeda.</summary>
 public partial class WaktuLevel : Node
 {
     public const string Grup = "waktu_level";
@@ -11,10 +11,10 @@ public partial class WaktuLevel : Node
     [Signal] public delegate void DitambahEventHandler(float detik);
 
     /// <summary>
-    /// Batas awal, ditentukan skrip level lewat <see cref="Mulai"/>: level 1 = 240, level 2 = 360
-    /// detik, dan level 3 melanjutkan sisa waktu level 2.
+    /// Batas awal, ditentukan skrip level lewat <see cref="Mulai"/>. Level 1 mulai dari
+    /// <see cref="GameManager.LamaPermainan"/>, sedangkan level 2 dan 3 melanjutkan sisanya.
     /// </summary>
-    public float LamaDetik { get; private set; } = 240.0f;
+    public float LamaDetik { get; private set; } = GameManager.LamaPermainan;
 
     public float Sisa { get; set; }
     public bool Berjalan { get; set; } = true;

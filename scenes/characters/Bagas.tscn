@@ -47,6 +47,7 @@ visible = false
 [node name="Model" parent="." index="4" instance=ExtResource("2_model")]
 transform = Transform3D(-0.347, 0, 0, 0, 0.347, 0, 0, 0, -0.347, 0, 0, 0)
 script = ExtResource("3_animasi")
+ModeBaring = true
 PermukaanMata = 8
 
 [node name="BaseHuman" parent="Model/RootNode/HumanArmature/Skeleton3D" index="0"]

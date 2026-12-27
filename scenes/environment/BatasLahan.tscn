@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/HutanLuar.cs" id="1_hutan"]
+
+[sub_resource type="BoxShape3D" id="Bentuk_utara_selatan"]
+size = Vector3(49, 5, 0.5)
+
+[sub_resource type="BoxShape3D" id="Bentuk_barat_timur"]
+size = Vector3(0.5, 5, 63)
+
+[sub_resource type="BoxShape3D" id="Bentuk_tanah_luar"]
+size = Vector3(160, 0.1, 180)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tanah_luar"]
+albedo_color = Color(0.36, 0.46, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="Mesh_tanah_luar"]
+material = SubResource("Mat_tanah_luar")
+size = Vector2(160, 180)
+
+[node name="BatasLahan" type="StaticBody3D"]
+editor_description = "Batas keamanan jauh di dalam kabut (48 x 62 m), dilengkapi lantai tabrak, hamparan tanah luas tanpa garis sambungan, serta 220 pohon & 360 semak liar lewat GPU MultiMesh (2 draw call)."
+
+[node name="Utara" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, -24.25)
+shape = SubResource("Bentuk_utara_selatan")
+
+[node name="Selatan" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, 38.25)
+shape = SubResource("Bentuk_utara_selatan")
+
+[node name="Barat" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.25, 2.5, 7)
+shape = SubResource("Bentuk_barat_timur")
+
+[node name="Timur" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.25, 2.5, 7)
+shape = SubResource("Bentuk_barat_timur")
+
+[node name="TabrakTanahLuar" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.07, 7)
+shape = SubResource("Bentuk_tanah_luar")
+
+[node name="TanahLuar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.017, 7)
+cast_shadow = 0
+mesh = SubResource("Mesh_tanah_luar")
+
+[node name="HutanLuar" type="Node3D" parent="."]
+script = ExtResource("1_hutan")
