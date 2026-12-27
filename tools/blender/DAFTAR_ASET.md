@@ -7,6 +7,8 @@
 | A-03 | Celengan ayam | Alvin | `celengan.py` | `celengan.glb` | 1 |
 | A-04 | Sajen | Alvin | `sajen.py` | `sajen.glb` | 1, 2, 3 |
 | A-05 | Pocong | Alvin | `pocong.py` | `pocong.glb` | Pembuka, 1, 2, 3 |
+| A-06 | Pohon kampung & hutan luar | Alvin | `pohon.py` | `pohon.glb` | Pembuka, 1, 2, 3 |
+| A-07 | Semak rimbun halaman & hutan luar | Alvin | `semak.py` | `semak.glb` | Pembuka, 1, 2, 3 |
 | B-01 | Lemari | Callista | `lemari.py` | `lemari.glb` | 2 |
 | B-01 | Lemari varian arsip, panel bawah bisa digeser | Callista (lemari), Maulida (varian) | `lemari_arsip.py` | `lemari_arsip.glb`, `lemari_arsip_panel.glb` | 3 |
 | B-02 | Ranjang | Callista | `ranjang.py` | `ranjang.glb` | 2 |

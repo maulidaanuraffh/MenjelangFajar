@@ -86,7 +86,6 @@ public partial class PatrolAI : CharacterBody3D
     private float _waktuHilangPandang;
     private Vector3 _posisiAwalTidur;
     private Vector3 _rotasiAwalTidur;
-    private readonly Stack<Vector3> _jejakBalik = new();
     private readonly Queue<Vector3> _jejakPemain = new();
     private readonly Queue<Vector3> _jalurInvestigasi = new();
     private readonly Queue<Vector3> _jalurPulang = new();
@@ -136,20 +135,7 @@ public partial class PatrolAI : CharacterBody3D
             return;
         }
 
-        if (ModeTidur)
-        {
-            Status = StatusAI.Sleeping;
-            ProgresTransisiTidur = 0.0f;
-            AturSenter(false);
-            AturTabrak(false);
-        }
-        else
-        {
-            Status = RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle;
-            ProgresTransisiTidur = 1.0f;
-            AturSenter(true);
-            AturTabrak(true);
-        }
+        AturTidur(ModeTidur);
     }
 
     private void HitungPosisiBerdiriTidur()
@@ -277,8 +263,6 @@ public partial class PatrolAI : CharacterBody3D
             // Lari langsung memicu investigasi ke sumber suara; jalan berdiri memicu investigasi saat kecurigaan >= 45%.
             if (!_sedangCekRadio && (pemain.SedangBerlari || Kecurigaan >= 0.45f))
             {
-                if (_jejakBalik.Count == 0)
-                    _jejakBalik.Push(ModeTidur ? PosisiBerdiriTidur : GlobalPosition);
                 _targetInvestigasi = pemain.GlobalPosition;
                 IsiJalur(_jalurInvestigasi, GlobalPosition, _targetInvestigasi);
                 _durasiInvestigasi = 2.5f;
@@ -353,16 +337,10 @@ public partial class PatrolAI : CharacterBody3D
         Velocity = Vector3.Zero;
         ProgresTransisiTidur = Mathf.Min(ProgresTransisiTidur + dt / Mathf.Max(DurasiBangun, 0.2f), 1.0f);
 
-        // Tetap rekam arah lari Ucil selama Bagas bangun dari sofa
+        // Tetap pantau posisi Ucil selama Bagas bangun dari sofa
         if (pemain != null)
         {
-            if (JarakDatar(pemain.GlobalPosition, _titikTerakhirRekamPemain) >= 0.45f)
-            {
-                _jejakPemain.Enqueue(pemain.GlobalPosition);
-                _titikTerakhirRekamPemain = pemain.GlobalPosition;
-            }
             _posisiTerakhirPemain = pemain.GlobalPosition;
-
             if (ProgresTransisiTidur > 0.55f)
                 HadapKe(pemain.GlobalPosition, dt * 1.4f);
         }
@@ -377,11 +355,10 @@ public partial class PatrolAI : CharacterBody3D
             GlobalPosition = PosisiBerdiriTransisi;
             AturTabrak(true);
             AturSenter(true);
-            _jejakBalik.Clear();
-            _jejakBalik.Push(PosisiBerdiriTidur);
 
             // Jika Ucil ada di ruangan lain (misal Dapur), susun rute memutar lewat pintu terbuka
             IsiJalur(_jejakPemain, GlobalPosition, _posisiTerakhirPemain);
+            _titikTerakhirRekamPemain = _posisiTerakhirPemain;
             _waktuHilangPandang = 0.0f;
             _waktuMacet = 0.0f;
             _waktuHitungUlangJalur = 0.0f;
@@ -434,10 +411,6 @@ public partial class PatrolAI : CharacterBody3D
         AturSenter(true);
         Rotation = new Vector3(0, Rotation.Y, 0);
 
-        // Simpan titik awal sebelum mengejar agar bisa menelusuri jalan pulang dengan tepat
-        if (_jejakBalik.Count == 0)
-            _jejakBalik.Push(ModeTidur ? PosisiBerdiriTidur : GlobalPosition);
-
         _posisiTerakhirPemain = pemain.GlobalPosition;
         IsiJalur(_jejakPemain, GlobalPosition, pemain.GlobalPosition);
         _titikTerakhirRekamPemain = pemain.GlobalPosition;
@@ -457,10 +430,6 @@ public partial class PatrolAI : CharacterBody3D
             TangkapPemain();
             return;
         }
-
-        // Rekam jejak tiap 0,6 m saat mengejar supaya jalan pulang lewat pintu & belokan yang sama
-        if (_jejakBalik.Count == 0 || JarakDatar(GlobalPosition, _jejakBalik.Peek()) >= 0.6f)
-            _jejakBalik.Push(GlobalPosition);
 
         bool dalamZona = DalamZona(pemain.GlobalPosition);
         bool terlihatLangsung = dalamZona && BisaMelihat(pemain);
@@ -521,7 +490,6 @@ public partial class PatrolAI : CharacterBody3D
     {
         _waktuMacet = 0.0f;
         _posisiCekMacet = GlobalPosition;
-        _jejakBalik.Clear();
 
         Vector3 tujuanPulang;
         if (ModeTidur)
