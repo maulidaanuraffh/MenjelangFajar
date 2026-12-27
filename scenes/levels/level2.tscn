@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://ch3vn0eoammgf"]
+[gd_scene load_steps=23 format=3 uid="uid://ch3vn0eoammgf"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
 [ext_resource type="PackedScene" uid="uid://bfvqe0yn3278y" path="res://scenes/characters/Player.tscn" id="2_player"]
@@ -14,6 +14,11 @@
 [ext_resource type="Script" path="res://scripts/levels/Level2.cs" id="skrip_Level2"]
 [ext_resource type="PackedScene" path="res://scenes/characters/PocongPemandu.tscn" id="p_pocong"]
 [ext_resource type="Script" path="res://scripts/interactables/PintuLemari.cs" id="skrip_PintuLemari"]
+[ext_resource type="PackedScene" uid="uid://ci65epktaxo0e" path="res://assets/models/lemari_gudang.glb" id="6_1ms5r"]
+[ext_resource type="PackedScene" uid="uid://ca6dsdrjaa770" path="res://assets/models/lampu_minyak.glb" id="7_ismia"]
+[ext_resource type="PackedScene" uid="uid://bsis72fhpol6r" path="res://assets/models/lemari.glb" id="8_1n7mj"]
+[ext_resource type="PackedScene" uid="uid://uk8v4uh70y3g" path="res://assets/models/meja_kecil.glb" id="9_veht1"]
+[ext_resource type="PackedScene" uid="uid://ddvpglb3pyeyv" path="res://assets/models/sepeda_ontel.glb" id="10_pkib6"]
 
 [sub_resource type="BoxShape3D" id="Bentuk_dekat_lemari"]
 size = Vector3(3.4, 2, 6)
@@ -35,7 +40,6 @@ fog_depth_begin = 6.5
 fog_depth_end = 18.5
 
 [node name="Level2" type="Node3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.99008, 0.888343, 18.6628)
 script = ExtResource("skrip_Level2")
 
 [node name="Rumah" parent="." instance=ExtResource("1_rumah")]
@@ -67,16 +71,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 7.4)
 Kode = "L2-3"
 
 [node name="lemari_gudang" parent="Barang" instance=ExtResource("6_1ms5r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 1.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -10.7)
 
 [node name="lemari_gudang2" parent="Barang" instance=ExtResource("6_1ms5r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 1.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -10.7)
 
 [node name="PintuKerja" parent="Barang" instance=ExtResource("n_pintu")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.75, 0, 20)
 
 [node name="lemari_gudang3" parent="Barang" instance=ExtResource("6_1ms5r")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.78765, 0.00592208, 3.44449)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.78765, 0.00592208, -8.55551)
 
 [node name="lampu_minyak" parent="Barang" instance=ExtResource("7_ismia")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.9199, 0.58492, 7.20207)
@@ -91,7 +95,8 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 19.540
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.9207, 0.0466149, 7.29754)
 
 [node name="Sepeda_Ontel" parent="Barang" instance=ExtResource("10_pkib6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.47285, 0.0276712, 1.8971)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.47285, 0.0276712, -10.1029)
+
 [node name="SajenLevel1" parent="Barang" instance=ExtResource("4_sajen")]
 editor_description = "Sajen level 1 yang belum dimakan. Nama node dan letaknya harus sama dengan SajenLevel1 di level1.tscn."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 21.85)
