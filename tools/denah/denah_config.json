@@ -1,6 +1,7 @@
 {
   "keterangan": "Konfigurasi denah_rumah.txt. Satu karakter = satu sel. Baris pertama = sisi utara. Sudut barat laut lahan = (0, 0, 0) di Godot, +X ke timur, +Z ke selatan.",
   "ukuran_sel": 0.5,
+  "baris_asal": 24,
   "tinggi_dinding": 3.2,
   "tebal_atap": 0.15,
   "atap_terlihat": false,
@@ -19,13 +20,14 @@
   "luar": {
     ".": {"jenis": "tanah", "warna": [0.36, 0.46, 0.25]},
     ",": {"jenis": "jalan", "warna": [0.55, 0.55, 0.52]},
-    "*": {"jenis": "semak", "warna": [0.22, 0.40, 0.18], "tinggi": 1.0}
+    "*": {"jenis": "semak", "warna": [0.22, 0.40, 0.18], "tinggi": 1.0},
+    "~": {"jenis": "semak", "warna": [0.22, 0.40, 0.18], "tinggi": 0.6, "catatan": "semak rendah di pembuka: Ucil (0,85 m) terlihat saat berdiri dan tertutup saat merunduk"}
   },
   "area_luar_bawaan": "HalamanGudang",
   "area_luar": [
-    {"area": "HalamanBelakang", "kolom": [0, 8], "baris": [32, 51], "catatan": "pembuka dan tutorial di barat daya"},
-    {"area": "DapurRuangTengah", "kolom": [9, 34], "baris": [47, 51], "catatan": "halaman depan dan serambi"},
-    {"area": "RuangKerja", "kolom": [35, 47], "baris": [32, 51], "catatan": "sisi timur dan selatan ruang kerja"}
+    {"area": "HalamanBelakang", "kolom": [0, 8], "baris": [56, 75], "catatan": "pembuka dan tutorial di barat daya"},
+    {"area": "DapurRuangTengah", "kolom": [9, 34], "baris": [71, 75], "catatan": "halaman depan dan serambi"},
+    {"area": "RuangKerja", "kolom": [35, 47], "baris": [56, 75], "catatan": "sisi timur dan selatan ruang kerja"}
   ],
 
   "dinding": {"#": {"warna": [0.72, 0.68, 0.60]}},

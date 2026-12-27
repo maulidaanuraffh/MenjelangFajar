@@ -92,28 +92,32 @@ def buat_kunci():
 
 
 def buat_nakas():
-    """Meja samping ranjang 0,46 x 0,40 x 0,55 m dengan satu laci."""
+    """Meja samping ranjang 0,60 x 0,46 x 0,74 m, sedikit lebih rendah dari kasur.
+
+    Lacinya di bawah rak terbuka supaya isinya masih terlihat dari mata Ucil (0,72 m).
+    """
     kayu = bahan("Kayu_Jati", (0.30, 0.16, 0.07), kasar=0.55)
     tua = bahan("Kayu_Jati_Tua", (0.20, 0.10, 0.04), kasar=0.6)
     emas = bahan("Kuningan", (0.80, 0.58, 0.20), logam=1.0, kasar=0.3)
 
-    b = [balok((0.46, 0.40, 0.03), (0, 0, 0.535), kayu)]
-    b += [balok((0.04, 0.04, 0.52), (x, y, 0.26), kayu) for x in (-0.20, 0.20) for y in (-0.17, 0.17)]
-    b += [balok((0.02, 0.32, 0.20), (x, 0, LACI_Z), tua) for x in (-0.20, 0.20)]
-    b.append(balok((0.38, 0.02, 0.20), (0, -0.17, LACI_Z), tua))
-    b.append(balok((0.38, 0.34, 0.015), (0, 0, 0.3275), tua))             # alas rongga laci
-    b.append(balok((0.40, 0.34, 0.02), (0, 0, 0.14), kayu))               # rak bawah
+    b = [balok((0.60, 0.46, 0.035), (0, 0, 0.7225), kayu)]
+    b += [balok((0.05, 0.05, 0.705), (x, y, 0.3525), kayu) for x in (-0.26, 0.26) for y in (-0.19, 0.19)]
+    b += [balok((0.02, 0.36, 0.40), (x, 0, 0.51), tua) for x in (-0.26, 0.26)]
+    b.append(balok((0.50, 0.02, 0.40), (0, -0.19, 0.51), tua))
+    b.append(balok((0.50, 0.38, 0.02), (0, 0, 0.53), kayu))                # lantai rak terbuka
+    b.append(balok((0.50, 0.38, 0.015), (0, 0, 0.3175), tua))              # alas rongga laci
+    b.append(balok((0.52, 0.38, 0.02), (0, 0, 0.12), kayu))                # rak bawah
     nakas = gabung(b, "Nakas")
 
-    b = [balok((0.35, 0.02, 0.17), (0, 0.175, LACI_Z + 0.003), kayu)]     # muka laci
-    b.append(balok((0.35, 0.31, 0.012), (0, 0.01, LACI_Z - 0.074), tua))
-    b += [balok((0.012, 0.31, 0.10), (x, 0.01, LACI_Z - 0.03), tua) for x in (-0.169, 0.169)]
-    b.append(balok((0.35, 0.012, 0.10), (0, -0.139, LACI_Z - 0.03), tua))
-    b.append(batang(0.016, 0.02, (0, 0.195, LACI_Z + 0.003), emas))
+    b = [balok((0.46, 0.02, 0.18), (0, 0.20, LACI_Z), kayu)]               # muka laci
+    b.append(balok((0.46, 0.36, 0.012), (0, 0.01, LACI_Z - 0.074), tua))
+    b += [balok((0.012, 0.36, 0.10), (x, 0.01, LACI_Z - 0.03), tua) for x in (-0.224, 0.224)]
+    b.append(balok((0.46, 0.012, 0.10), (0, -0.164, LACI_Z - 0.03), tua))
+    b.append(batang(0.018, 0.02, (0, 0.22, LACI_Z), emas))
     # Lipatan kain mengangkat kunci, sehingga terlihat dari balik muka laci.
     for i, warna in enumerate(((0.62, 0.52, 0.38), (0.45, 0.10, 0.12), (0.62, 0.52, 0.38))):
         kain = bahan("Kain_Lipat_%d" % i, warna, kasar=0.95)
-        b.append(balok((0.29 - 0.01 * i, 0.25 - 0.01 * i, 0.025), (0, 0.01, LACI_Z - 0.0555 + 0.025 * i), kain))
+        b.append(balok((0.36 - 0.01 * i, 0.28 - 0.01 * i, 0.025), (0, 0.02, LACI_Z - 0.0555 + 0.025 * i), kain))
     return nakas, gabung(b, "Nakas_Laci", (0, 0, LACI_Z))
 
 

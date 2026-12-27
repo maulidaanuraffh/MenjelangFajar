@@ -10,10 +10,14 @@ public partial class PanelGeser : AnimatableBody3D, IBisaInteraksi
     [Export] public float JarakGeser = -0.72f;
     [Export] public float LamaGeser = 0.6f;
 
+    /// <summary>Sengaja dekat, sehingga Ucil harus berdiri di tempat kacang ditebar.</summary>
+    [Export] public float JarakJangkau = 0.75f;
+
     private bool _dibuka;
 
     public string Petunjuk => _dibuka ? "" : "Geser panel";
     public bool PerluMerunduk => true;
+    public float Jangkauan => JarakJangkau;
 
     public void Interaksi(Node3D pemain)
     {

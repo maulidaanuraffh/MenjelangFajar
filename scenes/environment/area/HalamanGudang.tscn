@@ -12,22 +12,28 @@
 [node name="Perabot" type="Node3D" parent="."]
 
 [node name="BangkuMangDirman" parent="Perabot" instance=ExtResource("3_bangku")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.25, 0, 4.25)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.25, 0, -7.75)
 
 [node name="RadioBaterai" parent="Perabot" instance=ExtResource("4_radio")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 0.42, 4.24)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 0.42, -7.76)
 
 [node name="Pintu" type="Node3D" parent="."]
 
 [node name="Lampu" type="Node3D" parent="."]
 
+[node name="LampuGudang" type="OmniLight3D" parent="Lampu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.45, -4.75)
+light_color = Color(1, 0.68, 0.34, 1)
+light_energy = 0.75
+omni_range = 4.5
+
 [node name="Pohon" type="Node3D" parent="."]
 
 [node name="Pohon1" parent="Pohon" instance=ExtResource("2_pohon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 0, 2.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 0, -9.75)
 
 [node name="Pohon2" parent="Pohon" instance=ExtResource("2_pohon")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, 5.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.75, 0, -6.75)
 
 [node name="Pohon3" parent="Pohon" instance=ExtResource("2_pohon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 9.5)
@@ -40,3 +46,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 12.25)
 
 [node name="Pohon6" parent="Pohon" instance=ExtResource("2_pohon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.25, 0, 11.75)
+
+[node name="Pohon7" parent="Pohon" instance=ExtResource("2_pohon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, -3.5)
+
+[node name="Pohon8" parent="Pohon" instance=ExtResource("2_pohon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 0, -2.5)
+
+[node name="Pohon9" parent="Pohon" instance=ExtResource("2_pohon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0.5)
+
+[node name="Pohon10" parent="Pohon" instance=ExtResource("2_pohon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.25, 0, 1.75)
+
+[node name="Pohon11" parent="Pohon" instance=ExtResource("2_pohon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 4.75)
+
+[node name="Pohon12" parent="Pohon" instance=ExtResource("2_pohon")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 0, 5.25)

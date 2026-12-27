@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bahl403uwikgr"
-path="res://.godot/imported/loungeChairRelax.glb-81f1dcaedfec15b4826cbcc841c27444.scn"
+uid="uid://csm4moa2f6ijd"
+path="res://.godot/imported/loungeSofa.glb-3f428b6d0b5a94cc57c53516940ed213.scn"
 
 [deps]
 
-source_file="res://assets/eksternal/loungeChairRelax.glb"
-dest_files=["res://.godot/imported/loungeChairRelax.glb-81f1dcaedfec15b4826cbcc841c27444.scn"]
+source_file="res://assets/eksternal/loungeSofa.glb"
+dest_files=["res://.godot/imported/loungeSofa.glb-3f428b6d0b5a94cc57c53516940ed213.scn"]
 
 [params]
 

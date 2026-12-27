@@ -16,6 +16,9 @@ public interface IBisaInteraksi
 
     bool PerluMerunduk => false;
 
+    /// <summary>Jarak terjauh dari mata Ucil (meter), jika lebih dekat daripada jangkauan biasa.</summary>
+    float Jangkauan => float.MaxValue;
+
     void Interaksi(Node3D pemain);
 
     static bool SedangMerunduk(Node3D pemain) => pemain is PlayerController { SedangMerunduk: true };

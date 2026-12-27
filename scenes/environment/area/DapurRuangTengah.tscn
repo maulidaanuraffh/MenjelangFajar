@@ -25,7 +25,7 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 8.4, 0
 transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, 8.55, 0.75, 16.25)
 
 [node name="ButirKacangDapur" parent="Perabot" instance=ExtResource("6_kacang")]
-transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 0.25, 8.65, 0.01, 16.85)
+transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 0.25, 8.2, 0.01, 17.05)
 
 [node name="MejaRuangTengah" parent="Perabot" instance=ExtResource("3_meja")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 14.65, 0, 20.5)
@@ -37,7 +37,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.35,
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 10.35, 0.75, 22.1)
 
 [node name="KursiBagas" parent="Perabot" instance=ExtResource("8_kursi")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.85, 0, 18.2)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.38, 0, 18.0)
 
 [node name="Pintu" type="Node3D" parent="."]
 
