@@ -9,7 +9,7 @@ namespace MenjelangFajar;
 /// </summary>
 public partial class Pembuka : Node3D
 {
-    private enum Tahap { Cerita, Temui, Bicara, Merunduk, Mengintip, Masuk }
+    private enum Tahap { Cerita, Temui, Bicara, Merunduk, Mengintip, Masuk, Selesai }
 
     /// <summary>Satu baris per tekanan E.</summary>
     private static readonly string[] Percakapan =
@@ -24,9 +24,10 @@ public partial class Pembuka : Node3D
     private const string PesanMerunduk = "Dekati semak, lalu tahan Ctrl untuk merunduk.";
     private const string PesanIntip = "Pocong: “Yang di bangku itu masih melek, Cil. Masuk lewat dapur.”";
     private const string PesanListrik = "Pocong: “Listriknya kupadamkan dulu.”";
-    private const string PesanMasuk = "Pocong: “Merunduk kalau dekat orang tidur, Cil. Kalau bingung, cari aku di jendela dapur.”";
+    private const string PesanMasuk = "Pocong: “Ayo buka pintu dan masuk ke dapur, Cil. Kalau bingung, cari aku di jendela dapur.”";
     private const string PesanBatas = "Pocong: “Jangan ke sana, Cil. Nanti ketahuan.”";
     private const double Selamanya = 86400; // pesan tetap tampil sampai diganti
+    private const float LamaTahanMerunduk = 0.75f; // jeda setelah merunduk supaya animasi jongkok selesai dulu
 
     private Hud _hud;
     private PlayerController _pemain;
@@ -37,6 +38,7 @@ public partial class Pembuka : Node3D
     private Node3D _listrik;
     private Tahap _tahap = Tahap.Cerita;
     private int _baris;
+    private float _waktuMerunduk;
 
     public override void _Ready()
     {
@@ -48,14 +50,16 @@ public partial class Pembuka : Node3D
         _kamera = GetNode<Camera3D>("KameraPeristiwa");
         _listrik = GetNode<Node3D>("Listrik");
 
-        // Pintu dapur belum bisa dipakai sebelum listrik padam.
+        // Pintu dapur belum bisa dipakai sebelum listrik padam; saat dibuka Ucil jalan masuk sendiri ke dalam dapur.
         _pintu.CollisionLayer = 0;
         _pintu.Terkunci = false;
-        _pintu.NaikLevel = true;
+        _pintu.NaikLevel = false;
+        _pintu.ArahBukaPaksa = -1.0f;
 
         GetNode<AnimasiPenjaga>("Penjaga/MangDirman/Model").DudukTerjaga();
         _pocong.Disapa += SaatPocongDisapa;
         GetNode<Area3D>("Pemicu/BatasTutorial").BodyEntered += _ => PesanSebentar(PesanBatas);
+        GetNode<Area3D>("Pemicu/MasukDapur").BodyEntered += SaatMasukDapur;
 
         var cerita = GetNode<LayarCerita>("LayarCerita");
         cerita.HalamanBerganti += GantiKameraCerita;
@@ -139,14 +143,25 @@ public partial class Pembuka : Node3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (_tahap == Tahap.Merunduk && _pemain.SedangMerunduk && _balikSemak.OverlapsBody(_pemain))
-            Mengintip();
+        if (_tahap != Tahap.Merunduk)
+            return;
+        if (_pemain.SedangMerunduk && _balikSemak.OverlapsBody(_pemain))
+        {
+            _waktuMerunduk += (float)delta;
+            if (_waktuMerunduk >= LamaTahanMerunduk)
+                Mengintip();
+        }
+        else
+        {
+            _waktuMerunduk = 0f;
+        }
     }
 
     /// <summary>Kamera naik dari mata Ucil ke atas semak, lalu menyorot Mang Dirman dan rumah yang padam.</summary>
     private void Mengintip()
     {
         _tahap = Tahap.Mengintip;
+        _waktuMerunduk = 0f;
         KunciPemain(true);
         _hud.AturTujuan("");
         _hud.Pesan("", 0);
@@ -155,8 +170,9 @@ public partial class Pembuka : Node3D
         _kamera.MakeCurrent();
 
         Tween adegan = CreateTween();
-        GerakkanKamera(adegan, "Pemicu/LihatSemak", 55, 1.2f);
-        adegan.TweenInterval(0.4f);
+        adegan.TweenInterval(0.15f);
+        GerakkanKamera(adegan, "Pemicu/LihatSemak", 55, 1.4f);
+        adegan.TweenInterval(0.45f);
         adegan.TweenCallback(Callable.From(() =>
         {
             LompatkanKamera("Pemicu/LihatPenjaga", 42);
@@ -177,7 +193,12 @@ public partial class Pembuka : Node3D
             adegan.TweenInterval(jeda);
         }
         adegan.TweenCallback(Callable.From(() => _listrik.Visible = false));
-        adegan.TweenInterval(1.4f);
+        adegan.TweenInterval(1.25f);
+        // Kembalikan kamera secara halus ke posisi mata pemain sebelum melepas kontrol.
+        adegan.TweenProperty(_kamera, "global_transform", KameraPemain.GlobalTransform, 1.85f)
+            .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.InOut);
+        adegan.Parallel().TweenProperty(_kamera, "fov", KameraPemain.Fov, 1.85f)
+            .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.InOut);
         adegan.TweenCallback(Callable.From(BolehMasuk));
     }
 
@@ -186,9 +207,9 @@ public partial class Pembuka : Node3D
     {
         Transform3D tujuan = GetNode<Node3D>(penanda).GlobalTransform;
         adegan.TweenProperty(_kamera, "global_transform", tujuan, lama)
-            .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+            .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.InOut);
         adegan.Parallel().TweenProperty(_kamera, "fov", fov, lama)
-            .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.InOut);
+            .SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.InOut);
     }
 
     private void LompatkanKamera(string penanda, float fov)
@@ -211,5 +232,22 @@ public partial class Pembuka : Node3D
     {
         if (_tahap is Tahap.Temui or Tahap.Merunduk or Tahap.Masuk)
             _hud.Pesan(teks, 3);
+    }
+
+    private void SaatMasukDapur(Node3D badan)
+    {
+        if (_tahap != Tahap.Masuk || badan != _pemain)
+            return;
+        _tahap = Tahap.Selesai;
+        _hud.AturTujuan("");
+        _hud.Pesan("", 0);
+        // Biarkan Ucil melangkah masuk 0,5 detik agar transisi fade ke Level 1 terasa alami.
+        Tween jeda = CreateTween();
+        jeda.TweenInterval(0.5f);
+        jeda.TweenCallback(Callable.From(() =>
+        {
+            KunciPemain(true);
+            GameManager.Instance.LevelBerikutnya();
+        }));
     }
 }

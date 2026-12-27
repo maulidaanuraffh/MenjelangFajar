@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dua6caschw28u"]
+[gd_scene load_steps=19 format=3 uid="uid://dua6caschw28u"]
 
 [ext_resource type="Script" path="res://scripts/levels/Pembuka.cs" id="1_skrip"]
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="2_rumah"]
@@ -50,6 +50,9 @@ size = Vector3(5, 5, 0.3)
 
 [sub_resource type="BoxShape3D" id="Bentuk_pagar_timur"]
 size = Vector3(0.3, 5, 3)
+
+[sub_resource type="BoxShape3D" id="Bentuk_masuk_dapur"]
+size = Vector3(1.6, 2.4, 2.2)
 
 [node name="Pembuka" type="Node3D"]
 editor_description = "Pembuka di halaman belakang, tanpa batas waktu. Alur dan percakapannya di Pembuka.cs, latar ceritanya di LayarCerita.tscn."
@@ -150,6 +153,14 @@ transform = Transform3D(0.535052, -0.047506, -0.843482, 0, 0.998418, -0.0562322,
 
 [node name="PocongDekatDapur" type="Marker3D" parent="Pemicu"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.9, 0, 16.7)
+
+[node name="MasukDapur" type="Area3D" parent="Pemicu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.95, 1.2, 18)
+collision_layer = 0
+collision_mask = 2
+
+[node name="Bentuk" type="CollisionShape3D" parent="Pemicu/MasukDapur"]
+shape = SubResource("Bentuk_masuk_dapur")
 
 [node name="Pagar" type="StaticBody3D" parent="."]
 editor_description = "Dinding tak terlihat supaya Ucil tidak meninggalkan area tutorial."
