@@ -88,9 +88,34 @@ public partial class PatrolAI : CharacterBody3D
     private Vector3 _rotasiAwalTidur;
     private readonly Stack<Vector3> _jejakBalik = new();
     private readonly Queue<Vector3> _jejakPemain = new();
+    private readonly Queue<Vector3> _jalurInvestigasi = new();
+    private readonly Queue<Vector3> _jalurPulang = new();
     private Vector3 _titikTerakhirRekamPemain;
     private Vector3 _posisiCekMacet;
     private float _waktuMacet;
+    private float _waktuHitungUlangJalur;
+
+    /// <summary>Graf simpul pintu & koridor rumah agar penjaga selalu memutar lewat pintu terbuka, bukan menabrak tembok.</summary>
+    private static readonly Vector3[] SimpulRumah =
+    {
+        new(7.6f, 0.05f, 19.5f),   // 0: Dapur tengah
+        new(8.9f, 0.05f, 19.5f),   // 1: Dapur sisi bukaan ruang tengah
+        new(11.3f, 0.05f, 19.5f),  // 2: Ruang Tengah sisi bukaan dapur (aman dari sofa)
+        new(12.5f, 0.05f, 17.2f),  // 3: Ruang Tengah depan pintu lorong
+        new(12.5f, 0.05f, 14.5f),  // 4: Lorong depan pintu ruang tengah & kamar Juragan
+        new(13.0f, 0.05f, 12.2f),  // 5: Dalam Kamar Juragan dekat pintu
+        new(16.5f, 0.05f, 14.5f),  // 6: Simpang L lorong
+        new(21.0f, 0.05f, 14.5f),  // 7: Lorong depan Kamar Bagas
+        new(21.0f, 0.05f, 12.2f),  // 8: Dalam Kamar Bagas dekat pintu
+        new(16.5f, 0.05f, 20.0f),  // 9: Lorong depan pintu Ruang Kerja
+        new(18.7f, 0.05f, 20.0f),  // 10: Dalam Ruang Kerja dekat pintu
+    };
+
+    private static readonly (int a, int b)[] SisiRumah =
+    {
+        (0, 1), (1, 2), (2, 3), (3, 4), (4, 5),
+        (4, 6), (6, 7), (7, 8), (6, 9), (9, 10),
+    };
 
     private SpotLight3D _senter;
     private CollisionShape3D _tabrak;
@@ -169,6 +194,8 @@ public partial class PatrolAI : CharacterBody3D
             return;
 
         _targetInvestigasi = lokasi;
+        _jalurInvestigasi.Clear();
+        _jalurInvestigasi.Enqueue(lokasi);
         _durasiInvestigasi = durasiCek;
         _setelahInvestigasi = setelahSelesai;
         _sedangCekRadio = true;
@@ -221,37 +248,48 @@ public partial class PatrolAI : CharacterBody3D
             return;
         }
 
-        // Jika Ucil hilang dari pandangan saat Suspicious, batalkan hitungan & kembali ke rute.
+        // Jika Ucil hilang dari pandangan saat Suspicious, lanjut kembali ke rute / investigasi.
         if (Status == StatusAI.Suspicious)
         {
-            Kecurigaan = 0.0f;
-            if (_jejakBalik.Count > 0)
-                Status = StatusAI.Return;
+            if (_sedangCekRadio)
+                Status = StatusAI.Investigate;
             else
-                Status = _sedangCekRadio
-                    ? StatusAI.Investigate
-                    : (RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle);
-        }
-        else if (Kecurigaan > 0.0f)
-        {
-            Kecurigaan = Mathf.Max(Kecurigaan - dt * 1.5f, 0.0f);
+                MulaiKembali();
         }
 
-        // 2. Cek suara langkah lari Ucil (berjalan & merunduk senyap).
-        if (Status != StatusAI.Return && pemain != null && pemain.SedangBerlari
+        // 2. Cek suara langkah Ucil (bisa terdengar lintas ruangan jika ada jalur pintu terbuka):
+        // lari naik cepat, jalan berdiri naik lambat, jongkok/diam senyap.
+        bool terdengar = pemain != null && pemain.SedangBergerak && !pemain.SedangMerunduk
             && JarakDatar(GlobalPosition, pemain.GlobalPosition) <= JarakDengarLari
-            && DalamZona(pemain.GlobalPosition))
+            && DalamZona(pemain.GlobalPosition);
+
+        if (terdengar)
         {
-            if (!_sedangCekRadio)
+            float faktor = pemain.SedangBerlari ? 1.0f : PengaliCurigaJalanTidur;
+            Kecurigaan = Mathf.Min(Kecurigaan + (dt * faktor) / Mathf.Max(WaktuDeteksi, 0.1f), 1.0f);
+
+            if (Kecurigaan >= 1.0f)
+            {
+                MulaiKejar(pemain);
+                return;
+            }
+
+            // Lari langsung memicu investigasi ke sumber suara; jalan berdiri memicu investigasi saat kecurigaan >= 45%.
+            if (!_sedangCekRadio && (pemain.SedangBerlari || Kecurigaan >= 0.45f))
             {
                 if (_jejakBalik.Count == 0)
-                    _jejakBalik.Push(GlobalPosition);
+                    _jejakBalik.Push(ModeTidur ? PosisiBerdiriTidur : GlobalPosition);
                 _targetInvestigasi = pemain.GlobalPosition;
+                IsiJalur(_jalurInvestigasi, GlobalPosition, _targetInvestigasi);
                 _durasiInvestigasi = 2.5f;
                 _setelahInvestigasi = null;
                 _sisaJeda = 0;
                 Status = StatusAI.Investigate;
             }
+        }
+        else if (Kecurigaan > 0.0f)
+        {
+            Kecurigaan = Mathf.Max(Kecurigaan - dt * 0.8f, 0.0f);
         }
 
         // 3. Jalankan state aktif.
@@ -277,8 +315,8 @@ public partial class PatrolAI : CharacterBody3D
         if (pemain == null)
             return;
 
-        // Di Level 1, kecurigaan Bagas naik cepat saat Ucil berlari, naik lambat saat berjalan berdiri,
-        // dan benar-benar senyap saat Ucil merunduk (Ctrl) atau diam.
+        // Di Level 1, kecurigaan Bagas naik cepat saat Ucil berlari, naik lambat saat berjalan berdiri
+        // dalam radius dengar (meski di balik dinding dapur), dan senyap saat merunduk (Ctrl) atau diam.
         bool dalamJarak = JarakDatar(GlobalPosition, pemain.GlobalPosition) <= JarakDengarLari;
         if (dalamJarak && pemain.SedangBergerak && !pemain.SedangMerunduk)
         {
@@ -342,8 +380,11 @@ public partial class PatrolAI : CharacterBody3D
             _jejakBalik.Clear();
             _jejakBalik.Push(PosisiBerdiriTidur);
 
+            // Jika Ucil ada di ruangan lain (misal Dapur), susun rute memutar lewat pintu terbuka
+            IsiJalur(_jejakPemain, GlobalPosition, _posisiTerakhirPemain);
             _waktuHilangPandang = 0.0f;
             _waktuMacet = 0.0f;
+            _waktuHitungUlangJalur = 0.0f;
             _posisiCekMacet = GlobalPosition;
             Status = StatusAI.Chase;
         }
@@ -398,11 +439,11 @@ public partial class PatrolAI : CharacterBody3D
             _jejakBalik.Push(ModeTidur ? PosisiBerdiriTidur : GlobalPosition);
 
         _posisiTerakhirPemain = pemain.GlobalPosition;
-        _jejakPemain.Clear();
-        _jejakPemain.Enqueue(pemain.GlobalPosition);
+        IsiJalur(_jejakPemain, GlobalPosition, pemain.GlobalPosition);
         _titikTerakhirRekamPemain = pemain.GlobalPosition;
         _waktuHilangPandang = 0.0f;
         _waktuMacet = 0.0f;
+        _waktuHitungUlangJalur = 0.0f;
         _posisiCekMacet = GlobalPosition;
     }
 
@@ -411,7 +452,7 @@ public partial class PatrolAI : CharacterBody3D
         if (pemain == null)
             return;
 
-        if (JarakDatar(GlobalPosition, pemain.GlobalPosition) <= JarakTangkap)
+        if (JarakDatar(GlobalPosition, pemain.GlobalPosition) <= JarakTangkap && !TerhalangTembok(pemain))
         {
             TangkapPemain();
             return;
@@ -425,6 +466,7 @@ public partial class PatrolAI : CharacterBody3D
         bool terlihatLangsung = dalamZona && BisaMelihat(pemain);
         bool cukupDekat = dalamZona && JarakDatar(GlobalPosition, pemain.GlobalPosition) <= 4.5f;
 
+        _waktuHitungUlangJalur += dt;
         if (terlihatLangsung)
         {
             _waktuHilangPandang = 0.0f;
@@ -440,12 +482,17 @@ public partial class PatrolAI : CharacterBody3D
             else
                 _waktuHilangPandang += dt * 0.35f;
 
-            if (JarakDatar(pemain.GlobalPosition, _titikTerakhirRekamPemain) >= 0.45f)
+            _posisiTerakhirPemain = pemain.GlobalPosition;
+            if (_waktuHitungUlangJalur >= 0.35f && JarakDatar(pemain.GlobalPosition, _titikTerakhirRekamPemain) >= 0.45f)
             {
-                _jejakPemain.Enqueue(pemain.GlobalPosition);
+                _waktuHitungUlangJalur = 0.0f;
+                // Jika terhalang tembok, hitung ulang rute lewat pintu terbuka supaya tidak menabrak tembok
+                if (TerhalangTembok(GlobalPosition, pemain.GlobalPosition))
+                    IsiJalur(_jejakPemain, GlobalPosition, pemain.GlobalPosition);
+                else
+                    _jejakPemain.Enqueue(pemain.GlobalPosition);
                 _titikTerakhirRekamPemain = pemain.GlobalPosition;
             }
-            _posisiTerakhirPemain = pemain.GlobalPosition;
         }
         else
         {
@@ -456,9 +503,7 @@ public partial class PatrolAI : CharacterBody3D
         {
             Kecurigaan = 0.0f;
             _jejakPemain.Clear();
-            _waktuMacet = 0.0f;
-            _posisiCekMacet = GlobalPosition;
-            Status = StatusAI.Return;
+            MulaiKembali();
             return;
         }
 
@@ -472,9 +517,30 @@ public partial class PatrolAI : CharacterBody3D
             _waktuHilangPandang += dt * 1.5f;
     }
 
+    private void MulaiKembali()
+    {
+        _waktuMacet = 0.0f;
+        _posisiCekMacet = GlobalPosition;
+        _jejakBalik.Clear();
+
+        Vector3 tujuanPulang;
+        if (ModeTidur)
+            tujuanPulang = PosisiBerdiriTidur;
+        else if (RutePatroli != null && RutePatroli.Length > 0)
+            tujuanPulang = RutePatroli[_indeksTitik];
+        else
+        {
+            Status = StatusAI.Idle;
+            return;
+        }
+
+        IsiJalur(_jalurPulang, GlobalPosition, tujuanPulang);
+        Status = StatusAI.Return;
+    }
+
     private void ProsesKembali(float dt)
     {
-        if (_jejakBalik.Count == 0)
+        if (_jalurPulang.Count == 0)
         {
             if (ModeTidur)
             {
@@ -494,7 +560,7 @@ public partial class PatrolAI : CharacterBody3D
         }
 
         // Saat tinggal titik terakhir menuju depan sofa, jika masih di sisi samping sofa, memutar lewat depan sofa dulu agar tidak menabrak pegangan samping sofa
-        if (ModeTidur && _jejakBalik.Count == 1)
+        if (ModeTidur && _jalurPulang.Count == 1)
         {
             Vector3 depanSofa = (PosisiBerdiriTidur - _posisiAwalTidur);
             depanSofa.Y = 0;
@@ -506,44 +572,52 @@ public partial class PatrolAI : CharacterBody3D
                 float maju = rel.X * nDepan.X + rel.Z * nDepan.Z;
                 float samping = rel.X * nSamping.X + rel.Z * nSamping.Z;
 
-                // Jika posisi masih di belakang garis depan sofa & di samping pegangan sofa, tambah titik belok di depan ruang tengah
                 if (maju < -0.08f && Mathf.Abs(samping) > 0.35f)
                 {
                     Vector3 titikPutar = PosisiBerdiriTidur + nDepan * 0.35f + nSamping * samping;
-                    _jejakBalik.Push(titikPutar);
+                    SisipkanDiDepan(_jalurPulang, titikPutar);
                 }
             }
         }
 
-        Vector3 titikPulang = _jejakBalik.Peek();
-        float batasSampai = (ModeTidur && _jejakBalik.Count == 1) ? 0.10f : JarakSampai;
+        Vector3 titikPulang = _jalurPulang.Peek();
+        float batasSampai = (ModeTidur && _jalurPulang.Count == 1) ? 0.10f : JarakSampai;
         if (BergerakMenuju(titikPulang, dt, KecepatanJalan, batasSampai))
         {
-            _jejakBalik.Pop();
+            _jalurPulang.Dequeue();
             _waktuMacet = 0.0f;
             _posisiCekMacet = GlobalPosition;
             return;
         }
 
-        // Anti-macet: jangan pernah pop titik akhir depan sofa (supaya tidak teleport); buat titik belok memutari perabot
+        // Anti-macet: jika tersangkut perabot, hitung ulang jalur lewat pintu atau buat titik belok
         if (Tertahan(dt))
         {
-            if (ModeTidur && _jejakBalik.Count == 1)
+            if (ModeTidur && _jalurPulang.Count == 1)
             {
                 Vector3 depanSofa = (PosisiBerdiriTidur - _posisiAwalTidur).Normalized();
                 Vector3 titikBelok = new Vector3(
                     Mathf.Max(GlobalPosition.X, PosisiBerdiriTidur.X) + depanSofa.X * 0.35f,
                     GlobalPosition.Y,
                     GlobalPosition.Z + depanSofa.Z * 0.35f);
-                _jejakBalik.Push(titikBelok);
+                SisipkanDiDepan(_jalurPulang, titikBelok);
             }
             else
             {
-                _jejakBalik.Pop();
+                _jalurPulang.Dequeue();
             }
             _waktuMacet = 0.0f;
             _posisiCekMacet = GlobalPosition;
         }
+    }
+
+    private static void SisipkanDiDepan(Queue<Vector3> antrean, Vector3 titikBaru)
+    {
+        var lama = antrean.ToArray();
+        antrean.Clear();
+        antrean.Enqueue(titikBaru);
+        foreach (Vector3 t in lama)
+            antrean.Enqueue(t);
     }
 
     /// <summary>Benar jika penjaga tidak maju selama 1,2 detik karena tertahan dinding atau perabot.</summary>
@@ -608,17 +682,26 @@ public partial class PatrolAI : CharacterBody3D
                 _setelahInvestigasi = null;
                 _sedangCekRadio = false;
                 selesai?.Invoke();
-                if (_jejakBalik.Count > 0)
-                    Status = StatusAI.Return; // kembali dulu ke titik rute tempat suara terdengar
-                else
-                    Status = RutePatroli.Length > 0 ? StatusAI.Patrol : StatusAI.Idle;
+                MulaiKembali();
             }
             return;
         }
 
-        // Suara bisa berasal dari balik dinding, jadi penjaga yang tertahan cukup berhenti di situ.
-        if (BergerakMenuju(_targetInvestigasi, dt) || Tertahan(dt))
+        // Ikuti jalur investigasi melewati pintu terbuka; berhenti jika sudah sampai atau tertahan.
+        Vector3 sasaranInv = _jalurInvestigasi.Count > 0 ? _jalurInvestigasi.Peek() : _targetInvestigasi;
+        if (BergerakMenuju(sasaranInv, dt))
         {
+            if (_jalurInvestigasi.Count > 0)
+                _jalurInvestigasi.Dequeue();
+            if (_jalurInvestigasi.Count == 0)
+            {
+                _waktuMacet = 0.0f;
+                _sisaJeda = _durasiInvestigasi;
+            }
+        }
+        else if (Tertahan(dt))
+        {
+            _jalurInvestigasi.Clear();
             _waktuMacet = 0.0f;
             _sisaJeda = _durasiInvestigasi;
         }
@@ -676,6 +759,111 @@ public partial class PatrolAI : CharacterBody3D
 
         float targetY = Mathf.Atan2(-arah.X, -arah.Z);
         Rotation = new Vector3(0, Mathf.LerpAngle(Rotation.Y, targetY, Mathf.Clamp(dt * KecepatanPutar, 0, 1)), 0);
+    }
+
+    private bool TerhalangTembok(PlayerController pemain) =>
+        TerhalangTembok(GlobalPosition, pemain.GlobalPosition, pemain.GetRid());
+
+    /// <summary>
+    /// Benar jika ada tembok (3,2 m) atau pintu tertutup (2,1 m) di antara dua titik.
+    /// Dicek di ketinggian 1,35 m agar semak (<= 1 m) dan perabot rendah (<= 0,9 m) tidak dianggap tembok.
+    /// </summary>
+    private bool TerhalangTembok(Vector3 posisiA, Vector3 posisiB, Rid? kecualikanTambahan = null)
+    {
+        Vector3 dari = new(posisiA.X, 1.35f, posisiA.Z);
+        Vector3 ke = new(posisiB.X, 1.35f, posisiB.Z);
+        if (dari.DistanceSquaredTo(ke) < 0.001f)
+            return false;
+        var ruang = GetWorld3D().DirectSpaceState;
+        var kueri = PhysicsRayQueryParameters3D.Create(dari, ke, 1);
+        var eksklusi = new Godot.Collections.Array<Rid> { GetRid() };
+        if (kecualikanTambahan.HasValue)
+            eksklusi.Add(kecualikanTambahan.Value);
+        kueri.Exclude = eksklusi;
+        return ruang.IntersectRay(kueri).Count > 0;
+    }
+
+    /// <summary>Mengisi antrean titik jalan terpendek melewati pintu terbuka (Dijkstra atas graf rumah) jika terhalang tembok.</summary>
+    private void IsiJalur(Queue<Vector3> antrean, Vector3 asal, Vector3 tujuan)
+    {
+        antrean.Clear();
+        if (!TerhalangTembok(asal, tujuan))
+        {
+            antrean.Enqueue(tujuan);
+            return;
+        }
+
+        int n = SimpulRumah.Length;
+        float[] jarak = new float[n];
+        int[] induk = new int[n];
+        bool[] selesai = new bool[n];
+        for (int i = 0; i < n; i++)
+        {
+            jarak[i] = float.MaxValue;
+            induk[i] = -1;
+            if (!TerhalangTembok(asal, SimpulRumah[i]))
+                jarak[i] = JarakDatar(asal, SimpulRumah[i]);
+        }
+
+        for (int langkah = 0; langkah < n; langkah++)
+        {
+            int u = -1;
+            float terbaik = float.MaxValue;
+            for (int i = 0; i < n; i++)
+            {
+                if (!selesai[i] && jarak[i] < terbaik)
+                {
+                    terbaik = jarak[i];
+                    u = i;
+                }
+            }
+            if (u < 0)
+                break;
+            selesai[u] = true;
+
+            foreach (var (a, b) in SisiRumah)
+            {
+                int v = a == u ? b : (b == u ? a : -1);
+                if (v < 0 || selesai[v])
+                    continue;
+                if (TerhalangTembok(SimpulRumah[u], SimpulRumah[v]))
+                    continue;
+                float baru = jarak[u] + JarakDatar(SimpulRumah[u], SimpulRumah[v]);
+                if (baru < jarak[v])
+                {
+                    jarak[v] = baru;
+                    induk[v] = u;
+                }
+            }
+        }
+
+        int simpulAkhir = -1;
+        float totalTerbaik = float.MaxValue;
+        for (int i = 0; i < n; i++)
+        {
+            if (jarak[i] < float.MaxValue && !TerhalangTembok(SimpulRumah[i], tujuan))
+            {
+                float total = jarak[i] + JarakDatar(SimpulRumah[i], tujuan);
+                if (total < totalTerbaik)
+                {
+                    totalTerbaik = total;
+                    simpulAkhir = i;
+                }
+            }
+        }
+
+        if (simpulAkhir < 0)
+        {
+            antrean.Enqueue(tujuan);
+            return;
+        }
+
+        var urutan = new Stack<Vector3>();
+        for (int cur = simpulAkhir; cur >= 0; cur = induk[cur])
+            urutan.Push(SimpulRumah[cur]);
+        while (urutan.Count > 0)
+            antrean.Enqueue(urutan.Pop());
+        antrean.Enqueue(tujuan);
     }
 
     private bool BisaMelihat(PlayerController pemain)
