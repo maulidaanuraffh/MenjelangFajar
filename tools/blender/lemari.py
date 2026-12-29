@@ -1,6 +1,6 @@
 """
 B-01 · Lemari (Menjelang Fajar - Propleyer 2A)
-Pembuat : Callista Rahma Putri (251511004)
+Pembuat: Callista Rahma Putri (251511004)
 Target  : Blender 3.6+
 
 Cara pakai:
@@ -138,6 +138,7 @@ def ekspor(nama_berkas):
             obj.select_set(True)
 
     bpy.ops.export_scene.gltf(
+        export_copyright='Pembuat: Callista Rahma Putri (251511004)',
         filepath=jalur,
         export_format="GLB",
         export_apply=True,

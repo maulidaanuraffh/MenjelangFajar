@@ -1,0 +1,38 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://dgcg3y0e5fbc5"
+path.s3tc="res://.godot/imported/jemuran_baju_rafia_Jepit_Merah_Albedo.png-5964c26eab31431f3e3bd41dc48155fe.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "a23db305007c1fb5b465063be6f5fefd"
+}
+
+[deps]
+
+source_file="res://assets/models/jemuran_baju_rafia_Jepit_Merah_Albedo.png"
+dest_files=["res://.godot/imported/jemuran_baju_rafia_Jepit_Merah_Albedo.png-5964c26eab31431f3e3bd41dc48155fe.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

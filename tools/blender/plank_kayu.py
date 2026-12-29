@@ -1,6 +1,6 @@
 """
 Plank Kayu · Menjelang Fajar
-Pembuat: Callista Rahma Putri
+Pembuat: Callista Rahma Putri (251511004)
 Blender 3.6+ | Panjang mengikuti X, origin di tengah bawah.
 Jalankan melalui Scripting atau:
   blender --background --python tools/blender/plank_kayu.py
@@ -275,7 +275,8 @@ def ekspor(nama_berkas):
     bpy.ops.object.select_all(action="DESELECT")
     for obj in KOLEKSI.all_objects:
         obj.select_set(True)
-    hasil = bpy.ops.export_scene.gltf(filepath=jalur, export_format="GLB",
+    hasil = bpy.ops.export_scene.gltf(
+        export_copyright='Pembuat: Callista Rahma Putri (251511004)',filepath=jalur, export_format="GLB",
         export_apply=True, export_yup=True, export_materials="EXPORT",
         export_image_format="AUTO", use_selection=True)
     if "FINISHED" not in hasil or not os.path.exists(jalur) or os.path.getsize(jalur) == 0:

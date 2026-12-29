@@ -1,6 +1,6 @@
 """
 Tempat Perkakas · Menjelang Fajar
-Pembuat: Callista Rahma Putri
+Pembuat: Callista Rahma Putri (251511004)
 Blender 3.6+ | Tutup terbuka pada pose awal, pivot di engsel belakang.
 Jalankan: blender --background --python tools/blender/tempat_perkakas.py
 Output: assets/models/tempat_perkakas.glb
@@ -314,7 +314,8 @@ def ekspor():
     bpy.ops.object.select_all(action="DESELECT")
     for obj in KOLEKSI.all_objects:
         obj.select_set(True)
-    hasil = bpy.ops.export_scene.gltf(filepath=jalur,export_format="GLB",export_apply=True,
+    hasil = bpy.ops.export_scene.gltf(
+        export_copyright='Pembuat: Callista Rahma Putri (251511004)',filepath=jalur,export_format="GLB",export_apply=True,
         export_yup=True,export_materials="EXPORT",use_selection=True)
     if "FINISHED" not in hasil or not os.path.exists(jalur) or os.path.getsize(jalur)==0:
         raise RuntimeError("Ekspor gagal: "+jalur)

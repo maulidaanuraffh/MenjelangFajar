@@ -1,6 +1,6 @@
 """
 B-03 Radio Baterai (Menjelang Fajar - Propleyer 2A)
-Pembuat : Callista Rahma Putri (251511004)
+Pembuat: Callista Rahma Putri (251511004)
 Target  : Blender 3.6+
 
 Cara pakai:
@@ -81,6 +81,7 @@ def ekspor(nama_berkas):
         if obj.type in {"MESH", "EMPTY"}:
             obj.select_set(True)
     hasil = bpy.ops.export_scene.gltf(
+        export_copyright='Pembuat: Callista Rahma Putri (251511004)',
         filepath=jalur, export_format="GLB", export_apply=True,
         export_yup=True, export_materials="EXPORT", use_selection=True
     )

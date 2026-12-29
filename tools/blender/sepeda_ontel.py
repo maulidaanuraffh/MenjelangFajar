@@ -1,6 +1,6 @@
 """
 Sepeda Ontel (Menjelang Fajar)
-Pembuat: Callista Rahma Putri
+Pembuat: Callista Rahma Putri (251511004)
 Target: Blender 3.6+
 Ekspor: buka scene sepeda, lalu Run Script di Scripting.
 Output: assets/models/sepeda_ontel.glb
@@ -88,6 +88,7 @@ def ekspor(nama_berkas=NAMA_BERKAS):
         fd, sementara = tempfile.mkstemp(prefix=".sepeda_ontel_", suffix=".glb", dir=folder)
         os.close(fd)
         hasil = bpy.ops.export_scene.gltf(
+            export_copyright='Pembuat: Callista Rahma Putri (251511004)',
             filepath=sementara, export_format="GLB", export_apply=True,
             export_yup=True, export_materials="EXPORT", export_image_format="AUTO",
             use_selection=False, use_visible=False, use_renderable=False,

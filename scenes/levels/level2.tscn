@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://bv851koffvh50"]
+[gd_scene load_steps=47 format=3 uid="uid://bv851koffvh50"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
 [ext_resource type="PackedScene" uid="uid://bfvqe0yn3278y" path="res://scenes/characters/Player.tscn" id="2_player"]
@@ -20,6 +20,19 @@
 [ext_resource type="PackedScene" uid="uid://dpeuv8ynofia0" path="res://assets/models/tempat_perkakas.glb" id="21_0k4ib"]
 [ext_resource type="PackedScene" uid="uid://bil17grabrce5" path="res://assets/models/sapu.glb" id="22_cx35o"]
 [ext_resource type="PackedScene" uid="uid://7xeoof4hwnpy" path="res://assets/models/karpet_kampung.glb" id="23_o03ux"]
+[ext_resource type="PackedScene" uid="uid://dpennpg20o8w8" path="res://scenes/props/lukisanlaut.tscn" id="24_p3bna"]
+[ext_resource type="PackedScene" uid="uid://bwmr8bdgf45l5" path="res://assets/models/dupa.glb" id="25_12lre"]
+[ext_resource type="PackedScene" uid="uid://nl6c5rgttj2l" path="res://assets/models/gantungan_baju_kotor.glb" id="26_rgs6l"]
+[ext_resource type="PackedScene" uid="uid://cr2gl07kslgwr" path="res://assets/models/kipas_angin_kampung.glb" id="27_r42jm"]
+[ext_resource type="PackedScene" uid="uid://csob222isuy5x" path="res://assets/models/basket_cucian_kotor.glb" id="28_f8y3k"]
+[ext_resource type="PackedScene" uid="uid://oqohfntanga" path="res://assets/models/jemuran_baju_rafia.glb" id="29_8rciq"]
+[ext_resource type="PackedScene" uid="uid://bt4yylc8tl2mn" path="res://assets/models/radio.glb" id="30_yb2ee"]
+[ext_resource type="PackedScene" uid="uid://cwosh7m10txmu" path="res://assets/models/buku_tulis_biru.glb" id="31_rys26"]
+[ext_resource type="PackedScene" uid="uid://b7vtd5sowxjqe" path="res://assets/models/buku_tulis_hijau.glb" id="32_oknh2"]
+[ext_resource type="PackedScene" uid="uid://ba4jpboehv8bg" path="res://assets/models/baju_kotor_berserakan.glb" id="33_33adv"]
+[ext_resource type="PackedScene" uid="uid://crlbcojkm8fn1" path="res://assets/models/kardus_satuan.glb" id="34_lo5xb"]
+[ext_resource type="PackedScene" uid="uid://vuf05423q2bi" path="res://assets/models/peti_kayu.glb" id="35_blx8o"]
+[ext_resource type="PackedScene" uid="uid://l0vidi67tq3y" path="res://assets/models/kursi_plastik_hijau.glb" id="36_d0j8g"]
 [ext_resource type="PackedScene" path="res://scenes/characters/Bagas.tscn" id="n_bagas"]
 [ext_resource type="PackedScene" uid="uid://cx0rqp2bn3eaf" path="res://scenes/characters/MangDirman.tscn" id="n_dirman"]
 [ext_resource type="PackedScene" path="res://scenes/ui/Hud.tscn" id="n_hud"]
@@ -51,7 +64,7 @@ size = Vector3(0.1, 1.4, 1.36)
 size = Vector3(3.4, 2, 6)
 
 [node name="Level2" type="Node3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.13489, 6.71188, 12.9894)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75042, -5.56097, 10.4259)
 script = ExtResource("skrip_Level2")
 
 [node name="Rumah" parent="." instance=ExtResource("1_rumah")]
@@ -101,6 +114,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.86, 5.31473, -9.42)
 [node name="lampu_minyak" parent="Barang" instance=ExtResource("7_ismia")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.37709, 5.9287, 8.52223)
 
+[node name="lampu_minyak3" parent="Barang" instance=ExtResource("7_ismia")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.44622, 6.67197, 14.148)
+
+[node name="lampu_minyak4" parent="Barang" instance=ExtResource("7_ismia")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.14022, 6.67197, 14.148)
+
 [node name="lampu_minyak2" parent="Barang" instance=ExtResource("7_ismia")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.64408, 6.79072, 10.2443)
 
@@ -114,7 +133,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.52517, 5.21227, 8.62677)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.34449, 5.31473, -9.00587)
 
 [node name="lemari_arsip" parent="Barang" instance=ExtResource("11_mi5gf")]
-transform = Transform3D(-0.0505929, 0, -0.998719, 0, 1, 0, 0.998719, 0, -0.0505929, -0.495752, 5.45855, 12.3687)
+transform = Transform3D(-0.0505929, 0, -0.998719, 0, 1, 0, 0.998719, 0, -0.0505929, -0.495752, 5.45855, 11.9816)
 
 [node name="karung_beras" parent="Barang" instance=ExtResource("12_irgmv")]
 transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -10.1671, 5.31473, -8.03058)
@@ -143,6 +162,9 @@ transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, 
 [node name="kardus_bertumpuk2" parent="Barang" instance=ExtResource("16_v7d8n")]
 transform = Transform3D(0.987688, 0, -0.156435, 0, 1, 0, 0.156435, 0, 0.987688, -6.33008, 5.31473, -8.19306)
 
+[node name="kardus_bertumpuk6" parent="Barang" instance=ExtResource("16_v7d8n")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 7.16983, 5.31473, 13.7689)
+
 [node name="kardus_bertumpuk3" parent="Barang" instance=ExtResource("16_v7d8n")]
 transform = Transform3D(0.978148, 0, 0.207912, 0, 1, 0, -0.207912, 0, 0.978148, -10.1987, 5.31473, -8.60016)
 
@@ -152,9 +174,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.04545, 5.31473, -8.60294)
 [node name="kardus_bertumpuk5" parent="Barang" instance=ExtResource("16_v7d8n")]
 transform = Transform3D(0.996195, 0, 0.0871557, 0, 1, 0, -0.0871557, 0, 0.996195, -10.4426, 5.31473, -5.78)
 
+[node name="kardus_bertumpuk7" parent="Barang" instance=ExtResource("16_v7d8n")]
+transform = Transform3D(0.996195, 0, 0.0871557, 0, 1, 0, -0.0871557, 0, 0.996195, -0.359295, 5.31473, 12.989)
+
+[node name="kardus_bertumpuk8" parent="Barang" instance=ExtResource("16_v7d8n")]
+transform = Transform3D(0.173648, 0, 0.984808, 0, 1, 0, -0.984808, 0, 0.173648, 0.105994, 5.29111, 11.2529)
+
 [node name="SajenLevel1" parent="Barang" instance=ExtResource("4_sajen")]
 editor_description = "Sajen level 1 yang belum dimakan. Nama node dan letaknya harus sama dengan SajenLevel1 di level1.tscn."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, 21.85)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.146475, 5.31413, 21.8127)
 
 [node name="PintuLemari" type="Area3D" parent="Barang"]
 editor_description = "Bagian depan lemari Juragan. Membukanya memperlihatkan Pocong (Level2.cs)."
@@ -177,6 +205,69 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.64414, 5.32702, -4.46003)
 
 [node name="Karpet_Kampung2" parent="Barang" instance=ExtResource("23_o03ux")]
 transform = Transform3D(-1.31134e-07, 0, 3, 0, 3, 0, -3, 0, -1.31134e-07, 2.77697, 5.3362, 11.1065)
+
+[node name="lukisan3" parent="Barang" instance=ExtResource("24_p3bna")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 3.28492, 6.698, 14.2499)
+
+[node name="Dupa_Tradisional" parent="Barang" instance=ExtResource("25_12lre")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.794132, 5.31557, 14.0063)
+
+[node name="Dupa_Tradisional2" parent="Barang" instance=ExtResource("25_12lre")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.83404, 5.31557, 11.7289)
+
+[node name="Gantungan_Baju_Kotor" parent="Barang" instance=ExtResource("26_rgs6l")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 9.75647, 5.32874, 12.7052)
+
+[node name="Kipas_Angin_Kampung" parent="Barang" instance=ExtResource("27_r42jm")]
+transform = Transform3D(-0.87462, 0, -0.48481, 0, 1, 0, 0.48481, 0, -0.87462, 5.07099, 5.27794, 10.9011)
+
+[node name="Kipas_Angin_Kampung2" parent="Barang" instance=ExtResource("27_r42jm")]
+transform = Transform3D(-0.25038, 0, 0.968148, 0, 1, 0, -0.968148, 0, -0.25038, 2.94424, 5.39371, 9.35333)
+
+[node name="Kipas_Angin_Kampung3" parent="Barang" instance=ExtResource("27_r42jm")]
+transform = Transform3D(-0.953717, 0, -0.300706, 0, 1, 0, 0.300706, 0, -0.953717, 7.70952, 5.29447, 10.5711)
+
+[node name="Basket_Cucian_Kotor" parent="Barang" instance=ExtResource("28_f8y3k")]
+transform = Transform3D(0.821149, 0, 0.570714, 0, 1, 0, -0.570714, 0, 0.821149, -0.29653, 5.33799, 8.63221)
+
+[node name="Basket_Cucian_Kotor2" parent="Barang" instance=ExtResource("28_f8y3k")]
+transform = Transform3D(0.346936, 0, -0.937889, 0, 1, 0, 0.937889, 0, 0.346936, 9.41882, 5.33743, 11.3372)
+
+[node name="Jemuran_Baju_Rafia" parent="Barang" instance=ExtResource("29_8rciq")]
+transform = Transform3D(0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, 0.34202, -10.5047, 5.62226, 15.3607)
+
+[node name="radio" parent="Barang" instance=ExtResource("30_yb2ee")]
+transform = Transform3D(0.919135, 0, 0.393942, 0, 1, 0, -0.393942, 0, 0.919135, 9.35166, 5.95647, 8.62328)
+
+[node name="buku_tulis_biru" parent="Barang" instance=ExtResource("31_rys26")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.63828, 5.96718, 8.70003)
+
+[node name="buku_tulis_hijau" parent="Barang" instance=ExtResource("32_oknh2")]
+transform = Transform3D(0.688355, 0, -0.725374, 0, 1, 0, 0.725374, 0, 0.688355, 9.7774, 5.97849, 8.49551)
+
+[node name="Baju_Kotor_Berserakan" parent="Barang" instance=ExtResource("33_33adv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.34565, 9.26551)
+
+[node name="Baju_Kotor_Berserakan2" parent="Barang" instance=ExtResource("33_33adv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.21826, 6.26988, 9.26551)
+
+[node name="Kardus_Satuan" parent="Barang" instance=ExtResource("34_lo5xb")]
+transform = Transform3D(0.528438, 0, 0.848972, 0, 1, 0, -0.848972, 0, 0.528438, 6.93461, 7.42538, 12.8873)
+
+[node name="Kardus_Satuan2" parent="Barang" instance=ExtResource("34_lo5xb")]
+transform = Transform3D(0.151261, 0, 0.988494, 0, 1, 0, -0.988494, 0, 0.151261, 6.93461, 7.42538, 12.2872)
+
+[node name="Kardus_Satuan3" parent="Barang" instance=ExtResource("34_lo5xb")]
+transform = Transform3D(0.688355, 0, 0.725374, 0, 1, 0, -0.725374, 0, 0.688355, 9.50385, 5.31966, 8.486)
+
+[node name="peti_kayu" parent="Barang" instance=ExtResource("35_blx8o")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 5.46344, 7.43592, 12.5239)
+
+[node name="Kursi_Plastik_Hijau2" parent="Barang" instance=ExtResource("36_d0j8g")]
+transform = Transform3D(-0.979575, 0, 0.201078, 0, 1, 0, -0.201078, 0, -0.979575, 9.48665, 5.31187, 9.39431)
+
+[node name="Kursi_Plastik_Hijau3" parent="Barang" instance=ExtResource("36_d0j8g")]
+transform = Transform3D(0.95424, 0, 0.299041, 0, 1, 0, -0.299041, 0, 0.95424, 2.37564, 5.31187, 8.74445)
 
 [node name="Penjaga" type="Node3D" parent="."]
 editor_description = "Bagas berpatroli di lorong, Mang Dirman di bangku dan jalan setapak"

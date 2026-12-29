@@ -1,5 +1,6 @@
 """
 Karpet Kampung · Menjelang Fajar
+Pembuat: Callista Rahma Putri (251511004)
 Blender 3.6+ | Karpet mendatar, panjang mengikuti X, atas +Z.
 Jalankan melalui Scripting atau:
   blender --background --python tools/blender/karpet_kampung.py
@@ -232,7 +233,8 @@ def ekspor():
     folder=os.path.join(folder_proyek(),"assets","models")
     os.makedirs(folder,exist_ok=True)
     jalur=os.path.abspath(os.path.join(folder,"karpet_kampung.glb"))
-    hasil=bpy.ops.export_scene.gltf(filepath=jalur, export_format="GLB",
+    hasil=bpy.ops.export_scene.gltf(
+        export_copyright='Pembuat: Callista Rahma Putri (251511004)',filepath=jalur, export_format="GLB",
         export_apply=True, export_materials="EXPORT", export_image_format="AUTO",
         export_yup=True, use_selection=False, collection=KOLEKSI.name)
     if "FINISHED" not in hasil or not os.path.exists(jalur) or os.path.getsize(jalur)==0:

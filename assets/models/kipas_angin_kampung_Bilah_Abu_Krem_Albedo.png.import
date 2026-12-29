@@ -1,0 +1,38 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://braq3u1hp75tt"
+path.s3tc="res://.godot/imported/kipas_angin_kampung_Bilah_Abu_Krem_Albedo.png-6079263478131e6dc294a5d35ebdffc7.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "03551fc0fb1d8c873034a048074c84fb"
+}
+
+[deps]
+
+source_file="res://assets/models/kipas_angin_kampung_Bilah_Abu_Krem_Albedo.png"
+dest_files=["res://.godot/imported/kipas_angin_kampung_Bilah_Abu_Krem_Albedo.png-6079263478131e6dc294a5d35ebdffc7.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0
