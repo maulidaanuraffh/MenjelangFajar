@@ -1,0 +1,38 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://cdp27jpxexx3b"
+path.s3tc="res://.godot/imported/kursi_plastik_hijau_Hijau_Botol_Normal.png-3677e04363cc0119948aebb4f975a72e.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "f89ad322ab70688e96d110644257c00a"
+}
+
+[deps]
+
+source_file="res://assets/models/kursi_plastik_hijau_Hijau_Botol_Normal.png"
+dest_files=["res://.godot/imported/kursi_plastik_hijau_Hijau_Botol_Normal.png-3677e04363cc0119948aebb4f975a72e.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=1
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=1
+roughness/src_normal="res://assets/models/kursi_plastik_hijau_Hijau_Botol_Normal.png"
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0

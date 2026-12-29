@@ -1,5 +1,6 @@
 """
 Akta Tanah · Menjelang Fajar
+Pembuat: Callista Rahma Putri (251511004)
 Blender 3.6+ | A4 mendatar, sisi atas menghadap +Z.
 Buka di Scripting atau jalankan:
   blender --background --python tools/blender/akta_tanah.py
@@ -62,6 +63,7 @@ def ekspor(nama_berkas):
     for obj in KOLEKSI.all_objects:
         obj.select_set(True)
     hasil = bpy.ops.export_scene.gltf(
+        export_copyright='Pembuat: Callista Rahma Putri (251511004)',
         filepath=jalur, export_format="GLB", export_apply=True,
         export_materials="EXPORT", export_image_format="AUTO",
         export_yup=True, use_selection=True)

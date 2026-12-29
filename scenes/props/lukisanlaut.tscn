@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpennpg20o8w8"]
+
+[ext_resource type="PackedScene" uid="uid://cpcx4krvmfo7n" path="res://assets/models/lukisan.glb" id="1_41rl0"]
+[ext_resource type="Texture2D" uid="uid://bbw5bvumdl6fs" path="res://assets/textures/ui/Hendrik Christian Andersen.png" id="2_i14eq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kwi0n"]
+albedo_texture = ExtResource("2_i14eq")
+
+[node name="lukisan" instance=ExtResource("1_41rl0")]
+
+[node name="Lukisan" parent="." index="0"]
+material_override = SubResource("StandardMaterial3D_kwi0n")

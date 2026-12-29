@@ -1,0 +1,38 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bi7fjsb07idis"
+path.s3tc="res://.godot/imported/baju_kotor_berserakan_Handuk_Coklat_Pudar_Albedo.png-b7879461f7da54c2f30ff8c66b0af4d7.s3tc.ctex"
+metadata={
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
+}
+generator_parameters={
+"md5": "7b528bdceb9984c8a99cf7f5346f1496"
+}
+
+[deps]
+
+source_file="res://assets/models/baju_kotor_berserakan_Handuk_Coklat_Pudar_Albedo.png"
+dest_files=["res://.godot/imported/baju_kotor_berserakan_Handuk_Coklat_Pudar_Albedo.png-b7879461f7da54c2f30ff8c66b0af4d7.s3tc.ctex"]
+
+[params]
+
+compress/mode=2
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=0
