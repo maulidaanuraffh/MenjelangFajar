@@ -1,0 +1,17 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwuvsar2dt37t"]
+
+[ext_resource type="PackedScene" uid="uid://cpcx4krvmfo7n" path="res://assets/models/lukisan.glb" id="1_ikhq8"]
+[ext_resource type="Texture2D" uid="uid://bdx024mcpsqwo" path="res://assets/textures/ui/Kanjeng Ratu Kidul.png" id="2_v3v4t"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ywe85"]
+albedo_texture = ExtResource("2_v3v4t")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c37oq"]
+albedo_texture = ExtResource("2_v3v4t")
+
+[node name="lukisan" instance=ExtResource("1_ikhq8")]
+
+[node name="Lukisan" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0163255)
+material_override = SubResource("StandardMaterial3D_ywe85")
+material_overlay = SubResource("StandardMaterial3D_c37oq")
