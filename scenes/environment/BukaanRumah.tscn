@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/props/JendelaKecil.tscn" id="1_jendela"]
+[ext_resource type="PackedScene" path="res://scenes/props/PintuKayu.tscn" id="2_pintu"]
+[ext_resource type="PackedScene" path="res://scenes/props/JendelaKecilTerbuka.tscn" id="3_terbuka"]
+
+[node name="BukaanRumah" type="Node3D"]
+editor_description = "Jendela dan pintu yang sama di semua level. Pintunya terkunci, kecuali dibuka oleh PintuRumah.cs dari skrip level."
+
+[node name="Jendela" type="Node3D" parent="."]
+
+[node name="DapurHalaman" parent="Jendela" instance=ExtResource("3_terbuka")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.9, 0, 20.5)
+
+[node name="DapurUtara" parent="Jendela" instance=ExtResource("1_jendela")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6, 0, 15.9)
+
+[node name="DapurSelatan" parent="Jendela" instance=ExtResource("1_jendela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 23.1)
+
+[node name="RuangTengah1" parent="Jendela" instance=ExtResource("1_jendela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 23.1)
+
+[node name="RuangTengah2" parent="Jendela" instance=ExtResource("1_jendela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 23.1)
+
+[node name="KamarJuraganBarat" parent="Jendela" instance=ExtResource("1_jendela")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 11.4, 0, 9.5)
+
+[node name="KamarJuraganUtara" parent="Jendela" instance=ExtResource("1_jendela")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 15, 0, 6.9)
+
+[node name="KamarBagasUtara" parent="Jendela" instance=ExtResource("1_jendela")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 20.5, 0, 6.9)
+
+[node name="KamarBagasTimur" parent="Jendela" instance=ExtResource("1_jendela")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 22.6, 0, 9.5)
+
+[node name="GudangSelatan" parent="Jendela" instance=ExtResource("1_jendela")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -5.4)
+
+[node name="GudangTimur" parent="Jendela" instance=ExtResource("1_jendela")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6.6, 0, -8.5)
+
+[node name="Pintu" type="Node3D" parent="."]
+
+[node name="KamarJuragan" parent="Pintu" instance=ExtResource("2_pintu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 0, 13.05)
+
+[node name="KamarBagas" parent="Pintu" instance=ExtResource("2_pintu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 13.05)
+
+[node name="Gudang" parent="Pintu" instance=ExtResource("2_pintu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5.45)

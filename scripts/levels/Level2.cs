@@ -42,6 +42,8 @@ public partial class Level2 : Node3D
         if (GetNodeOrNull<Pintu>("Barang/PintuLorong") is Pintu pintuLorong)
             pintuLorong.BukaLangsung(-1.0f); // terbuka ke dalam Ruang Tengah agar lorong bebas patroli Bagas
 
+        PintuRumah.BukaKunci(this);
+
         if (GetNodeOrNull<PatrolAI>("Penjaga/Bagas") is PatrolAI bagas)
         {
             PatroliPenjaga.MulaiBagas(bagas);

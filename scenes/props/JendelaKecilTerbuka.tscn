@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/jendela_kecil.glb" id="1_model"]
+
+[node name="JendelaKecilTerbuka" instance=ExtResource("1_model")]
+editor_description = "JendelaKecil dengan kedua daun terbuka ke dalam ruangan. Dipakai di dapur supaya Pocong di luar terlihat jelas."
+
+[node name="Jendela_Engsel_Kiri" parent="." index="1"]
+transform = Transform3D(-0.309017, 0, -0.951057, 0, 1, 0, 0.951057, 0, -0.309017, -0.43, 1.45, -0.06)
+
+[node name="Jendela_Engsel_Kanan" parent="." index="2"]
+transform = Transform3D(-0.309017, 0, 0.951057, 0, 1, 0, -0.951057, 0, -0.309017, 0.43, 1.45, -0.06)
+
+[node name="Jendela_Kait_Poros" parent="." index="3"]
+visible = false

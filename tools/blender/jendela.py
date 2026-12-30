@@ -4,10 +4,11 @@
 # Kusen dan dua daun jendela disusun dari balok. Engsel dan kait dibuat
 # terpisah supaya dapat digerakkan di Godot. Ambang 0,7 m dari lantai,
 # kait 2,7 m (diraih dengan melompat dari dingklik). Jalan keluar level 3
-# di sisi timur ruang kerja; varian pasif dipakai di ruangan lain.
+# di sisi timur ruang kerja. Varian pasif (jendela_kecil.glb) dipakai di
+# kamar, dapur, ruang tengah, dan gudang yang lubang dindingnya 1 x 1,1 m.
 #
 # Cara pakai: Blender > Scripting > Open jendela.py > Run Script.
-# Hasil: assets/models/jendela.glb. Satuan meter, titik asal di lantai, tengah kusen.
+# Hasil: assets/models/jendela.glb dan jendela_kecil.glb. Satuan meter, titik asal di lantai, tengah kusen.
 #
 # Struktur objek:
 #   Jendela_Kusen
@@ -94,13 +95,13 @@ def jadikan_anak(anak, induk):
     anak.parent = induk
 
 
-def buat_jendela():
+def buat_jendela(lebar=LEBAR, ambang=AMBANG, atas=ATAS, tinggi_kait=TINGGI_KAIT, palang=3):
     kayu = bahan("Kayu_Kusen", (0.25, 0.14, 0.07), kasar=0.6)
     cat = bahan("Cat_Hijau_Daun", (0.12, 0.30, 0.20), kasar=0.5)
     kaca = bahan("Kaca", (0.55, 0.70, 0.75), kasar=0.05, alfa=0.35)
     besi = bahan("Besi_Hitam", (0.05, 0.05, 0.05), logam=0.8, kasar=0.4)
 
-    W, z0, z1, k, t = LEBAR, AMBANG, ATAS, KUSEN, TEBAL_KUSEN
+    W, z0, z1, k, t = lebar, ambang, atas, KUSEN, TEBAL_KUSEN
     H = z1 - z0
     kusen = gabung([
         balok("ambang_bawah", (W + 2 * k, t + 0.04, k), (0, 0.02, z0 - k / 2), kayu),
@@ -122,9 +123,9 @@ def buat_jendela():
             balok("tepi_dalam", (b, TEBAL_DAUN, H), (xc - sisi * (lebar_daun / 2 - b / 2), yd, z0 + H / 2), cat),
             balok("kaca", (lebar_daun - 2 * b, 0.006, H - 2 * b), (xc, yd, z0 + H / 2), kaca),
         ]
-        for i in range(1, 4):  # tiga palang mendatar
+        for i in range(1, palang + 1):  # palang mendatar
             bagian.append(balok("palang", (lebar_daun - 2 * b, TEBAL_DAUN * 0.7, 0.025),
-                                (xc, yd, z0 + H * i / 4), cat))
+                                (xc, yd, z0 + H * i / (palang + 1)), cat))
         daun = gabung(bagian, "Jendela_Daun_" + nama)
         poros = empty("Jendela_Engsel_" + nama, (sisi * W / 2, t / 2, z0 + H / 2))
         jadikan_anak(daun, poros)
@@ -134,10 +135,10 @@ def buat_jendela():
             kusen = gabung([kusen, kusen_engsel], "Jendela_Kusen")
 
     # kait: palang besi berporos di daun kanan, menahan daun kiri
-    poros_kait = empty("Jendela_Kait_Poros", (0.04, t / 2 + 0.02, TINGGI_KAIT))
+    poros_kait = empty("Jendela_Kait_Poros", (0.04, t / 2 + 0.02, tinggi_kait))
     kait = gabung([
-        balok("palang_kait", (0.14, 0.012, 0.018), (-0.03, t / 2 + 0.02, TINGGI_KAIT), besi),
-        balok("pegangan", (0.012, 0.03, 0.012), (-0.09, t / 2 + 0.035, TINGGI_KAIT), besi),
+        balok("palang_kait", (0.14, 0.012, 0.018), (-0.03, t / 2 + 0.02, tinggi_kait), besi),
+        balok("pegangan", (0.012, 0.03, 0.012), (-0.09, t / 2 + 0.035, tinggi_kait), besi),
     ], "Jendela_Kait")
     jadikan_anak(kait, poros_kait)
     return kusen
@@ -169,8 +170,14 @@ def ekspor(nama_berkas):
 
 
 if __name__ == "__main__":
-    kosongkan_adegan()
-    buat_jendela()
-    for ob in bpy.data.objects:
-        print("  %-22s dimensi %s" % (ob.name, tuple(round(v, 3) for v in ob.dimensions)))
-    ekspor("jendela.glb")
+    for berkas, ukuran in (
+        ("jendela.glb", {}),
+        ("jendela_kecil.glb", dict(lebar=0.86, ambang=0.97, atas=1.93, tinggi_kait=1.45, palang=1)),
+    ):
+        kosongkan_adegan()
+        for sisa in list(bpy.data.objects):
+            bpy.data.objects.remove(sisa)
+        buat_jendela(**ukuran)
+        for ob in bpy.data.objects:
+            print("  %-22s dimensi %s" % (ob.name, tuple(round(v, 3) for v in ob.dimensions)))
+        ekspor(berkas)
