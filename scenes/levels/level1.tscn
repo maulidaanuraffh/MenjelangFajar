@@ -17,16 +17,23 @@
 
 [sub_resource type="Environment" id="Env_1"]
 background_mode = 1
-background_color = Color(0.03, 0.03, 0.06, 1)
+background_color = Color(0.02, 0.05, 0.12, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.35, 0.38, 0.5, 1)
-ambient_light_energy = 0.4
+ambient_light_color = Color(0.16, 0.34, 0.68, 1)
+ambient_light_energy = 0.34
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.18
 fog_enabled = true
 fog_mode = 1
-fog_light_color = Color(0.03, 0.03, 0.06, 1)
+fog_light_color = Color(0.03, 0.06, 0.14, 1)
 fog_density = 1.0
 fog_depth_begin = 6.5
 fog_depth_end = 18.5
+adjustment_enabled = true
+adjustment_brightness = 1.05
+adjustment_contrast = 1.12
+adjustment_saturation = 0.85
 
 [sub_resource type="BoxShape3D" id="Bentuk_batas_utara"]
 size = Vector3(4.6, 2, 0.9)
@@ -56,10 +63,12 @@ script = ExtResource("12_waktu")
 environment = SubResource("Env_1")
 
 [node name="CahayaBulan" type="DirectionalLight3D" parent="."]
-transform = Transform3D(0.866025, 0, -0.5, 0.353553, 0.707107, 0.612372, 0.353553, -0.707107, 0.612372, 12, 10, 10)
-light_color = Color(0.7, 0.75, 1, 1)
-light_energy = 0.6
+transform = Transform3D(0.8213, 0.274, -0.5003, 0, 0.8771, 0.4803, 0.5704, -0.3945, 0.7204, 12, 10, 10)
+light_color = Color(0.48, 0.74, 1, 1)
+light_energy = 1.45
 shadow_enabled = true
+shadow_bias = 0.04
+directional_shadow_mode = 2
 
 [node name="Barang" type="Node3D" parent="."]
 editor_description = "Kantong L1-1 sampai L1-3, kunci lorong di paku 2,7 m, dingklik, sajen, pintu lorong"

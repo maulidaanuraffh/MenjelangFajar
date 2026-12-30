@@ -29,3 +29,12 @@ current = true
 target_position = Vector3(0, 0, -3)
 collision_mask = 8
 collide_with_areas = true
+
+[node name="PenglihatanMalam" type="SpotLight3D" parent="Kepala/Kamera"]
+editor_description = "Pendaran biru lembut di pusat pandangan Ucil agar tengah layar terasa lebih terang dibanding pinggir yang gelap."
+light_color = Color(0.52, 0.76, 1, 1)
+light_energy = 0.42
+spot_range = 8.0
+spot_attenuation = 1.6
+spot_angle = 52.0
+spot_angle_attenuation = 2.2
