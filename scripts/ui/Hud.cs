@@ -231,11 +231,15 @@ public partial class Hud : CanvasLayer
         _barStamina.AnchorRight = 0.0f;
         _barStamina.AnchorTop = 1.0f;
         _barStamina.AnchorBottom = 1.0f;
-        _barStamina.OffsetLeft = 28;
-        _barStamina.OffsetRight = 196;
-        _barStamina.OffsetTop = -36;
-        _barStamina.OffsetBottom = -29;
+        _barStamina.OffsetLeft = 24;
+        _barStamina.OffsetRight = 192;
+        _barStamina.OffsetTop = -40;
+        _barStamina.OffsetBottom = -33;
         AddChild(_barStamina);
+
+        // 5. Minimap kotak ala GTA di kiri bawah + peta besar (tombol M)
+        var petaMini = new PetaMini { Name = "PetaMini" };
+        AddChild(petaMini);
     }
 
     public override void _ExitTree()
