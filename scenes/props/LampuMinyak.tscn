@@ -26,9 +26,8 @@ surface_material_override/0 = SubResource("Mat_kaca")
 
 [node name="Cahaya" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
-visible = false
-light_color = Color(1, 0.62, 0.28, 1)
-light_energy = 0.8
-omni_range = 3.5
+light_color = Color(1, 0.62, 0.26, 1)
+light_energy = 1.15
+omni_range = 4.2
 
 [editable path="Model"]

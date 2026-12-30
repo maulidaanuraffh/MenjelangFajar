@@ -38,11 +38,11 @@ mesh = SubResource("Mesh_visor")
 
 [node name="Senter" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.984808, 0.173648, 0, -0.173648, 0.984808, 0, 1.2, -0.3)
-light_color = Color(1, 0.92, 0.72, 1)
-light_energy = 2.8
+light_color = Color(1, 0.93, 0.76, 1)
+light_energy = 3.8
 shadow_enabled = true
-spot_range = 6.5
-spot_angle = 32.0
+spot_range = 8.5
+spot_angle = 34.0
 
 [node name="Tabrak" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
