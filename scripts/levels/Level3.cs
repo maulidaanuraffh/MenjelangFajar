@@ -58,8 +58,10 @@ public partial class Level3 : Node3D
 
         GetNode<Pintu>("Barang/PintuKerja").Terkunci = false; // sudah dibuka di akhir level 2
 
-        // Keadaan rumah melanjutkan akhir level 2: pintu lorong terbuka, dan kunci di laci nakas sudah diambil.
+        // Keadaan rumah melanjutkan akhir level 2: pintu lorong, kamar, dan gudang terbuka,
+        // dan kunci di laci nakas sudah diambil.
         GetNode<Pintu>("Barang/PintuLorong").BukaLangsung(-1.0f);
+        PintuRumah.BukaSemua(this);
         GetNode("Barang/Nakas/Model/Nakas_Laci/Kunci").QueueFree();
         GetNode<Laci>("Barang/Nakas/Model/Nakas_Laci/Laci").Interaksi(_pemain);
         PatroliPenjaga.MulaiBagas(_bagas);

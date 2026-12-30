@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/jendela_kecil.glb" id="1_model"]
+
+[node name="JendelaKecil" type="Node3D"]
+editor_description = "Varian pasif C-03 untuk lubang dinding 1 x 1,1 m. Sisi dalam ruangan menghadap -Z, titik asal di lantai. Hanya hiasan, tidak bisa dibuka."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]

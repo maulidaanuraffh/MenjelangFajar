@@ -55,5 +55,5 @@ dan baris ke-r berada di x = c × 0,5 dan z = r × 0,5.
 - Pohon tidak ada di denah. Pohon adalah instance `scenes/props/Pohon.tscn` di simpul
   `Pohon` pada scene area, jadi bisa digeser, diduplikat (Ctrl+D) atau dihapus
   langsung di Godot. Untuk mengganti bentuknya dengan model E-09, ubah `Pohon.tscn`.
-- Atap dibuat tetapi disembunyikan selama tahap uji. Nyalakan simpul `Atap`
-  jika ingin menguji suasana dalam ruangan.
+- Simpul `Atap` adalah plafon datar. Di editor sengaja disembunyikan supaya isi rumah mudah
+  ditata, lalu dimunculkan bersama atap sirap oleh `AtapRumah.cs` saat permainan berjalan.
