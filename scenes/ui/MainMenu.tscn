@@ -1,6 +1,12 @@
-[gd_scene load_steps=2 format=3 uid="uid://crt8wrr0573dm"]
+[gd_scene load_steps=8 format=3 uid="uid://crt8wrr0573dm"]
 
 [ext_resource type="Script" path="res://scripts/ui/MainMenu.cs" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://di2pq1nqo3eai" path="res://assets/images/sunrise_body.png" id="2_4nbka"]
+[ext_resource type="Texture2D" uid="uid://byo60i078gg2c" path="res://assets/images/Glowing Sunburst Light Orb.png" id="2_7qfc5"]
+[ext_resource type="Texture2D" uid="uid://cdrrtih5mk1b7" path="res://assets/images/semak.png" id="3_rb7ha"]
+[ext_resource type="Texture2D" uid="uid://dr66shtv430bx" path="res://assets/images/jalan_setapak.png" id="4_gnbrd"]
+[ext_resource type="Texture2D" uid="uid://c4rwqfpe6od80" path="res://assets/images/saung_pendopo.png" id="5_yplc0"]
+[ext_resource type="Script" path="res://scenes/ui/point_light_2d.gd" id="6_rplb8"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -19,6 +25,86 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.07, 0.08, 0.15, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="Latar"]
+position = Vector2(345, 349)
+scale = Vector2(0.559809, 0.449902)
+color = Color(1, 0.678431, 0.333333, 1)
+energy = 1.5
+texture = ExtResource("2_7qfc5")
+texture_scale = 2.0
+script = ExtResource("6_rplb8")
+
+[node name="SunriseBody" type="Sprite2D" parent="Latar"]
+position = Vector2(339, 319)
+scale = Vector2(0.445313, 0.445313)
+texture = ExtResource("2_4nbka")
+
+[node name="Semak6" type="Sprite2D" parent="Latar/SunriseBody"]
+position = Vector2(1271.02, 478.316)
+scale = Vector2(0.54348, 0.586258)
+texture = ExtResource("3_rb7ha")
+
+[node name="Semak3" type="Sprite2D" parent="Latar/SunriseBody"]
+position = Vector2(69.6141, 464.842)
+scale = Vector2(0.54348, 0.586258)
+texture = ExtResource("3_rb7ha")
+
+[node name="JalanSetapak2" type="Sprite2D" parent="Latar"]
+position = Vector2(647, 487)
+rotation = 0.10472
+scale = Vector2(0.82959, 1.98438)
+texture = ExtResource("4_gnbrd")
+
+[node name="SaungPendopo" type="Sprite2D" parent="Latar"]
+position = Vector2(1028, 208)
+scale = Vector2(0.576562, 0.752441)
+texture = ExtResource("5_yplc0")
+
+[node name="Semak10" type="Sprite2D" parent="Latar"]
+position = Vector2(1283, 451)
+scale = Vector2(0.242019, 0.261068)
+texture = ExtResource("3_rb7ha")
+
+[node name="Semak8" type="Sprite2D" parent="Latar"]
+position = Vector2(1174, 481)
+scale = Vector2(0.242019, 0.261068)
+texture = ExtResource("3_rb7ha")
+
+[node name="Semak9" type="Sprite2D" parent="Latar/Semak8"]
+position = Vector2(185.936, 191.521)
+scale = Vector2(1, 1)
+texture = ExtResource("3_rb7ha")
+
+[node name="Semak7" type="Sprite2D" parent="Latar"]
+position = Vector2(1064, 536)
+scale = Vector2(0.242019, 0.261068)
+texture = ExtResource("3_rb7ha")
+
+[node name="Semak4" type="Sprite2D" parent="Latar"]
+position = Vector2(163, 501)
+scale = Vector2(0.242019, 0.261068)
+texture = ExtResource("3_rb7ha")
+
+[node name="Semak5" type="Sprite2D" parent="Latar"]
+position = Vector2(17, 490)
+scale = Vector2(0.242019, 0.261068)
+texture = ExtResource("3_rb7ha")
+
+[node name="Semak2" type="Sprite2D" parent="Latar"]
+position = Vector2(248, 528)
+scale = Vector2(0.242019, 0.261068)
+texture = ExtResource("3_rb7ha")
+
+[node name="Semak" type="Sprite2D" parent="Latar"]
+position = Vector2(78, 533)
+scale = Vector2(0.236979, 0.236979)
+texture = ExtResource("3_rb7ha")
+
+[node name="JalanSetapak" type="Sprite2D" parent="Latar"]
+position = Vector2(648, 648)
+scale = Vector2(0.82959, 1.98438)
+texture = ExtResource("4_gnbrd")
 
 [node name="Isi" type="VBoxContainer" parent="."]
 layout_mode = 1
