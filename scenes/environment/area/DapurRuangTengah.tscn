@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://eojvu5npo7ay"]
 
-[ext_resource type="PackedScene" path="res://scenes/environment/struktur/DapurRuangTengah_Struktur.tscn" id="1_struktur"]
+[ext_resource type="PackedScene" uid="uid://8oa42l8o3lo0" path="res://scenes/environment/struktur/DapurRuangTengah_Struktur.tscn" id="1_struktur"]
 [ext_resource type="PackedScene" path="res://scenes/props/Pohon.tscn" id="2_pohon"]
 [ext_resource type="PackedScene" path="res://scenes/props/MejaKecil.tscn" id="3_meja"]
 [ext_resource type="PackedScene" path="res://scenes/props/Kendi.tscn" id="4_kendi"]
@@ -37,7 +37,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.35,
 transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 10.35, 0.75, 22.1)
 
 [node name="KursiBagas" parent="Perabot" instance=ExtResource("8_kursi")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.38, 0, 18.0)
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.38, 0, 18)
 
 [node name="Pintu" type="Node3D" parent="."]
 

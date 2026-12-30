@@ -1,7 +1,7 @@
 [gd_scene load_steps=48 format=3 uid="uid://bv851koffvh50"]
 
 [ext_resource type="PackedScene" uid="uid://du3xqagnbptjf" path="res://scenes/environment/Rumah.tscn" id="1_rumah"]
-[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://bfvqe0yn3278y" path="res://scenes/characters/Player.tscn" id="2_player"]
 [ext_resource type="PackedScene" uid="uid://cpcx4krvmfo7n" path="res://assets/models/lukisan.glb" id="3_fvtl1"]
 [ext_resource type="PackedScene" path="res://scenes/props/Nakas.tscn" id="3_nakas"]
 [ext_resource type="PackedScene" path="res://scenes/props/Sajen.tscn" id="4_sajen"]
