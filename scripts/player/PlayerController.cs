@@ -44,6 +44,10 @@ public partial class PlayerController : CharacterBody3D
     public bool SedangMerunduk { get; private set; }
     public bool SedangBergerak { get; private set; }
 
+    // Kategori langkah yang dipakai AI, dikirim hanya ketika berubah.
+    public int TingkatLangkah { get; private set; }
+    [Signal] public delegate void LangkahBerubahEventHandler(int tingkat);
+
     /// <summary>Objek interaksi yang sedang dibidik tengah kamera (null jika tidak ada).</summary>
     public Node3D TargetInteraksi { get; private set; }
 
@@ -174,6 +178,13 @@ public partial class PlayerController : CharacterBody3D
 
         SedangBergerak = arah.LengthSquared() > 0.001f;
         SedangBerlari = SedangBergerak && !SedangMerunduk && Input.IsActionPressed("sprint") && IsOnFloor();
+
+        int langkah = !SedangBergerak || SedangMerunduk ? 0 : SedangBerlari ? 2 : 1;
+        if (langkah != TingkatLangkah)
+        {
+            TingkatLangkah = langkah;
+            EmitSignal(SignalName.LangkahBerubah, langkah);
+        }
 
         float laju = SedangMerunduk
             ? KecepatanMerunduk
