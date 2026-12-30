@@ -34,6 +34,12 @@ public partial class Hud : CanvasLayer
     private TextureRect _vignetteMerah;
     private float _waktuKelip;
 
+    // UI bar stamina tipis minimalis di kiri bawah (otomatis sembunyi saat penuh)
+    private ProgressBar _barStamina;
+    private StyleBoxFlat _gayaBarStamina;
+    private float _alfaStamina;
+    private float _waktuNgos;
+
     public override void _Ready()
     {
         _waktu = GetNode<Label>("%Waktu");
@@ -56,6 +62,38 @@ public partial class Hud : CanvasLayer
 
     private void BangunUiKecurigaan()
     {
+        // 0. Vignette hitam malam sinematik (gradasi gelap dari tepi luar ke terang di tengah layar)
+        var gradHitam = new Gradient();
+        gradHitam.Offsets = new[] { 0.0f, 0.34f, 0.62f, 0.85f, 1.0f };
+        gradHitam.Colors = new[]
+        {
+            new Color(0.0f, 0.01f, 0.03f, 0.0f),
+            new Color(0.0f, 0.01f, 0.03f, 0.0f),
+            new Color(0.0f, 0.01f, 0.03f, 0.24f),
+            new Color(0.0f, 0.01f, 0.02f, 0.56f),
+            new Color(0.0f, 0.0f, 0.01f, 0.82f),
+        };
+        var teksturVignetteHitam = new GradientTexture2D
+        {
+            Gradient = gradHitam,
+            Fill = GradientTexture2D.FillEnum.Radial,
+            FillFrom = new Vector2(0.5f, 0.5f),
+            FillTo = new Vector2(1.0f, 0.5f),
+            Width = 256,
+            Height = 256,
+        };
+        var vignetteHitam = new TextureRect
+        {
+            Name = "VignetteHitam",
+            Texture = teksturVignetteHitam,
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.Scale,
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+        };
+        vignetteHitam.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        AddChild(vignetteHitam);
+        MoveChild(vignetteHitam, 0); // di belakang semua teks HUD & vignette merah
+
         // 1. Vignette merah gelap sinematik di tepi layar (tengah tetap jernih)
         var grad = new Gradient();
         grad.Offsets = new[] { 0.0f, 0.44f, 0.78f, 1.0f };
@@ -155,6 +193,49 @@ public partial class Hud : CanvasLayer
         _labelTerdeteksi.OffsetTop = -40;
         _labelTerdeteksi.OffsetBottom = 40;
         AddChild(_labelTerdeteksi);
+
+        // 4. Bar stamina tipis minimalis di pojok kiri bawah (auto-hide saat penuh)
+        _barStamina = new ProgressBar
+        {
+            MinValue = 0,
+            MaxValue = 100,
+            Value = 100,
+            ShowPercentage = false,
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            Visible = false,
+        };
+        var gayaLatarStamina = new StyleBoxFlat
+        {
+            BgColor = new Color(0.08f, 0.09f, 0.12f, 0.65f),
+            BorderColor = new Color(0.32f, 0.30f, 0.25f, 0.50f),
+            BorderWidthLeft = 1,
+            BorderWidthRight = 1,
+            BorderWidthTop = 1,
+            BorderWidthBottom = 1,
+            CornerRadiusTopLeft = 2,
+            CornerRadiusTopRight = 2,
+            CornerRadiusBottomLeft = 2,
+            CornerRadiusBottomRight = 2,
+        };
+        _gayaBarStamina = new StyleBoxFlat
+        {
+            BgColor = new Color(0.84f, 0.80f, 0.68f, 0.90f),
+            CornerRadiusTopLeft = 2,
+            CornerRadiusTopRight = 2,
+            CornerRadiusBottomLeft = 2,
+            CornerRadiusBottomRight = 2,
+        };
+        _barStamina.AddThemeStyleboxOverride("background", gayaLatarStamina);
+        _barStamina.AddThemeStyleboxOverride("fill", _gayaBarStamina);
+        _barStamina.AnchorLeft = 0.0f;
+        _barStamina.AnchorRight = 0.0f;
+        _barStamina.AnchorTop = 1.0f;
+        _barStamina.AnchorBottom = 1.0f;
+        _barStamina.OffsetLeft = 28;
+        _barStamina.OffsetRight = 196;
+        _barStamina.OffsetTop = -36;
+        _barStamina.OffsetBottom = -29;
+        AddChild(_barStamina);
     }
 
     public override void _ExitTree()
@@ -208,6 +289,45 @@ public partial class Hud : CanvasLayer
         Isi(_pegangan, pemain != null && SapuLidi.YangDigenggam(pemain) != null ? "[Q] Lepas sapu" : "");
 
         PerbaruiUiKecurigaan((float)delta);
+        PerbaruiUiStamina(pemain, (float)delta);
+    }
+
+    private void PerbaruiUiStamina(PlayerController pemain, float dt)
+    {
+        if (pemain == null)
+        {
+            _barStamina.Visible = false;
+            return;
+        }
+
+        float rasio = Mathf.Clamp(pemain.RasioStamina, 0.0f, 1.0f);
+        bool tampilkan = rasio < 0.995f || pemain.KehabisanNapas;
+        float targetAlfa = tampilkan ? 1.0f : 0.0f;
+        _alfaStamina = Mathf.MoveToward(_alfaStamina, targetAlfa, dt * (tampilkan ? 5.0f : 2.2f));
+
+        if (_alfaStamina <= 0.01f)
+        {
+            _barStamina.Visible = false;
+            return;
+        }
+
+        _barStamina.Visible = true;
+        _barStamina.Value = rasio * 100.0f;
+        _barStamina.Modulate = new Color(1.0f, 1.0f, 1.0f, _alfaStamina);
+
+        if (pemain.KehabisanNapas)
+        {
+            _waktuNgos += dt;
+            float kedip = 0.45f + 0.55f * Mathf.Abs(Mathf.Sin(_waktuNgos * 7.0f));
+            _gayaBarStamina.BgColor = new Color(0.82f, 0.22f, 0.18f, 0.92f * kedip);
+        }
+        else
+        {
+            _waktuNgos = 0.0f;
+            _gayaBarStamina.BgColor = rasio < 0.30f
+                ? new Color(0.84f, 0.54f, 0.24f, 0.90f)
+                : new Color(0.84f, 0.80f, 0.68f, 0.90f);
+        }
     }
 
     private void PerbaruiUiKecurigaan(float dt)

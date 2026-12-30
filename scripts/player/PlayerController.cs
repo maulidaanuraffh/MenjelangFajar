@@ -13,6 +13,13 @@ public partial class PlayerController : CharacterBody3D
     [Export] public float KecepatanLari = 3.15f;
     [Export] public float KecepatanMerunduk = 0.95f;
 
+    [ExportGroup("Stamina")]
+    [Export] public float StaminaMaks = 100.0f;
+    [Export] public float KonsumsiStaminaLari = 26.0f;
+    [Export] public float PemulihanStamina = 18.0f;
+    [Export] public float JedaPulihStamina = 0.75f;
+    [Export] public float AmbangLariSetelahHabis = 25.0f;
+
     [ExportGroup("Lompat & Fisika")]
     [Export] public float TinggiLompat = 0.45f;
     [Export] public float Gravitasi = 9.8f;
@@ -44,6 +51,10 @@ public partial class PlayerController : CharacterBody3D
     public bool SedangMerunduk { get; private set; }
     public bool SedangBergerak { get; private set; }
 
+    public float Stamina { get; private set; } = 100.0f;
+    public float RasioStamina => StaminaMaks > 0.0f ? Stamina / StaminaMaks : 1.0f;
+    public bool KehabisanNapas { get; private set; }
+
     /// <summary>Objek interaksi yang sedang dibidik tengah kamera (null jika tidak ada).</summary>
     public Node3D TargetInteraksi { get; private set; }
 
@@ -58,9 +69,11 @@ public partial class PlayerController : CharacterBody3D
 
     private float _pitch;
     private float _waktuBob;
+    private float _jedaPulih;
 
     public override void _Ready()
     {
+        Stamina = StaminaMaks;
         _kepala = GetNode<Node3D>("Kepala");
         _kamera = GetNode<Camera3D>("Kepala/Kamera");
         _rayInteraksi = GetNode<RayCast3D>("Kepala/Kamera/RayInteraksi");
@@ -173,7 +186,32 @@ public partial class PlayerController : CharacterBody3D
         Vector3 arah = (Transform.Basis * new Vector3(inputArah.X, 0, inputArah.Y)).Normalized();
 
         SedangBergerak = arah.LengthSquared() > 0.001f;
-        SedangBerlari = SedangBergerak && !SedangMerunduk && Input.IsActionPressed("sprint") && IsOnFloor();
+        bool inginLari = SedangBergerak && !SedangMerunduk && Input.IsActionPressed("sprint") && IsOnFloor();
+        SedangBerlari = inginLari && !KehabisanNapas && Stamina > 0.5f;
+
+        if (SedangBerlari)
+        {
+            Stamina = Mathf.Max(0.0f, Stamina - KonsumsiStaminaLari * dt);
+            _jedaPulih = JedaPulihStamina;
+            if (Stamina <= 0.01f)
+            {
+                KehabisanNapas = true;
+                SedangBerlari = false;
+            }
+        }
+        else
+        {
+            if (_jedaPulih > 0.0f)
+            {
+                _jedaPulih = Mathf.Max(0.0f, _jedaPulih - dt);
+            }
+            else if (Stamina < StaminaMaks)
+            {
+                Stamina = Mathf.Min(StaminaMaks, Stamina + PemulihanStamina * dt);
+                if (KehabisanNapas && Stamina >= AmbangLariSetelahHabis)
+                    KehabisanNapas = false;
+            }
+        }
 
         float laju = SedangMerunduk
             ? KecepatanMerunduk
