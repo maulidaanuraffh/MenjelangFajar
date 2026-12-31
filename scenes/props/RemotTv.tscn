@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/remot_tv.glb" id="1_model"]
+
+[node name="RemotTv" type="Node3D"]
+editor_description = "Remot TV jatuh di lantai dekat tangan kiri Bagas yang menggantung dari sofa."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]

@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kulkas_jadul.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="Shape_kulkas"]
+size = Vector3(0.60, 1.48, 0.62)
+
+[node name="KulkasJadul" type="StaticBody3D"]
+editor_description = "Kulkas 1 pintu jadul warna mint pudar di pojok selatan dapur."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Tabrak" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74, 0)
+shape = SubResource("Shape_kulkas")

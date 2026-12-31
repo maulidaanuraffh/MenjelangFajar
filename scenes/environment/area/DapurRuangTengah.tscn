@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://eojvu5npo7ay"]
+[gd_scene load_steps=17 format=3 uid="uid://eojvu5npo7ay"]
 
 [ext_resource type="PackedScene" uid="uid://8oa42l8o3lo0" path="res://scenes/environment/struktur/DapurRuangTengah_Struktur.tscn" id="1_struktur"]
 [ext_resource type="PackedScene" path="res://scenes/props/Pohon.tscn" id="2_pohon"]
@@ -8,6 +8,14 @@
 [ext_resource type="PackedScene" path="res://scenes/props/JejakKacang.tscn" id="6_kacang"]
 [ext_resource type="PackedScene" path="res://scenes/props/PintuKayu.tscn" id="7_pintu"]
 [ext_resource type="PackedScene" path="res://scenes/props/KursiBagas.tscn" id="8_kursi"]
+[ext_resource type="PackedScene" path="res://scenes/props/TvTabung.tscn" id="9_tv"]
+[ext_resource type="PackedScene" path="res://scenes/props/RemotTv.tscn" id="10_remot"]
+[ext_resource type="PackedScene" path="res://scenes/props/Dispenser.tscn" id="11_dispenser"]
+[ext_resource type="PackedScene" path="res://scenes/props/GantunganKunci.tscn" id="12_gantungan"]
+[ext_resource type="PackedScene" path="res://scenes/props/MejaKompor.tscn" id="13_kompor"]
+[ext_resource type="PackedScene" path="res://scenes/props/KulkasJadul.tscn" id="14_kulkas"]
+[ext_resource type="PackedScene" path="res://scenes/props/LemariDapur.tscn" id="15_lemari_dapur"]
+[ext_resource type="PackedScene" path="res://scenes/props/PerlengkapanDapur.tscn" id="16_perlengkapan"]
 
 [node name="DapurRuangTengah" type="Node3D"]
 
@@ -19,10 +27,10 @@
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7.45, 0, 16.28)
 
 [node name="MejaDapur2" parent="Perabot" instance=ExtResource("3_meja")]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 8.4, 0, 16.28)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 8.35, 0, 16.28)
 
 [node name="Kendi" parent="Perabot" instance=ExtResource("4_kendi")]
-transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, 8.55, 0.75, 16.25)
+transform = Transform3D(-0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866025, 8.5, 0.75, 16.25)
 
 [node name="ButirKacangDapur" parent="Perabot" instance=ExtResource("6_kacang")]
 transform = Transform3D(0.25, 0, 0, 0, 1, 0, 0, 0, 0.25, 8.2, 0.01, 17.05)
@@ -39,24 +47,37 @@ transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 
 [node name="KursiBagas" parent="Perabot" instance=ExtResource("8_kursi")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.38, 0, 18)
 
+[node name="TvTabung" parent="Perabot" instance=ExtResource("9_tv")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 14.74, 0, 18.0)
+
+[node name="RemotTv" parent="Perabot" instance=ExtResource("10_remot")]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, 11.02, 0.0, 17.68)
+
+[node name="Dispenser" parent="Perabot" instance=ExtResource("11_dispenser")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 10.22, 0, 16.32)
+
+[node name="GantunganKunci" parent="Perabot" instance=ExtResource("12_gantungan")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 9.5, 2.23, 18.2)
+
+[node name="MejaKompor" parent="Perabot" instance=ExtResource("13_kompor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.42, 0, 16.27)
+
+[node name="PerlengkapanDapur" parent="Perabot" instance=ExtResource("16_perlengkapan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.45, 0.75, 16.28)
+
+[node name="KulkasJadul" parent="Perabot" instance=ExtResource("14_kulkas")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 9.12, 0, 22.66)
+
+[node name="LemariDapur" parent="Perabot" instance=ExtResource("15_lemari_dapur")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 8.12, 0, 22.74)
+
 [node name="Pintu" type="Node3D" parent="."]
 
 [node name="PintuSerambi" parent="Pintu" instance=ExtResource("7_pintu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 23.25)
 
 [node name="Lampu" type="Node3D" parent="."]
-
-[node name="LampuDapur" type="OmniLight3D" parent="Lampu"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 2.35, 18.2)
-light_color = Color(1, 0.72, 0.38, 1)
-light_energy = 1.4
-omni_range = 7.0
-
-[node name="LampuPintuLorong" type="OmniLight3D" parent="Lampu"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 2.35, 16.5)
-light_color = Color(1, 0.72, 0.38, 1)
-light_energy = 1.3
-omni_range = 7.0
+editor_description = "Listrik rumah padam setelah Pembuka, jadi tidak ada lampu listrik menyala di Dapur dan Ruang Tengah."
 
 [node name="Pohon" type="Node3D" parent="."]
 

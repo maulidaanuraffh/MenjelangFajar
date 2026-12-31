@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/perlengkapan_dapur.glb" id="1_model"]
+
+[node name="PerlengkapanDapur" type="Node3D"]
+editor_description = "Tudung saji anyaman dan mejikom (magic com) lengkap dengan kabel dan stopkontak di tembok."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]

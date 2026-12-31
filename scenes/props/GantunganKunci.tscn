@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/gantungan_kunci.glb" id="1_model"]
+
+[node name="GantunganKunci" type="Node3D"]
+editor_description = "Gantungan kunci kayu 3 kait di dinding dapur (tanpa collider supaya tidak menghalangi RayCast pengambilan kunci)."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
