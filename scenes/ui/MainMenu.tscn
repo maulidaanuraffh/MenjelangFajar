@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://crt8wrr0573dm"]
+[gd_scene load_steps=9 format=3 uid="uid://crt8wrr0573dm"]
 
 [ext_resource type="Script" path="res://scripts/ui/MainMenu.cs" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://di2pq1nqo3eai" path="res://assets/images/sunrise_body.png" id="2_4nbka"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dr66shtv430bx" path="res://assets/images/jalan_setapak.png" id="4_gnbrd"]
 [ext_resource type="Texture2D" uid="uid://c4rwqfpe6od80" path="res://assets/images/saung_pendopo.png" id="5_yplc0"]
 [ext_resource type="Script" path="res://scenes/ui/point_light_2d.gd" id="6_rplb8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/Kredit.tscn" id="7_kredit"]
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -73,7 +74,6 @@ texture = ExtResource("3_rb7ha")
 
 [node name="Semak9" type="Sprite2D" parent="Latar/Semak8"]
 position = Vector2(185.936, 191.521)
-scale = Vector2(1, 1)
 texture = ExtResource("3_rb7ha")
 
 [node name="Semak7" type="Sprite2D" parent="Latar"]
@@ -142,7 +142,6 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-disabled = true
 text = "Kredit"
 
 [node name="TombolKeluar" type="Button" parent="Isi"]
@@ -151,3 +150,5 @@ custom_minimum_size = Vector2(300, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Keluar"
+
+[node name="Kredit" parent="." instance=ExtResource("7_kredit")]
