@@ -51,6 +51,9 @@ public partial class PlayerController : CharacterBody3D
     public bool SedangMerunduk { get; private set; }
     public bool SedangBergerak { get; private set; }
 
+    // Kategori langkah yang dipakai AI, dikirim hanya ketika berubah.
+    public int TingkatLangkah { get; private set; }
+    [Signal] public delegate void LangkahBerubahEventHandler(int tingkat);
     public float Stamina { get; private set; } = 100.0f;
     public float RasioStamina => StaminaMaks > 0.0f ? Stamina / StaminaMaks : 1.0f;
     public bool KehabisanNapas { get; private set; }
@@ -211,6 +214,13 @@ public partial class PlayerController : CharacterBody3D
                 if (KehabisanNapas && Stamina >= AmbangLariSetelahHabis)
                     KehabisanNapas = false;
             }
+        }
+
+        int langkah = !SedangBergerak || SedangMerunduk ? 0 : SedangBerlari ? 2 : 1;
+        if (langkah != TingkatLangkah)
+        {
+            TingkatLangkah = langkah;
+            EmitSignal(SignalName.LangkahBerubah, langkah);
         }
 
         float laju = SedangMerunduk

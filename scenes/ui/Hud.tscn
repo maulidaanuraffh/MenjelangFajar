@@ -1,10 +1,22 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/Hud.cs" id="1_hud"]
+
+[ext_resource type="Script" path="res://scripts/ui/HudBawaan.cs" id="2_bawaan"]
 
 [node name="Hud" type="CanvasLayer"]
 script = ExtResource("1_hud")
 editor_description = "Teks di sini hanya contoh dan diganti oleh skrip saat bermain. Letak diatur di sini, gaya diatur di surat_utang.tres. Jangan mengganti nama simpul Waktu, Tambahan, Tujuan, Interaksi, Pegangan, dan Pesan."
+
+[node name="Bawaan" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_bawaan")
 
 [node name="Waktu" type="Label" parent="."]
 unique_name_in_owner = true
