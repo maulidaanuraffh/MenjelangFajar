@@ -72,7 +72,6 @@ size = Vector3(0.1, 1.4, 1.36)
 size = Vector3(3.4, 2, 6)
 
 [node name="Level2" type="Node3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.58444, -1.43666, 29.4327)
 script = ExtResource("skrip_Level2")
 
 [node name="Rumah" parent="." instance=ExtResource("1_rumah")]
