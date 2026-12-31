@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/meja_kompor.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="Shape_meja_kompor"]
+size = Vector3(1.18, 1.04, 0.56)
+
+[node name="MejaKompor" type="StaticBody3D"]
+editor_description = "Meja kayu + kompor gas 2 tungku + panci + ketel + tabung gas LPG 3kg."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Tabrak" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+shape = SubResource("Shape_meja_kompor")

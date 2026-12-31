@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/lemari_dapur.glb" id="1_model"]
+
+[sub_resource type="BoxShape3D" id="Shape_lemari_dapur"]
+size = Vector3(0.98, 1.56, 0.45)
+
+[node name="LemariDapur" type="StaticBody3D"]
+editor_description = "Lemari lauk / rak piring kayu & kaca dengan piring, mangkok, dan gelas di dalamnya."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Tabrak" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0)
+shape = SubResource("Shape_lemari_dapur")

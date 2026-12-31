@@ -9,6 +9,14 @@
 | A-05 | Pocong | Alvin | `pocong.py` | `pocong.glb` | Pembuka, 1, 2, 3 |
 | A-06 | Pohon kampung & hutan luar | Alvin | `pohon.py` | `pohon.glb` | Pembuka, 1, 2, 3 |
 | A-07 | Semak rimbun halaman & hutan luar | Alvin | `semak.py` | `semak.glb` | Pembuka, 1, 2, 3 |
+| A-08 | TV tabung jadul (CRT) + meja bufet kayu | Alvin | `tv_tabung.py` | `tv_tabung.glb` | 1, 2, 3 |
+| A-09 | Remot TV | Alvin | `remot_tv.py` | `remot_tv.glb` | 1, 2, 3 |
+| A-10 | Dispenser tinggi + galon 19L | Alvin | `dispenser.py` | `dispenser.glb` | 1, 2, 3 |
+| A-11 | Gantungan kunci kayu 3 kait | Alvin | `gantungan_kunci.py` | `gantungan_kunci.glb` | 1, 2, 3 |
+| A-12 | Meja kompor + kompor 2 tungku + panci + ketel + LPG 3kg | Alvin | `meja_kompor.py` | `meja_kompor.glb` | 1, 2, 3 |
+| A-13 | Kulkas 1 pintu jadul | Alvin | `kulkas_jadul.py` | `kulkas_jadul.glb` | 1, 2, 3 |
+| A-14 | Lemari lauk / rak piring kayu & kaca | Alvin | `lemari_dapur.py` | `lemari_dapur.glb` | 1, 2, 3 |
+| A-15 | Perlengkapan meja dapur (tudung saji, mejikom + kabel & stopkontak tembok) | Alvin | `perlengkapan_dapur.py` | `perlengkapan_dapur.glb` | 1, 2, 3 |
 | B-01 | Lemari | Callista | `lemari.py` | `lemari.glb` | 2 |
 | B-01 | Lemari varian arsip, panel bawah bisa digeser | Callista (lemari), Maulida (varian) | `lemari_arsip.py` | `lemari_arsip.glb`, `lemari_arsip_panel.glb` | 3 |
 | B-02 | Ranjang | Callista | `ranjang.py` | `ranjang.glb` | 2 |
