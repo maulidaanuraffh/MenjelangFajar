@@ -1,0 +1,238 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/Kredit.cs" id="1_skrip"]
+
+[node name="Kredit" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_skrip")
+editor_description = "Dibuka dari tombol Kredit di menu utama. Tulisannya diubah langsung di Label dalam simpul Daftar. Setiap menambah aset dari luar, tambahkan juga di sini dan di KREDIT.md."
+
+[node name="Gelap" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.08, 0.6)
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(860, 640)
+
+[node name="Kolom" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="Judul" type="Label" parent="Panel/Kolom"]
+layout_mode = 2
+theme_type_variation = &"Judul"
+text = "Kredit"
+horizontal_alignment = 1
+
+[node name="Garis" type="HSeparator" parent="Panel/Kolom"]
+layout_mode = 2
+
+[node name="Gulungan" type="ScrollContainer" parent="Panel/Kolom"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Daftar" type="VBoxContainer" parent="Panel/Kolom/Gulungan"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="IsiPembuka" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"TeksKertas"
+text = "Tugas Besar Komputer Grafik 3D
+Politeknik Negeri Bandung, kelas 2A"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="JarakTim" type="Control" parent="Panel/Kolom/Gulungan/Daftar"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="JudulTim" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"Subjudul"
+text = "Tim Propleyer"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IsiTim" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"TeksKertas"
+text = "Alvin Dwi Saputra
+Gerak Ucil, level 1, penjaga, pencahayaan, dan minimap
+
+Callista Rahma Putri
+Tata ruang level 2, perabot, dan menu utama
+
+Maulida Nur Afifah
+Level 3, alur antarlevel, antarmuka, cerita, dan suara"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="JarakModel" type="Control" parent="Panel/Kolom/Gulungan/Daftar"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="JudulModel" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"Subjudul"
+text = "Model 3D"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IsiModel" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"TeksKertas"
+text = "Hampir semua model dibuat sendiri oleh tim
+dengan skrip Python di Blender.
+
+Animated Men Pack, Quaternius (CC0)
+Furniture Kit, Kenney (CC0)"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="JarakGambar" type="Control" parent="Panel/Kolom/Gulungan/Daftar"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="JudulGambar" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"Subjudul"
+text = "Tekstur dan Lukisan"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IsiGambar" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"TeksKertas"
+text = "Wood093, ambientCG (CC0)
+Pemandangan Indonesia dengan kampung (1863), Raden Saleh
+Lukisan laut, Hendrik Christian Andersen
+Lukisan Kanjeng Ratu Kidul, pelukis belum diketahui"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="JarakSuara" type="Control" parent="Panel/Kolom/Gulungan/Daftar"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="JudulSuara" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"Subjudul"
+text = "Suara"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IsiSuara" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"TeksKertas"
+text = "Semua dari Freesound (CC0)
+
+Pintu, Astounded
+Laci, alegemaate
+Uang dan sajen, Irolan
+Ketukan lemari, sukondi
+Kait jendela, ValentinPetiteau
+Kokok ayam, cabled_mess
+Dengkuran, dmsoler
+Serangga malam, plymrphx
+Langkah di rumput, ChloePieterse"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="JarakFont" type="Control" parent="Panel/Kolom/Gulungan/Daftar"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="JudulFont" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"Subjudul"
+text = "Font"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IsiFont" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"TeksKertas"
+text = "Lisensi SIL Open Font License 1.1
+
+Inknut Antiqua, Claus Eggers Sørensen
+Manrope, Mikhail Sharanda"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="JarakInspirasi" type="Control" parent="Panel/Kolom/Gulungan/Daftar"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="JudulInspirasi" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"Subjudul"
+text = "Inspirasi"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IsiInspirasi" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"TeksKertas"
+text = "Hutan Senja, modul Praktikum Komputer Grafik
+Scary Teacher 3D, Z & K Games
+Family Time, Sebastian Lague"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="JarakPerangkat" type="Control" parent="Panel/Kolom/Gulungan/Daftar"]
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+
+[node name="JudulPerangkat" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"Subjudul"
+text = "Dibuat dengan"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="IsiPerangkat" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"TeksKertas"
+text = "Godot Engine 4.3 .NET (lisensi MIT)
+Hak cipta Juan Linietsky, Ariel Manzur, dan kontributor Godot
+godotengine.org/license
+
+Blender 3.6"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="JarakPenutup" type="Control" parent="Panel/Kolom/Gulungan/Daftar"]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+
+[node name="JudulPenutup" type="Label" parent="Panel/Kolom/Gulungan/Daftar"]
+layout_mode = 2
+theme_type_variation = &"Subjudul"
+text = "Terima kasih sudah bermain!"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="JarakAkhir" type="Control" parent="Panel/Kolom/Gulungan/Daftar"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="GarisBawah" type="HSeparator" parent="Panel/Kolom"]
+layout_mode = 2
+
+[node name="TombolKembali" type="Button" parent="Panel/Kolom"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Kembali"
