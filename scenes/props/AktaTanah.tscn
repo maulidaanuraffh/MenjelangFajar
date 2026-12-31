@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/akta_tanah.glb" id="model"]
+[ext_resource type="Script" path="res://scripts/interactables/AktaTanah.cs" id="script"]
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.32, 0.08, 0.42)
+
+[node name="AktaTanah" type="Area3D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("script")
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="Jangkauan" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.04, 0)
+shape = SubResource("shape")
