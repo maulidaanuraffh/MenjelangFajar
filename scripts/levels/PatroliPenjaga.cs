@@ -25,7 +25,8 @@ public static class PatroliPenjaga
     {
         dirman.ModeTidur = false;
         dirman.PekaRadio = true;
-        dirman.BatasXMax = 10.2f; // Mang Dirman hanya di halaman luar, tidak masuk rumah
+        dirman.BatasXMax = 10.2f; // Batas timur halaman gudang
+        dirman.BolehMasukRumah = false; // Mang Dirman hanya di halaman luar & gudang, dilarang masuk rumah/dapur
         var bangku = new Vector3(8.25f, 0.05f, -7.0f);
         dirman.RutePatroli = new[]
         {
