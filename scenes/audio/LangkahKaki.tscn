@@ -1,0 +1,31 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/LangkahKaki.cs" id="skrip"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/langkah_rumput_1.ogg" id="langkah_rumput_1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/langkah_rumput_2.ogg" id="langkah_rumput_2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/langkah_rumput_3.ogg" id="langkah_rumput_3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/langkah_rumput_4.ogg" id="langkah_rumput_4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/langkah_rumput_5.ogg" id="langkah_rumput_5"]
+
+[sub_resource type="AudioStreamRandomizer" id="Acak_rumput"]
+random_pitch = 1.12
+random_volume_offset_db = 2.0
+streams_count = 5
+stream_0/stream = ExtResource("langkah_rumput_1")
+stream_1/stream = ExtResource("langkah_rumput_2")
+stream_2/stream = ExtResource("langkah_rumput_3")
+stream_3/stream = ExtResource("langkah_rumput_4")
+stream_4/stream = ExtResource("langkah_rumput_5")
+
+[node name="LangkahKaki" type="Node3D"]
+editor_description = "Bunyi langkah untuk Ucil dan penjaga. Untuk menambah permukaan baru, duplikat simpul Rumput, beri nama Batu atau Kayu, lalu ganti Stream-nya."
+script = ExtResource("skrip")
+
+[node name="Rumput" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("Acak_rumput")
+volume_db = -15.0
+unit_size = 1.2
+max_db = 0.0
+max_distance = 12.0
+max_polyphony = 2
+bus = &"Efek"

@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/props/Ranjang.tscn" id="1_ranjang"]
 [ext_resource type="PackedScene" path="res://assets/models/juragan_tidur.glb" id="2_juragan"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/dengkuran.ogg" id="dengkuran"]
 
 [sub_resource type="BoxShape3D" id="Bentuk_badan"]
 size = Vector3(0.62, 0.32, 1.7)
@@ -45,5 +46,15 @@ libraries = {
 "": SubResource("Pustaka_napas")
 }
 autoplay = "napas"
+
+[node name="Dengkuran" type="AudioStreamPlayer3D" parent="."]
+editor_description = "Menandai letak kamar Juragan. Terdengar sampai Max Distance."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37, 1.1, -0.7)
+stream = ExtResource("dengkuran")
+volume_db = 2.0
+unit_size = 2.5
+autoplay = true
+max_distance = 9.0
+bus = &"Efek"
 
 [editable path="Model"]

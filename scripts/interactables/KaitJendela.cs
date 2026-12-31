@@ -61,6 +61,7 @@ public partial class KaitJendela : Area3D, IBisaInteraksi
         if (_dibuka || !Siap)
             return;
         _dibuka = true;
+        Suara.Bunyikan("KaitJendela", this);
 
         GetNode<CollisionShape3D>("../TabrakDaun").SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
         float sudut = Mathf.DegToRad(SudutBuka);

@@ -16,6 +16,7 @@ public partial class Laci : Area3D, IBisaInteraksi
     public void Interaksi(Node3D pemain)
     {
         CollisionLayer = 0;
+        Suara.Bunyikan("Laci", this);
         var laci = GetParent<Node3D>();
         CreateTween().TweenProperty(laci, "position:z", laci.Position.Z - JarakTarik, LamaTarik)
             .SetTrans(Tween.TransitionType.Sine).SetEase(Tween.EaseType.Out);
