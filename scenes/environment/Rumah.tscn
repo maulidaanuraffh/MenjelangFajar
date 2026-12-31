@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://du3xqagnbptjf"]
+[gd_scene load_steps=12 format=3 uid="uid://du3xqagnbptjf"]
 
 [ext_resource type="PackedScene" uid="uid://bqiork8nw4h1i" path="res://scenes/environment/area/HalamanBelakang.tscn" id="1_halamanbelakang"]
 [ext_resource type="PackedScene" uid="uid://eojvu5npo7ay" path="res://scenes/environment/area/DapurRuangTengah.tscn" id="2_dapurruangtengah"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://b6d4c56dt70y0" path="res://assets/models/atap.glb" id="8_atap"]
 [ext_resource type="Script" path="res://scripts/environment/AtapRumah.cs" id="9_skrip_atap"]
 [ext_resource type="PackedScene" path="res://scenes/audio/SuasanaMalam.tscn" id="10_suasana"]
+[ext_resource type="PackedScene" path="res://scenes/environment/LangitFajar.tscn" id="11_fajar"]
 
 [node name="Rumah" type="Node3D"]
 
@@ -41,5 +42,7 @@ script = ExtResource("9_skrip_atap")
 [node name="Model" parent="AtapRumah" instance=ExtResource("8_atap")]
 
 [node name="SuasanaMalam" parent="." instance=ExtResource("10_suasana")]
+
+[node name="LangitFajar" parent="." instance=ExtResource("11_fajar")]
 
 [node name="BatasLahan" parent="." instance=ExtResource("6_batas")]

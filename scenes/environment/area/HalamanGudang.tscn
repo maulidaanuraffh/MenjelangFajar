@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://ddnl74a2jwpog"]
+[gd_scene load_steps=6 format=3 uid="uid://ddnl74a2jwpog"]
 
 [ext_resource type="PackedScene" path="res://scenes/environment/struktur/HalamanGudang_Struktur.tscn" id="1_struktur"]
 [ext_resource type="PackedScene" path="res://scenes/props/Pohon.tscn" id="2_pohon"]
 [ext_resource type="PackedScene" path="res://scenes/props/BangkuKayu.tscn" id="3_bangku"]
 [ext_resource type="PackedScene" path="res://scenes/props/RadioBaterai.tscn" id="4_radio"]
+[ext_resource type="PackedScene" path="res://scenes/props/LampuGantung.tscn" id="5_lampu_gantung"]
 
 [node name="HalamanGudang" type="Node3D"]
 
@@ -16,6 +17,13 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 8.25, 0, -7.75)
 
 [node name="RadioBaterai" parent="Perabot" instance=ExtResource("4_radio")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 0.42, -7.76)
+
+[node name="LampuMangDirman" parent="Perabot" instance=ExtResource("5_lampu_gantung")]
+editor_description = "Digantung di teritis dekat bangku. Letaknya diatur supaya cahayanya masuk lewat jendela timur gudang dan mengenai kantong uang."
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.5, 1.75, -8)
+
+[node name="Tali" parent="Perabot/LampuMangDirman" index="4"]
+transform = Transform3D(1, 0, 0, 0, 0.83, 0, 0, 0, 1, 0, 0.51, 0)
 
 [node name="Pintu" type="Node3D" parent="."]
 
@@ -64,3 +72,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 4.75)
 
 [node name="Pohon12" parent="Pohon" instance=ExtResource("2_pohon")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.75, 0, 5.25)
+
+[editable path="Perabot/LampuMangDirman"]

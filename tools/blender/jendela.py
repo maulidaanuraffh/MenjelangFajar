@@ -121,14 +121,16 @@ def buat_jendela(lebar=LEBAR, ambang=AMBANG, atas=ATAS, tinggi_kait=TINGGI_KAIT,
             balok("bawah", (lebar_daun, TEBAL_DAUN, b), (xc, yd, z0 + b / 2), cat),
             balok("tepi_luar", (b, TEBAL_DAUN, H), (xc + sisi * (lebar_daun / 2 - b / 2), yd, z0 + H / 2), cat),
             balok("tepi_dalam", (b, TEBAL_DAUN, H), (xc - sisi * (lebar_daun / 2 - b / 2), yd, z0 + H / 2), cat),
-            balok("kaca", (lebar_daun - 2 * b, 0.006, H - 2 * b), (xc, yd, z0 + H / 2), kaca),
         ]
+        lembar = balok("kaca", (lebar_daun - 2 * b, 0.006, H - 2 * b), (xc, yd, z0 + H / 2), kaca)
         for i in range(1, palang + 1):  # palang mendatar
             bagian.append(balok("palang", (lebar_daun - 2 * b, TEBAL_DAUN * 0.7, 0.025),
                                 (xc, yd, z0 + H * i / (palang + 1)), cat))
         daun = gabung(bagian, "Jendela_Daun_" + nama)
         poros = empty("Jendela_Engsel_" + nama, (sisi * W / 2, t / 2, z0 + H / 2))
         jadikan_anak(daun, poros)
+        lembar.name = "Jendela_Kaca_" + nama  # dipisah supaya di Godot tidak menghalangi cahaya
+        jadikan_anak(lembar, poros)
         for z in (z0 + 0.25, z1 - 0.25):  # pelat engsel menempel di kusen
             kusen_engsel = balok("engsel", (0.02, 0.03, 0.08), (sisi * (W / 2 + 0.005), t / 2 + 0.01, z), besi)
             kusen.select_set(False)

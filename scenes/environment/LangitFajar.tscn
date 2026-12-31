@@ -1,0 +1,98 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/environment/LangitFajar.cs" id="skrip"]
+
+[sub_resource type="Gradient" id="Puncak"]
+offsets = PackedFloat32Array(0, 0.4, 0.72, 1)
+colors = PackedColorArray(0.02, 0.05, 0.12, 1, 0.06, 0.08, 0.22, 1, 0.13, 0.17, 0.38, 1, 0.34, 0.5, 0.74, 1)
+
+[sub_resource type="Gradient" id="Ufuk"]
+offsets = PackedFloat32Array(0, 0.4, 0.72, 1)
+colors = PackedColorArray(0.02, 0.05, 0.12, 1, 0.3, 0.16, 0.3, 1, 0.86, 0.38, 0.2, 1, 1.0, 0.72, 0.42, 1)
+
+[sub_resource type="Gradient" id="Kabut"]
+offsets = PackedFloat32Array(0, 0.4, 0.72, 1)
+colors = PackedColorArray(0.03, 0.06, 0.14, 1, 0.12, 0.1, 0.2, 1, 0.34, 0.21, 0.24, 1, 0.8, 0.6, 0.48, 1)
+
+[sub_resource type="Gradient" id="Sekitar"]
+offsets = PackedFloat32Array(0, 0.4, 0.72, 1)
+colors = PackedColorArray(0.16, 0.34, 0.68, 1, 0.3, 0.32, 0.62, 1, 0.62, 0.44, 0.52, 1, 1.0, 0.8, 0.64, 1)
+
+[node name="LangitFajar" type="Node3D"]
+editor_description = "Langit menjadi fajar sesuai sisa waktu. Disembunyikan di editor dan dimunculkan skrip saat permainan berjalan. Light Energy pada CahayaJendela adalah terangnya saat matahari terbit."
+visible = false
+script = ExtResource("skrip")
+WarnaPuncak = SubResource("Puncak")
+WarnaUfuk = SubResource("Ufuk")
+WarnaKabut = SubResource("Kabut")
+WarnaSekitar = SubResource("Sekitar")
+
+[node name="Matahari" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.48737, -0.14853, 0.86047, 0, 0.98543, 0.17009, -0.8732, -0.082898, 0.48026, 30, 8, 24)
+light_color = Color(1, 0.66, 0.38, 1)
+shadow_enabled = true
+
+[node name="CahayaJendela" type="Node3D" parent="."]
+
+[node name="RuangKerja" type="SpotLight3D" parent="CahayaJendela"]
+transform = Transform3D(0.3534, -0.26141, 0.89821, 0, 0.96016, 0.27944, -0.93547, -0.098755, 0.33932, 24.726, 2.3648, 20.247)
+light_color = Color(1, 0.62, 0.34, 1)
+light_energy = 4.5
+shadow_enabled = true
+spot_range = 10.0
+spot_attenuation = 0.6
+spot_angle = 34.0
+
+[node name="KamarBagas" type="SpotLight3D" parent="CahayaJendela"]
+transform = Transform3D(0.3534, -0.26141, 0.89821, 0, 0.96016, 0.27944, -0.93547, -0.098755, 0.33932, 24.726, 2.0648, 10.247)
+light_color = Color(1, 0.62, 0.34, 1)
+light_energy = 7.0
+shadow_enabled = true
+spot_range = 10.0
+spot_attenuation = 0.6
+spot_angle = 24.0
+
+[node name="GudangTimur" type="SpotLight3D" parent="CahayaJendela"]
+transform = Transform3D(0.3534, -0.26141, 0.89821, 0, 0.96016, 0.27944, -0.93547, -0.098755, 0.33932, 8.7261, 2.0648, -7.7535)
+light_color = Color(1, 0.62, 0.34, 1)
+light_energy = 7.0
+shadow_enabled = true
+spot_range = 10.0
+spot_attenuation = 0.6
+spot_angle = 24.0
+
+[node name="GudangSelatan" type="SpotLight3D" parent="CahayaJendela"]
+transform = Transform3D(0.9328, -0.12219, 0.33905, 0, 0.94077, 0.33905, -0.3604, -0.31627, 0.87755, 3.2459, 2.1959, -3.3194)
+light_color = Color(1, 0.62, 0.34, 1)
+light_energy = 4.0
+shadow_enabled = true
+spot_range = 10.0
+spot_attenuation = 0.6
+spot_angle = 24.0
+
+[node name="RuangTengah1" type="SpotLight3D" parent="CahayaJendela"]
+transform = Transform3D(0.9328, -0.12219, 0.33905, 0, 0.94077, 0.33905, -0.3604, -0.31627, 0.87755, 11.746, 2.1959, 25.181)
+light_color = Color(1, 0.62, 0.34, 1)
+light_energy = 5.0
+shadow_enabled = true
+spot_range = 10.0
+spot_attenuation = 0.6
+spot_angle = 24.0
+
+[node name="RuangTengah2" type="SpotLight3D" parent="CahayaJendela"]
+transform = Transform3D(0.9328, -0.12219, 0.33905, 0, 0.94077, 0.33905, -0.3604, -0.31627, 0.87755, 14.746, 2.1959, 25.181)
+light_color = Color(1, 0.62, 0.34, 1)
+light_energy = 5.0
+shadow_enabled = true
+spot_range = 10.0
+spot_attenuation = 0.6
+spot_angle = 24.0
+
+[node name="Dapur" type="SpotLight3D" parent="CahayaJendela"]
+transform = Transform3D(0.9328, -0.12219, 0.33905, 0, 0.94077, 0.33905, -0.3604, -0.31627, 0.87755, 7.2459, 2.1959, 25.181)
+light_color = Color(1, 0.62, 0.34, 1)
+light_energy = 5.0
+shadow_enabled = true
+spot_range = 10.0
+spot_attenuation = 0.6
+spot_angle = 24.0

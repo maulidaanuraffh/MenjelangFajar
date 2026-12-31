@@ -3,6 +3,14 @@
 [ext_resource type="PackedScene" path="res://assets/models/jendela_kecil.glb" id="1_model"]
 
 [node name="JendelaKecil" type="Node3D"]
-editor_description = "Varian pasif C-03 untuk lubang dinding 1 x 1,1 m. Sisi dalam ruangan menghadap -Z, titik asal di lantai. Hanya hiasan, tidak bisa dibuka."
+editor_description = "Varian pasif C-03 untuk lubang dinding 1 x 1,1 m. Sisi dalam ruangan menghadap -Z, titik asal di lantai. Hanya hiasan, tidak bisa dibuka. Kacanya tidak berbayang supaya cahaya dari luar bisa masuk."
 
 [node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Jendela_Kaca_Kiri" parent="Model/Jendela_Engsel_Kiri" index="1"]
+cast_shadow = 0
+
+[node name="Jendela_Kaca_Kanan" parent="Model/Jendela_Engsel_Kanan" index="1"]
+cast_shadow = 0
+
+[editable path="Model"]

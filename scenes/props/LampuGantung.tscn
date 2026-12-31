@@ -1,0 +1,77 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/lampu_minyak.glb" id="1_model"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_kaca"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(1, 0.95, 0.82, 0.16)
+roughness = 0.08
+
+[sub_resource type="StandardMaterial3D" id="Mat_kawat"]
+albedo_color = Color(0.12, 0.1, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="Mesh_tali"]
+material = SubResource("Mat_kawat")
+top_radius = 0.008
+bottom_radius = 0.008
+height = 1.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Mesh_kawat"]
+material = SubResource("Mat_kawat")
+top_radius = 0.004
+bottom_radius = 0.004
+height = 0.51
+radial_segments = 5
+rings = 1
+
+[sub_resource type="TorusMesh" id="Mesh_dudukan"]
+material = SubResource("Mat_kawat")
+inner_radius = 0.088
+outer_radius = 0.1
+rings = 20
+ring_segments = 6
+
+[node name="LampuGantung" type="Node3D"]
+editor_description = "Lampu minyak (B-04 Callista) yang digantung. Titik asal di alas lampu. Panjang tali diatur lewat Scale Y pada simpul Tali. Cahayanya berbayang, jadi tidak menembus dinding."
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+
+[node name="Lampu_Glass_Chimney" parent="Model" index="6"]
+cast_shadow = 0
+surface_material_override/0 = SubResource("Mat_kaca")
+
+[node name="Dudukan" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_dudukan")
+
+[node name="KawatKiri" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.982287, -0.187381, 0, 0.187381, 0.982287, 0, 0, 0, 1, -0.048, 0.262, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_kawat")
+
+[node name="KawatKanan" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.982287, -0.187381, 0, 0.187381, 0.982287, 0, 0, 0, 1, 0.048, 0.262, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_kawat")
+
+[node name="Tali" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51, 0)
+
+[node name="Bentuk" type="MeshInstance3D" parent="Tali"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh_tali")
+
+[node name="Cahaya" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.27, 0)
+light_color = Color(1, 0.62, 0.26, 1)
+light_energy = 1.6
+shadow_enabled = true
+omni_range = 7.0
+
+[editable path="Model"]
