@@ -48,6 +48,8 @@ public partial class PatrolAI : CharacterBody3D
     [ExportGroup("Batas Zona (0 = tanpa batas)")]
     [Export] public float BatasXMin;
     [Export] public float BatasXMax;
+    /// <summary>Jika false (khusus Mang Dirman), penjaga dilarang masuk ke area dalam rumah/dapur.</summary>
+    [Export] public bool BolehMasukRumah = true;
 
     [ExportGroup("Deteksi (Penglihatan & Pendengaran)")]
     [Export] public float JarakPandang = 5.0f;
@@ -222,7 +224,7 @@ public partial class PatrolAI : CharacterBody3D
         }
 
         // 1. Cek pandangan langsung terlebih dahulu (pandangan selalu mengalahkan bunyi).
-        if (pemain != null && BisaMelihat(pemain))
+        if (pemain != null && DalamZona(pemain.GlobalPosition) && BisaMelihat(pemain))
         {
             Status = StatusAI.Suspicious;
             HadapKe(pemain.GlobalPosition, dt * 1.6f);
@@ -607,8 +609,14 @@ public partial class PatrolAI : CharacterBody3D
             return false;
         if (BatasXMax != 0 && pos.X > BatasXMax)
             return false;
+        if (!BolehMasukRumah && DiDalamRumah(pos))
+            return false;
         return true;
     }
+
+    /// <summary>Area rumah utama (Dapur, Ruang Tengah, Lorong, Kamar, Ruang Kerja); Gudang di utara tetap di luar.</summary>
+    private static bool DiDalamRumah(Vector3 pos) =>
+        (pos.X >= 4.65f && pos.Z >= 15.3f) || (pos.X >= 7.3f && pos.Z >= 6.3f);
 
     private void ProsesPatroli(float dt)
     {
@@ -655,9 +663,15 @@ public partial class PatrolAI : CharacterBody3D
             return;
         }
 
-        // Ikuti jalur investigasi melewati pintu terbuka; berhenti jika sudah sampai atau tertahan.
+        // Ikuti jalur investigasi melewati pintu terbuka; berhenti jika sudah sampai, keluar zona, atau tertahan.
         Vector3 sasaranInv = _jalurInvestigasi.Count > 0 ? _jalurInvestigasi.Peek() : _targetInvestigasi;
-        if (BergerakMenuju(sasaranInv, dt))
+        if (!DalamZona(sasaranInv))
+        {
+            _jalurInvestigasi.Clear();
+            _waktuMacet = 0.0f;
+            _sisaJeda = _durasiInvestigasi;
+        }
+        else if (BergerakMenuju(sasaranInv, dt))
         {
             if (_jalurInvestigasi.Count > 0)
                 _jalurInvestigasi.Dequeue();
