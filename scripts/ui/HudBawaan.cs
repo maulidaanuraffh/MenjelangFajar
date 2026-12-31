@@ -38,13 +38,13 @@ public partial class HudBawaan : Control
         TampilkanLangkah(0);
         Callable.From(IkatPemain).CallDeferred();
 
-        var panel = BuatPanel("Barang", new Rect2(24, -90, 270, 66), out var isi);
+        var panel = BuatPanel("Barang", new Rect2(208, -90, 270, 66), out var isi);
         AddChild(panel);
         isi.AddChild(Judul("BAWAAN  ·  TAB"));
         _ringkas = Teks("", 16);
         isi.AddChild(_ringkas);
 
-        _panelRinci = BuatPanel("Rincian", new Rect2(24, -268, 270, 148), out var rinci);
+        _panelRinci = BuatPanel("Rincian", new Rect2(24, -376, 270, 148), out var rinci);
         AddChild(_panelRinci);
         rinci.AddChild(Judul("RINCIAN BAWAAN"));
         _rincian = Teks("", 16);
