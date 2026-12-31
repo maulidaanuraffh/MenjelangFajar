@@ -14,6 +14,7 @@ public partial class HudBawaan : Control
     private Label _ringkas;
     private Label _rincian;
     private PanelContainer _panelRinci;
+    private JendelaBawaan _jendela;
 
     public override void _Ready()
     {
@@ -50,6 +51,8 @@ public partial class HudBawaan : Control
         _rincian = Teks("", 16);
         rinci.AddChild(_rincian);
         _panelRinci.Visible = false;
+        _jendela = new JendelaBawaan();
+        AddChild(_jendela);
 
         _gm = GameManager.Instance;
         if (_gm == null) return;
@@ -72,9 +75,9 @@ public partial class HudBawaan : Control
 
     public override void _Input(InputEvent @event)
     {
-        if (_panelRinci != null && @event is InputEventKey { Keycode: Key.Tab, Pressed: true, Echo: false })
+        if (_jendela != null && !GetTree().Paused && @event is InputEventKey { Keycode: Key.Tab, Pressed: true, Echo: false })
         {
-            _panelRinci.Visible = !_panelRinci.Visible;
+            _jendela.Buka();
             GetViewport().SetInputAsHandled();
         }
     }

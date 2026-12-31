@@ -406,6 +406,8 @@ public partial class Hud : CanvasLayer
         Node3D target = pemain.TargetInteraksi;
         if (!IsInstanceValid(target) || target is not IBisaInteraksi benda || benda.Petunjuk == "")
             return "";
+        if (target is AktaTanah)
+            return "E - Ambil Akta Tanah";
         if (!benda.Siap)
             return benda.Petunjuk;
         string tombol = benda.PerluMerunduk && !pemain.SedangMerunduk ? "Ctrl + E" : "E";

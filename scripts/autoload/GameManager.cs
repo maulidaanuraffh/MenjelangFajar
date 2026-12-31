@@ -44,6 +44,7 @@ public partial class GameManager : Node
     public int Uang { get; private set; }
     public bool PunyaAkta { get; private set; }
     public bool PunyaKunci { get; private set; }
+    public bool PunyaKunciPeti { get; private set; }
 
     /// <summary>
     /// Waktu untuk seluruh permainan dalam detik (6 menit). Hitungannya mulai di level 1 dan
@@ -129,6 +130,7 @@ public partial class GameManager : Node
         Uang = 0;
         PunyaAkta = false;
         PunyaKunci = false;
+        PunyaKunciPeti = false;
         WaktuBawaan = 0;
         _sajenDimakan.Clear();
         CeritaSelesai = false;
@@ -189,8 +191,14 @@ public partial class GameManager : Node
         EmitSignal(SignalName.UangBerubah, Uang, TargetSekarang);
     }
 
+    public IEnumerable<DataDokumen> DokumenDimiliki()
+    {
+        if (PunyaAkta) yield return DataDokumen.AktaTanah;
+    }
+
     public void AmbilAkta()
     {
+        if (PunyaAkta) return;
         PunyaAkta = true;
         EmitSignal(SignalName.AktaBerubah, true);
     }
@@ -199,6 +207,9 @@ public partial class GameManager : Node
     public void MakanSajen(string nama) => _sajenDimakan.Add(nama);
 
     public bool SajenSudahDimakan(string nama) => _sajenDimakan.Contains(nama);
+
+    public void AmbilKunciPeti() => PunyaKunciPeti = true;
+    public void PakaiKunciPeti() => PunyaKunciPeti = false;
 
     public void AmbilKunci()
     {
@@ -216,6 +227,7 @@ public partial class GameManager : Node
     {
         LevelSekarang = indeks;
         PunyaKunci = false;
+        PunyaKunciPeti = false;
         _uangAwalLevel = Uang;
         _aktaAwalLevel = PunyaAkta;
         _sajenAwalLevel = new HashSet<string>(_sajenDimakan);

@@ -13,6 +13,7 @@ public partial class Kunci : Area3D, IBisaInteraksi
     /// agar kunci bisa diraih. Default 0 untuk kunci di laci/meja.
     /// </summary>
     [Export] public float TinggiMinimalPemain;
+    [Export] public bool UntukPeti;
 
     public bool Siap
     {
@@ -33,7 +34,8 @@ public partial class Kunci : Area3D, IBisaInteraksi
             return;
 
         CollisionLayer = 0;
-        GameManager.Instance.AmbilKunci();
+        if (UntukPeti) GameManager.Instance.AmbilKunciPeti();
+        else GameManager.Instance.AmbilKunci();
 
         // Kunci diangkat ke depan mata sebentar, lalu disimpan ke bawah layar.
         Reparent(pemain.GetNode("Kepala/Kamera"));
