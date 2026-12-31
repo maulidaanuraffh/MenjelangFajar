@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://c7a6k7her3ny1"]
+[gd_scene load_steps=8 format=3 uid="uid://c7a6k7her3ny1"]
 
 [ext_resource type="Script" path="res://scripts/enemies/PatrolAI.cs" id="1_ai"]
+[ext_resource type="PackedScene" path="res://scenes/audio/LangkahKaki.tscn" id="langkah"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_badan"]
 albedo_color = Color(0.5, 0.5, 0.55, 1)
@@ -47,3 +48,7 @@ spot_angle = 34.0
 [node name="Tabrak" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
 shape = SubResource("Shape_badan")
+
+[node name="LangkahKaki" parent="." instance=ExtResource("langkah")]
+JarakLangkah = 0.7
+VolumeTambahan = 16.0

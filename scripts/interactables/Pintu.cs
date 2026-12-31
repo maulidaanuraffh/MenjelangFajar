@@ -68,11 +68,15 @@ public partial class Pintu : StaticBody3D, IBisaInteraksi
         {
             _dicoba = true; // pemain baru tahu pintunya terkunci setelah mencoba
             if (!AdaKunci || KurangUang)
+            {
+                Suara.Bunyikan("PintuTerkunci", this);
                 return;
+            }
             GameManager.Instance.PakaiKunci();
             Terkunci = false;
         }
         _dibuka = true;
+        Suara.Bunyikan("PintuBuka", this);
         GetNode<CollisionShape3D>("Tabrak").SetDeferred(CollisionShape3D.PropertyName.Disabled, true);
 
         // Daun berayun sesuai ArahBukaPaksa (jika diatur), atau menjauhi Ucil.

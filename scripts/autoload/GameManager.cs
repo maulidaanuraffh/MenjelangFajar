@@ -21,6 +21,7 @@ public partial class GameManager : Node
     public const string JalurMenu = "res://scenes/ui/MainMenu.tscn";
     public const string JalurPembuka = "res://scenes/levels/pembuka.tscn";
     public const string JalurJeda = "res://scenes/ui/MenuJeda.tscn";
+    private const string JalurSuara = "res://scenes/audio/Suara.tscn";
 
     public static readonly string[] JalurLevel =
     {
@@ -78,6 +79,7 @@ public partial class GameManager : Node
         Instance = this;
         ProcessMode = ProcessModeEnum.Always; // tetap jalan saat permainan dijeda
         AddChild(GD.Load<PackedScene>(JalurJeda).Instantiate());
+        AddChild(GD.Load<PackedScene>(JalurSuara).Instantiate());
 
         // Layar hitam tipis untuk transisi memudar (fade out -> fade in) antarlevel.
         var lapisan = new CanvasLayer { Layer = 100 };

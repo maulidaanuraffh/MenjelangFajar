@@ -25,6 +25,7 @@ public partial class PintuLemari : Area3D, IBisaInteraksi
     public void Interaksi(Node3D pemain)
     {
         SudahDibuka = true;
+        Suara.Bunyikan("PintuBuka", this);
         CollisionLayer = 0;
         _getar?.Kill();
         CreateTween().TweenProperty(Daun, "rotation:y", Mathf.DegToRad(SudutBuka), LamaBuka)
@@ -38,12 +39,13 @@ public partial class PintuLemari : Area3D, IBisaInteraksi
         if (SudahDibuka)
             return;
         _getar?.Kill();
+        Suara.Bunyikan("KetukLemari", this);
         _getar = CreateTween();
-        for (int i = 0; i < 2; i++)
+        for (int i = 0; i < 3; i++) // seirama dengan tiga ketukan di ketuk_lemari.ogg
         {
             _getar.TweenProperty(Daun, "rotation:y", Mathf.DegToRad(-5.0f), 0.07f);
             _getar.TweenProperty(Daun, "rotation:y", 0.0f, 0.12f);
-            _getar.TweenInterval(0.35f);
+            _getar.TweenInterval(0.01f);
         }
     }
 }

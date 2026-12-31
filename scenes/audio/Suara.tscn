@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/Suara.cs" id="skrip"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pintu_buka.ogg" id="PintuBuka"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pintu_terkunci.ogg" id="PintuTerkunci"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/laci_buka.ogg" id="Laci"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ketuk_lemari.ogg" id="KetukLemari"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kait_jendela.ogg" id="KaitJendela"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/uang_sajen.ogg" id="UangSajen"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/kokok_ayam.ogg" id="KokokAyam"]
+
+[node name="Suara" type="Node"]
+editor_description = "Semua efek suara sekali bunyi. Volume Db dan Stream tiap simpul boleh diganti langsung di Inspector. Skrip memanggilnya dengan nama simpul, jadi namanya jangan diubah."
+script = ExtResource("skrip")
+
+[node name="PintuBuka" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("PintuBuka")
+volume_db = -6.0
+unit_size = 1.5
+max_db = 0.0
+max_distance = 9.0
+max_polyphony = 3
+bus = &"Efek"
+
+[node name="PintuTerkunci" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("PintuTerkunci")
+volume_db = -5.0
+unit_size = 1.5
+max_db = 0.0
+max_distance = 9.0
+max_polyphony = 3
+bus = &"Efek"
+
+[node name="Laci" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("Laci")
+volume_db = -8.0
+unit_size = 1.5
+max_db = 0.0
+max_distance = 8.0
+max_polyphony = 3
+bus = &"Efek"
+
+[node name="KetukLemari" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("KetukLemari")
+volume_db = 0.0
+unit_size = 3.0
+max_db = 0.0
+max_distance = 12.0
+max_polyphony = 3
+bus = &"Efek"
+
+[node name="KaitJendela" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("KaitJendela")
+volume_db = -2.0
+unit_size = 1.5
+max_db = 0.0
+max_distance = 9.0
+max_polyphony = 3
+bus = &"Efek"
+
+[node name="UangSajen" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("UangSajen")
+volume_db = -4.0
+bus = &"Efek"
+
+[node name="KokokAyam" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("KokokAyam")
+volume_db = 0.0
+bus = &"Efek"

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/SuasanaMalam.cs" id="skrip"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/jangkrik.ogg" id="jangkrik"]
+
+[node name="SuasanaMalam" type="AudioStreamPlayer"]
+editor_description = "Jangkrik dan serangga malam. Keras di halaman, meredup di dalam bangunan. Kerasnya diatur lewat Volume Luar dan Volume Dalam."
+script = ExtResource("skrip")
+stream = ExtResource("jangkrik")
+autoplay = true
+bus = &"Suasana"

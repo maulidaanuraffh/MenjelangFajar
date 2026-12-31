@@ -33,6 +33,7 @@ public partial class WaktuLevel : Node
         if (Sisa <= 0)
         {
             Berjalan = false;
+            Suara.Bunyikan("KokokAyam");
             EmitSignal(SignalName.Habis);
         }
     }

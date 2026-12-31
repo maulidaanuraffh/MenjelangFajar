@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://bfvqe0yn3278y"]
+[gd_scene load_steps=4 format=3 uid="uid://bfvqe0yn3278y"]
 
 [ext_resource type="Script" path="res://scripts/player/PlayerController.cs" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/audio/LangkahKaki.tscn" id="langkah"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ucil"]
 radius = 0.16
@@ -38,3 +39,5 @@ spot_range = 8.0
 spot_attenuation = 1.6
 spot_angle = 52.0
 spot_angle_attenuation = 2.2
+
+[node name="LangkahKaki" parent="." instance=ExtResource("langkah")]

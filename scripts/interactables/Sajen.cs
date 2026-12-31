@@ -23,6 +23,7 @@ public partial class Sajen : Area3D, IBisaInteraksi
         if (GetTree().GetFirstNodeInGroup(WaktuLevel.Grup) is not WaktuLevel waktu)
             return;
         waktu.Tambah(TambahanDetik);
+        Suara.Bunyikan("UangSajen");
         GameManager.Instance.MakanSajen(Name);
         QueueFree();
     }

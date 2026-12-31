@@ -16,6 +16,7 @@ public partial class KantongUang : Area3D, IBisaInteraksi
     public void Interaksi(Node3D pemain)
     {
         GameManager.Instance?.AmbilUang();
+        Suara.Bunyikan("UangSajen");
         EmitSignal(SignalName.Diambil, Kode);
         QueueFree();
     }
