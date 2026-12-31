@@ -34,7 +34,25 @@ public partial class WaktuLevel : Node
         {
             Berjalan = false;
             Suara.Bunyikan("KokokAyam");
-            EmitSignal(SignalName.Habis);
+            if (GetTree().GetFirstNodeInGroup(LangitFajar.Grup) is LangitFajar langit)
+            {
+                Bekukan();
+                langit.Terbit(() => EmitSignal(SignalName.Habis));
+            }
+            else
+            {
+                EmitSignal(SignalName.Habis);
+            }
+        }
+    }
+
+    /// <summary>Ucil dan penjaga berhenti selama matahari terbit, supaya tidak ada yang tertangkap.</summary>
+    private void Bekukan()
+    {
+        foreach (string grup in new[] { "pemain", PatrolAI.Grup })
+        {
+            foreach (Node simpul in GetTree().GetNodesInGroup(grup))
+                simpul.ProcessMode = ProcessModeEnum.Disabled;
         }
     }
 

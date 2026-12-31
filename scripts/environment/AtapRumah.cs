@@ -9,10 +9,10 @@ namespace MenjelangFajar;
 public partial class AtapRumah : Node3D
 {
     /// <summary>
-    /// Selama false, cahaya bulan tetap menembus atap, karena kamar, gudang, dan ruang kerja belum
-    /// punya lampu sendiri dan akan terlalu gelap. Ubah ke true setelah lampunya dipasang.
+    /// Atap menahan cahaya bulan, jadi di dalam rumah hanya ada cahaya lampu dan jendela. Ubah ke
+    /// false hanya untuk menguji, karena bulan akan menembus atap dan membuat petak terang di dinding.
     /// </summary>
-    private const bool MenahanCahayaBulan = false;
+    private const bool MenahanCahayaBulan = true;
 
     public override void _Ready()
     {
